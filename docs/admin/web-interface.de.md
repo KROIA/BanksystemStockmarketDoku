@@ -66,10 +66,10 @@ Ein Item kommt in die erste Kategorie, die passt:
 2. **Erze.** Erze und rohe Erze wie Roheisen kommen zu **Erze und Rohstoffe**, auch Erze anderer Mods mit dem gemeinsamen Erz-Tag.
 3. **Materialien zum Herstellen.** Faden, Leder, Stöcke, Farbstoffe und Ähnliches kommen über die gemeinsamen Item-Tags der Mods zu **Materialien**.
 4. **Holz.** Stämme, Bretter und was daraus gemacht ist, kommen zu **Holz**, auch Holztüren, Holzknöpfe und Holzdruckplatten.
-5. **Der Redstone-Tab.** Alles im Tab „Redstone“ des Kreativinventars kommt zu **Redstone**, wie in diesem Tab auch Truhen, Öfen und Loren.
+5. **Der Redstone-Tab.** Was der Tab „Redstone“ des Kreativinventars zeigt, kommt zu **Redstone**: Redstone-Staub, Redstone-Fackel und Redstone-Lampe, Verstärker, Komparatoren, Knöpfe, Druckplatten aus Stein und Metall, Schienen, Kolben, Trichter, Spender, Werfer, Beobachter, TNT sowie Schleim- und Honigblöcke. Items, die auch der Tab „Gebrauchsblöcke“ zeigt, kommen stattdessen zu **Funktionsblöcke**, etwa Truhen, Fässer, Öfen, Lesepulte, Plattenspieler, Notenblöcke und Kessel. Redstone-Fackel und Redstone-Lampe bleiben bei **Redstone**. Loren kommen zu **Werkzeuge**, neben die Boote.
 6. **Die übrigen gemeinsamen Item-Tags.** Ein Barren aus einer anderen Mod mit dem gemeinsamen Barren-Tag kommt zum Beispiel zu **Barren, Edelsteine und Klumpen**.
 7. **Sein Tab im Kreativinventar,** etwa Baublöcke oder Kampf. Items aus dem Tab „Gebrauchsblöcke“ kommen zu **Funktionsblöcke**, Items aus dem Tab „Werkstoffe“ zu **Materialien**.
-8. **Sonst Sonstiges.** Dazu gehören auch Items, die nur im eigenen Kreativ-Tab einer Mod stehen.
+8. **Sonst Sonstiges.** Dazu gehören auch Schallplatten und Items, die nur im eigenen Kreativ-Tab einer Mod stehen.
 
 Unternehmensaktien kommen immer zuletzt, unter einer eigenen Überschrift.
 

@@ -64,10 +64,10 @@ An item goes into the first category that fits:
 2. **Ores.** Ores and raw ores such as raw iron go to **Ores and raw materials**, also other mods' ores with the common ore tag.
 3. **Crafting materials.** String, leather, sticks, dyes and the like go to **Materials**, by the item tags that mods share.
 4. **Wood.** Logs, planks and what is made of them go to **Wood**, wooden doors, buttons and pressure plates too.
-5. **The Redstone tab.** Everything in the creative inventory's Redstone Blocks tab goes to **Redstone**, as in that tab also chests, furnaces and minecarts.
+5. **The Redstone tab.** What the creative inventory's Redstone Blocks tab lists goes to **Redstone**: redstone dust, torch and lamp, repeaters, comparators, buttons, stone and metal pressure plates, rails, pistons, hoppers, droppers, dispensers, observers, TNT, and slime and honey blocks. Items that the Functional Blocks tab lists too go to **Functional blocks** instead, such as chests, barrels, furnaces, lecterns, jukeboxes, note blocks and cauldrons. The redstone torch and lamp stay in **Redstone**. Minecarts go to **Tools**, next to the boats.
 6. **The other shared item tags.** For example, another mod's ingot with the common ingot tag goes to **Ingots, gems and nuggets**.
 7. **Its creative inventory tab,** such as Building Blocks or Combat. Items of the Functional Blocks tab go to **Functional blocks**, items of the Ingredients tab to **Materials**.
-8. **Otherwise Other.** This includes items that are only in a mod's own creative tab.
+8. **Otherwise Other.** This includes music discs and items that are only in a mod's own creative tab.
 
 Company shares always come last, under their own heading.
 
