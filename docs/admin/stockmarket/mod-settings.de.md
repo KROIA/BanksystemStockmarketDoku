@@ -105,6 +105,7 @@ Jede Integration ist ein Abschnitt mit einem An/Aus-Kästchen in seiner Kopfzeil
 | **Web-Oberfläche (nur lesen)** | `WEB_INTERFACE_ENABLED` | aus | Siehe [Web-Oberfläche](../web-interface.md). |
 | **Port** | `WEB_INTERFACE_PORT` | `8090` | Der Port der Web-Oberfläche, 1024 bis 65535. |
 | **Item-Texturen herunterladen** | `WEB_INTERFACE_DOWNLOAD_TEXTURES` | an | Ein dedizierter Master-Server lädt einmal den Minecraft-Client von Mojang herunter, damit die Web-Oberfläche Vanilla-Item-Icons zeigt. Siehe [Item-Icons](../web-interface.md#item-icons). |
+| **Reihenfolge der Kategorien** | `WEB_INTERFACE_CATEGORY_ORDER` | Erze und Rohstoffe … Sonstiges | Die Reihenfolge der Überschriften in der Marktliste der Web-Oberfläche: die 15 Kategorien in einer Liste, jede mit ▲/▼, um sie nach oben oder unten zu verschieben. Die Standard-Reihenfolge steht unter [Marktkategorien](../web-interface.md#market-categories). Wirkt ohne Neustart. |
 
 ## Verwandte Seiten { #related-pages }
 

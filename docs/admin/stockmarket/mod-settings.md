@@ -105,6 +105,7 @@ Each integration is a section with an on/off box in its header.
 | **Web interface (read-only)** | `WEB_INTERFACE_ENABLED` | off | See [Web interface](../web-interface.md). |
 | **Port** | `WEB_INTERFACE_PORT` | `8090` | The web interface's port, 1024 to 65535. |
 | **Download item textures** | `WEB_INTERFACE_DOWNLOAD_TEXTURES` | on | A dedicated master server downloads the Minecraft client once from Mojang, so the web interface shows vanilla item icons. See [Item icons](../web-interface.md#item-icons). |
+| **Category order** | `WEB_INTERFACE_CATEGORY_ORDER` | Ores and raw materials … Other | The order of the headings in the web interface's market list: the 15 categories in a list, each with ▲/▼ to move it up or down. The default order is listed under [Market categories](../web-interface.md#market-categories). Takes effect without a restart. |
 
 ## Related pages
 

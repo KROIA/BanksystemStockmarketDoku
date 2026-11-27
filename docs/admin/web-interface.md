@@ -27,7 +27,7 @@ The port must be between 1024 and 65535. It can't be the game port, the [network
 
 ## What the page shows
 
-- **The market list** on the left, with a search box. Click a market to open it. The markets are sorted by item type, like the creative inventory. Names include enchantments and potion effects, for example *Enchanted Book (Sharpness V)*. If two markets still have the same name, each gets its market number after it, such as *#4*.
+- **The market list** on the left, with a search box. Click a market to open it. The markets are grouped under headings by [item category](#market-categories), with company shares last. Within a category they follow the creative inventory order. While you search, categories without a match are hidden. Click a heading to fold it in or out. Names include enchantments and potion effects, for example *Enchanted Book (Sharpness V)*. If two markets still have the same name, each gets its market number after it, such as *#4*.
 - **The price chart**, as **Candles** or as a **Line**, with time frames from 1 minute to 1 day. With **Candles: use in-game time** on, the time frames are in-game hours, days and weeks instead.
 - **Pair**: the price of one item in another, as in [item for item](../stockmarket/pair-trading.md) trading. Choose **I have** and **I want**.
 - **Order book depth**: how many items are offered around the current price.
@@ -35,6 +35,37 @@ The port must be between 1024 and 65535. It can't be the game port, the [network
 - **Recent trades (24 h)**: time, buy or sell, amount and average price.
 
 Prices and the order book update every 2 seconds, the trades every 5 seconds.
+
+## Market categories
+
+The mod puts every item market into one of 15 categories by itself, also markets of items from other mods. You don't set anything per market. By default the order is:
+
+1. Ores and raw materials
+2. Ingots, gems and nuggets
+3. Storage blocks
+4. Wood
+5. Building blocks
+6. Colored blocks
+7. Natural blocks and plants
+8. Farming and crops
+9. Food
+10. Potions
+11. Enchantments
+12. Tools
+13. Weapons and armor
+14. Redstone
+15. Other
+
+An item goes into the first category that fits:
+
+1. **What it is.** Enchanted books go to **Enchantments**, potions and tipped arrows to **Potions**, everything you can eat to **Food**.
+2. **The item tags that mods share.** For example, another mod's ore with the common ore tag goes to **Ores and raw materials**, and its ingot to **Ingots, gems and nuggets**.
+3. **Its creative inventory tab,** such as Building Blocks or Combat.
+4. **Otherwise Other.** This includes items that are only in a mod's own creative tab.
+
+Company shares always come last, under their own heading.
+
+To change the order, open the Mod Settings and go to **Integrations** → **Web interface (read-only)**. Under **Category order** (`WEB_INTERFACE_CATEGORY_ORDER`), ▲/▼ move a category up or down. Click **Apply**. An open page shows the new order within a few seconds, no restart needed. See [Mod Settings](stockmarket/mod-settings.md#integrations).
 
 ## Item icons
 

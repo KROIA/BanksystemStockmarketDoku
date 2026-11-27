@@ -27,7 +27,7 @@ Der Port muss zwischen 1024 und 65535 liegen. Er darf nicht der Spielport, der P
 
 ## Was die Seite zeigt { #what-the-page-shows }
 
-- **Die Marktliste** links, mit einem Suchfeld. Klicke auf einen Markt, um ihn zu öffnen. Die Märkte sind nach Art des Items sortiert, wie im Kreativinventar. Die Namen enthalten Verzauberungen und Trankwirkungen, zum Beispiel *Enchanted Book (Sharpness V)*. Haben zwei Märkte trotzdem denselben Namen, bekommt jeder seine Marktnummer dahinter, etwa *#4*.
+- **Die Marktliste** links, mit einem Suchfeld. Klicke auf einen Markt, um ihn zu öffnen. Die Märkte stehen nach [Item-Kategorie](#market-categories) unter Überschriften, Unternehmensaktien zuletzt. Innerhalb einer Kategorie folgen sie der Reihenfolge des Kreativinventars. Während du suchst, sind Kategorien ohne Treffer ausgeblendet. Ein Klick auf eine Überschrift klappt sie zu oder wieder auf. Die Namen enthalten Verzauberungen und Trankwirkungen, zum Beispiel *Enchanted Book (Sharpness V)*. Haben zwei Märkte trotzdem denselben Namen, bekommt jeder seine Marktnummer dahinter, etwa *#4*.
 - **Das Preischart**, als **Candles** oder als **Line**, mit Zeiträumen von 1 Minute bis 1 Tag. Mit **Kerzen: Spielzeit verwenden** sind die Zeiträume stattdessen Stunden, Tage und Wochen im Spiel.
 - **Pair**: der Preis eines Items in einem anderen, wie beim Handel [Item gegen Item](../stockmarket/pair-trading.md). Wähle **I have** und **I want**.
 - **Order book depth**: wie viele Items rund um den aktuellen Preis angeboten werden.
@@ -35,6 +35,39 @@ Der Port muss zwischen 1024 und 65535 liegen. Er darf nicht der Spielport, der P
 - **Recent trades (24 h)**: Zeit, Kauf oder Verkauf, Menge und Durchschnittspreis.
 
 Preise und Orderbuch werden alle 2 Sekunden aktualisiert, die Trades alle 5 Sekunden.
+
+## Marktkategorien { #market-categories }
+
+Die Mod ordnet jeden Item-Markt selbst einer von 15 Kategorien zu, auch Märkte für Items aus anderen Mods. Du musst pro Markt nichts einstellen. Standardmäßig ist die Reihenfolge:
+
+1. Erze und Rohstoffe
+2. Barren, Edelsteine und Klumpen
+3. Speicherblöcke
+4. Holz
+5. Baublöcke
+6. Farbige Blöcke
+7. Naturblöcke und Pflanzen
+8. Landwirtschaft und Feldfrüchte
+9. Nahrung
+10. Tränke
+11. Verzauberungen
+12. Werkzeuge
+13. Waffen und Rüstung
+14. Redstone
+15. Sonstiges
+
+Auf der Webseite eines dedizierten Servers stehen die Überschriften auf Englisch.
+
+Ein Item kommt in die erste Kategorie, die passt:
+
+1. **Was es ist.** Verzauberte Bücher kommen zu **Verzauberungen**, Tränke und getränkte Pfeile zu **Tränke**, alles Essbare zu **Nahrung**.
+2. **Die Item-Tags, die Mods gemeinsam verwenden.** Ein Erz aus einer anderen Mod mit dem gemeinsamen Erz-Tag kommt zum Beispiel zu **Erze und Rohstoffe**, sein Barren zu **Barren, Edelsteine und Klumpen**.
+3. **Sein Tab im Kreativinventar,** etwa Baublöcke oder Kampf.
+4. **Sonst Sonstiges.** Dazu gehören auch Items, die nur im eigenen Kreativ-Tab einer Mod stehen.
+
+Unternehmensaktien kommen immer zuletzt, unter einer eigenen Überschrift.
+
+Um die Reihenfolge zu ändern, öffne die Mod-Einstellungen und gehe zu **Integrationen** → **Web-Oberfläche (nur lesen)**. Bei **Reihenfolge der Kategorien** (`WEB_INTERFACE_CATEGORY_ORDER`) verschieben ▲/▼ eine Kategorie nach oben oder unten. Klicke auf **Anwenden**. Eine offene Seite zeigt die neue Reihenfolge nach wenigen Sekunden, ohne Neustart. Siehe [Mod-Einstellungen](stockmarket/mod-settings.md#integrations).
 
 ## Item-Icons { #item-icons }
 
