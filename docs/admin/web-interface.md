@@ -71,6 +71,13 @@ An item goes into the first category that fits:
 
 Company shares always come last, under their own heading.
 
+Players can fold the categories on the page:
+
+- Click a heading to fold or open just that category.
+- The **Collapse all** button under the search box folds every category at once, also those the search hides. When all shown categories are folded, it reads **Expand all** and opens them all again.
+- Typing in the search box opens every category with a matching market. Clearing the search doesn't fold them again, and the page's regular updates never open a folded category.
+- The page only remembers which categories are folded while it is open. After a reload, all categories are open again.
+
 To change the order, open the Mod Settings and go to **Integrations** → **Web interface (read-only)**. Under **Category order** (`WEB_INTERFACE_CATEGORY_ORDER`), ▲/▼ move a category up or down. Click **Apply**. An open page shows the new order within a few seconds, no restart needed. When an update adds categories, a saved order keeps your order and gets the new categories at their default position. See [Mod Settings](stockmarket/mod-settings.md#integrations).
 
 ## Item icons

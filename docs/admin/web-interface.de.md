@@ -73,6 +73,15 @@ Ein Item kommt in die erste Kategorie, die passt:
 
 Unternehmensaktien kommen immer zuletzt, unter einer eigenen Überschrift.
 
+Spieler können die Kategorien auf der Seite zuklappen:
+
+- Ein Klick auf eine Überschrift klappt nur diese Kategorie zu oder auf.
+- Der Knopf **Collapse all** unter dem Suchfeld klappt alle Kategorien auf einmal zu, auch die, die die Suche gerade ausblendet. Sind alle angezeigten Kategorien zugeklappt, heißt er **Expand all** und klappt alle wieder auf.
+- Wenn du ins Suchfeld tippst, klappt jede Kategorie mit einem passenden Markt auf. Leerst du die Suche, klappen sie nicht wieder zu, und die regelmäßige Aktualisierung der Seite klappt nie eine zugeklappte Kategorie auf.
+- Welche Kategorien zugeklappt sind, merkt sich die Seite nur, solange sie offen ist. Nach dem Neuladen sind wieder alle Kategorien aufgeklappt.
+
+Den Knopf beschriftet die Webseite immer auf Englisch.
+
 Um die Reihenfolge zu ändern, öffne die Mod-Einstellungen und gehe zu **Integrationen** → **Web-Oberfläche (nur lesen)**. Bei **Reihenfolge der Kategorien** (`WEB_INTERFACE_CATEGORY_ORDER`) verschieben ▲/▼ eine Kategorie nach oben oder unten. Klicke auf **Anwenden**. Eine offene Seite zeigt die neue Reihenfolge nach wenigen Sekunden, ohne Neustart. Bringt ein Update neue Kategorien, behält eine gespeicherte Reihenfolge deine Anordnung und bekommt die neuen Kategorien an ihrer Standardposition dazu. Siehe [Mod-Einstellungen](stockmarket/mod-settings.md#integrations).
 
 ## Item-Icons { #item-icons }
