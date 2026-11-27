@@ -38,36 +38,42 @@ Preise und Orderbuch werden alle 2 Sekunden aktualisiert, die Trades alle 5 Seku
 
 ## Marktkategorien { #market-categories }
 
-Die Mod ordnet jeden Item-Markt selbst einer von 15 Kategorien zu, auch Märkte für Items aus anderen Mods. Du musst pro Markt nichts einstellen. Standardmäßig ist die Reihenfolge:
+Die Mod ordnet jeden Item-Markt selbst einer von 17 Kategorien zu, auch Märkte für Items aus anderen Mods. Du musst pro Markt nichts einstellen. Standardmäßig ist die Reihenfolge:
 
 1. Erze und Rohstoffe
 2. Barren, Edelsteine und Klumpen
-3. Speicherblöcke
-4. Holz
-5. Baublöcke
-6. Farbige Blöcke
-7. Naturblöcke und Pflanzen
-8. Landwirtschaft und Feldfrüchte
-9. Nahrung
-10. Tränke
-11. Verzauberungen
-12. Werkzeuge
-13. Waffen und Rüstung
-14. Redstone
-15. Sonstiges
+3. Materialien
+4. Speicherblöcke
+5. Holz
+6. Baublöcke
+7. Farbige Blöcke
+8. Naturblöcke und Pflanzen
+9. Landwirtschaft und Feldfrüchte
+10. Nahrung
+11. Tränke
+12. Verzauberungen
+13. Werkzeuge
+14. Waffen und Rüstung
+15. Funktionsblöcke
+16. Redstone
+17. Sonstiges
 
 Auf der Webseite eines dedizierten Servers stehen die Überschriften auf Englisch.
 
 Ein Item kommt in die erste Kategorie, die passt:
 
 1. **Was es ist.** Verzauberte Bücher kommen zu **Verzauberungen**, Tränke und getränkte Pfeile zu **Tränke**, alles Essbare zu **Nahrung**.
-2. **Die Item-Tags, die Mods gemeinsam verwenden.** Ein Erz aus einer anderen Mod mit dem gemeinsamen Erz-Tag kommt zum Beispiel zu **Erze und Rohstoffe**, sein Barren zu **Barren, Edelsteine und Klumpen**.
-3. **Sein Tab im Kreativinventar,** etwa Baublöcke oder Kampf.
-4. **Sonst Sonstiges.** Dazu gehören auch Items, die nur im eigenen Kreativ-Tab einer Mod stehen.
+2. **Erze.** Erze und rohe Erze wie Roheisen kommen zu **Erze und Rohstoffe**, auch Erze anderer Mods mit dem gemeinsamen Erz-Tag.
+3. **Materialien zum Herstellen.** Faden, Leder, Stöcke, Farbstoffe und Ähnliches kommen über die gemeinsamen Item-Tags der Mods zu **Materialien**.
+4. **Holz.** Stämme, Bretter und was daraus gemacht ist, kommen zu **Holz**, auch Holztüren, Holzknöpfe und Holzdruckplatten.
+5. **Der Redstone-Tab.** Alles im Tab „Redstone“ des Kreativinventars kommt zu **Redstone**, wie in diesem Tab auch Truhen, Öfen und Loren.
+6. **Die übrigen gemeinsamen Item-Tags.** Ein Barren aus einer anderen Mod mit dem gemeinsamen Barren-Tag kommt zum Beispiel zu **Barren, Edelsteine und Klumpen**.
+7. **Sein Tab im Kreativinventar,** etwa Baublöcke oder Kampf. Items aus dem Tab „Gebrauchsblöcke“ kommen zu **Funktionsblöcke**, Items aus dem Tab „Werkstoffe“ zu **Materialien**.
+8. **Sonst Sonstiges.** Dazu gehören auch Items, die nur im eigenen Kreativ-Tab einer Mod stehen.
 
 Unternehmensaktien kommen immer zuletzt, unter einer eigenen Überschrift.
 
-Um die Reihenfolge zu ändern, öffne die Mod-Einstellungen und gehe zu **Integrationen** → **Web-Oberfläche (nur lesen)**. Bei **Reihenfolge der Kategorien** (`WEB_INTERFACE_CATEGORY_ORDER`) verschieben ▲/▼ eine Kategorie nach oben oder unten. Klicke auf **Anwenden**. Eine offene Seite zeigt die neue Reihenfolge nach wenigen Sekunden, ohne Neustart. Siehe [Mod-Einstellungen](stockmarket/mod-settings.md#integrations).
+Um die Reihenfolge zu ändern, öffne die Mod-Einstellungen und gehe zu **Integrationen** → **Web-Oberfläche (nur lesen)**. Bei **Reihenfolge der Kategorien** (`WEB_INTERFACE_CATEGORY_ORDER`) verschieben ▲/▼ eine Kategorie nach oben oder unten. Klicke auf **Anwenden**. Eine offene Seite zeigt die neue Reihenfolge nach wenigen Sekunden, ohne Neustart. Bringt ein Update neue Kategorien, behält eine gespeicherte Reihenfolge deine Anordnung und bekommt die neuen Kategorien an ihrer Standardposition dazu. Siehe [Mod-Einstellungen](stockmarket/mod-settings.md#integrations).
 
 ## Item-Icons { #item-icons }
 

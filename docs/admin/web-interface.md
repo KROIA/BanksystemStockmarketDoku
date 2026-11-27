@@ -38,34 +38,40 @@ Prices and the order book update every 2 seconds, the trades every 5 seconds.
 
 ## Market categories
 
-The mod puts every item market into one of 15 categories by itself, also markets of items from other mods. You don't set anything per market. By default the order is:
+The mod puts every item market into one of 17 categories by itself, also markets of items from other mods. You don't set anything per market. By default the order is:
 
 1. Ores and raw materials
 2. Ingots, gems and nuggets
-3. Storage blocks
-4. Wood
-5. Building blocks
-6. Colored blocks
-7. Natural blocks and plants
-8. Farming and crops
-9. Food
-10. Potions
-11. Enchantments
-12. Tools
-13. Weapons and armor
-14. Redstone
-15. Other
+3. Materials
+4. Storage blocks
+5. Wood
+6. Building blocks
+7. Colored blocks
+8. Natural blocks and plants
+9. Farming and crops
+10. Food
+11. Potions
+12. Enchantments
+13. Tools
+14. Weapons and armor
+15. Functional blocks
+16. Redstone
+17. Other
 
 An item goes into the first category that fits:
 
 1. **What it is.** Enchanted books go to **Enchantments**, potions and tipped arrows to **Potions**, everything you can eat to **Food**.
-2. **The item tags that mods share.** For example, another mod's ore with the common ore tag goes to **Ores and raw materials**, and its ingot to **Ingots, gems and nuggets**.
-3. **Its creative inventory tab,** such as Building Blocks or Combat.
-4. **Otherwise Other.** This includes items that are only in a mod's own creative tab.
+2. **Ores.** Ores and raw ores such as raw iron go to **Ores and raw materials**, also other mods' ores with the common ore tag.
+3. **Crafting materials.** String, leather, sticks, dyes and the like go to **Materials**, by the item tags that mods share.
+4. **Wood.** Logs, planks and what is made of them go to **Wood**, wooden doors, buttons and pressure plates too.
+5. **The Redstone tab.** Everything in the creative inventory's Redstone Blocks tab goes to **Redstone**, as in that tab also chests, furnaces and minecarts.
+6. **The other shared item tags.** For example, another mod's ingot with the common ingot tag goes to **Ingots, gems and nuggets**.
+7. **Its creative inventory tab,** such as Building Blocks or Combat. Items of the Functional Blocks tab go to **Functional blocks**, items of the Ingredients tab to **Materials**.
+8. **Otherwise Other.** This includes items that are only in a mod's own creative tab.
 
 Company shares always come last, under their own heading.
 
-To change the order, open the Mod Settings and go to **Integrations** → **Web interface (read-only)**. Under **Category order** (`WEB_INTERFACE_CATEGORY_ORDER`), ▲/▼ move a category up or down. Click **Apply**. An open page shows the new order within a few seconds, no restart needed. See [Mod Settings](stockmarket/mod-settings.md#integrations).
+To change the order, open the Mod Settings and go to **Integrations** → **Web interface (read-only)**. Under **Category order** (`WEB_INTERFACE_CATEGORY_ORDER`), ▲/▼ move a category up or down. Click **Apply**. An open page shows the new order within a few seconds, no restart needed. When an update adds categories, a saved order keeps your order and gets the new categories at their default position. See [Mod Settings](stockmarket/mod-settings.md#integrations).
 
 ## Item icons
 
