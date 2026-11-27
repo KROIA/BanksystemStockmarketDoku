@@ -27,7 +27,7 @@ Der Port muss zwischen 1024 und 65535 liegen. Er darf nicht der Spielport, der P
 
 ## Was die Seite zeigt { #what-the-page-shows }
 
-- **Die Marktliste** links, mit einem Suchfeld. Klicke auf einen Markt, um ihn zu öffnen.
+- **Die Marktliste** links, mit einem Suchfeld. Klicke auf einen Markt, um ihn zu öffnen. Die Märkte sind nach Art des Items sortiert, wie im Kreativinventar. Die Namen enthalten Verzauberungen und Trankwirkungen, zum Beispiel *Enchanted Book (Sharpness V)*. Haben zwei Märkte trotzdem denselben Namen, bekommt jeder seine Marktnummer dahinter, etwa *#4*.
 - **Das Preischart**, als **Candles** oder als **Line**, mit Zeiträumen von 1 Minute bis 1 Tag. Mit **Kerzen: Spielzeit verwenden** sind die Zeiträume stattdessen Stunden, Tage und Wochen im Spiel.
 - **Pair**: der Preis eines Items in einem anderen, wie beim Handel [Item gegen Item](../stockmarket/pair-trading.md). Wähle **I have** und **I want**.
 - **Order book depth**: wie viele Items rund um den aktuellen Preis angeboten werden.
@@ -35,6 +35,17 @@ Der Port muss zwischen 1024 und 65535 liegen. Er darf nicht der Spielport, der P
 - **Recent trades (24 h)**: Zeit, Kauf oder Verkauf, Menge und Durchschnittspreis.
 
 Preise und Orderbuch werden alle 2 Sekunden aktualisiert, die Trades alle 5 Sekunden.
+
+## Item-Icons { #item-icons }
+
+Die Seite zeigt zu jedem Item sein Icon. Vanilla-Items brauchen dafür die Minecraft-Texturen, und die hat ein dedizierter Server nicht. Ein Item ohne Icon zeigt stattdessen ein farbiges Feld mit seinen Anfangsbuchstaben.
+
+Dafür gibt es **Item-Texturen herunterladen** (`WEB_INTERFACE_DOWNLOAD_TEXTURES`) unter **Integrationen**. Die Einstellung ist standardmäßig an. Solange die Web-Oberfläche läuft, lädt ein dedizierter Master-Server einmal den Minecraft-Client seiner Version von Mojang herunter, etwa 27 MB für 1.21.1. Er speichert die Datei in `config/StockMarket/web/`, prüft sie gegen die von Mojang veröffentlichte Prüfsumme und liest nur die Item-Texturen daraus. Die Einstellung wirkt ohne Neustart.
+
+- Einzelspieler- und LAN-Spiele laden nie etwas herunter. Sie verwenden die Texturen des Spiels.
+- Schlägt der Download fehl, zum Beispiel weil der Server Mojang nicht erreicht, zeigt das Log *item texture download failed*. Der Server versucht es beim nächsten Start oder bei der nächsten Änderung in den Mod-Einstellungen erneut.
+
+Soll dein Server nichts herunterladen, schalte die Einstellung aus. Kopiere dann selbst ein Minecraft-Client-Jar oder ein Ressourcenpaket mit den Item-Texturen nach `config/StockMarket/web/`. Im offiziellen Launcher liegt das Client-Jar unter `.minecraft/versions/<version>/<version>.jar`. Die Web-Oberfläche liest diesen Ordner beim Start, also starte den Server neu oder schalte die Web-Oberfläche aus und wieder ein.
 
 ## Wo sie läuft { #where-it-runs }
 

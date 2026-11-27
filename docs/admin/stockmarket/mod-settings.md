@@ -104,6 +104,7 @@ Each integration is a section with an on/off box in its header.
 | **Discord feed (trades and alerts)** | `DISCORD_ENABLED` | off | See [Discord feed](../discord.md). |
 | **Web interface (read-only)** | `WEB_INTERFACE_ENABLED` | off | See [Web interface](../web-interface.md). |
 | **Port** | `WEB_INTERFACE_PORT` | `8090` | The web interface's port, 1024 to 65535. |
+| **Download item textures** | `WEB_INTERFACE_DOWNLOAD_TEXTURES` | on | A dedicated master server downloads the Minecraft client once from Mojang, so the web interface shows vanilla item icons. See [Item icons](../web-interface.md#item-icons). |
 
 ## Related pages
 

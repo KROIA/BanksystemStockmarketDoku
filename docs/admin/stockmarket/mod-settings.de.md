@@ -104,6 +104,7 @@ Jede Integration ist ein Abschnitt mit einem An/Aus-Kästchen in seiner Kopfzeil
 | **Discord-Feed (Trades und Warnungen)** | `DISCORD_ENABLED` | aus | Siehe [Discord-Feed](../discord.md). |
 | **Web-Oberfläche (nur lesen)** | `WEB_INTERFACE_ENABLED` | aus | Siehe [Web-Oberfläche](../web-interface.md). |
 | **Port** | `WEB_INTERFACE_PORT` | `8090` | Der Port der Web-Oberfläche, 1024 bis 65535. |
+| **Item-Texturen herunterladen** | `WEB_INTERFACE_DOWNLOAD_TEXTURES` | an | Ein dedizierter Master-Server lädt einmal den Minecraft-Client von Mojang herunter, damit die Web-Oberfläche Vanilla-Item-Icons zeigt. Siehe [Item-Icons](../web-interface.md#item-icons). |
 
 ## Verwandte Seiten { #related-pages }
 

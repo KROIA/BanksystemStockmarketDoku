@@ -27,7 +27,7 @@ The port must be between 1024 and 65535. It can't be the game port, the [network
 
 ## What the page shows
 
-- **The market list** on the left, with a search box. Click a market to open it.
+- **The market list** on the left, with a search box. Click a market to open it. The markets are sorted by item type, like the creative inventory. Names include enchantments and potion effects, for example *Enchanted Book (Sharpness V)*. If two markets still have the same name, each gets its market number after it, such as *#4*.
 - **The price chart**, as **Candles** or as a **Line**, with time frames from 1 minute to 1 day. With **Candles: use in-game time** on, the time frames are in-game hours, days and weeks instead.
 - **Pair**: the price of one item in another, as in [item for item](../stockmarket/pair-trading.md) trading. Choose **I have** and **I want**.
 - **Order book depth**: how many items are offered around the current price.
@@ -35,6 +35,17 @@ The port must be between 1024 and 65535. It can't be the game port, the [network
 - **Recent trades (24 h)**: time, buy or sell, amount and average price.
 
 Prices and the order book update every 2 seconds, the trades every 5 seconds.
+
+## Item icons
+
+The page shows each item's icon. Vanilla items need the Minecraft textures, and a dedicated server doesn't have them. An item without an icon shows a coloured badge with its initials instead.
+
+**Download item textures** (`WEB_INTERFACE_DOWNLOAD_TEXTURES`) in **Integrations** fixes this. It is on by default. While the web interface is on, a dedicated master server downloads the Minecraft client of its version once from Mojang, about 27 MB for 1.21.1. It stores the file in `config/StockMarket/web/`, checks it against Mojang's published checksum and only reads the item textures from it. The setting takes effect without a restart.
+
+- Singleplayer and LAN games never download anything. They use the game's own textures.
+- If the download fails, for example because the server can't reach Mojang, the log shows *item texture download failed*. The server tries again at the next start or the next change in the Mod Settings.
+
+If your server shouldn't download anything, turn the setting off. Then copy a Minecraft client jar or a resource pack with the item textures into `config/StockMarket/web/` yourself. In the official launcher, the client jar is `.minecraft/versions/<version>/<version>.jar`. The web interface reads this folder when it starts, so restart the server or turn the web interface off and on again.
 
 ## Where it runs
 
