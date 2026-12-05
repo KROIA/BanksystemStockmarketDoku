@@ -7,7 +7,7 @@ hide:
 
 # Default events
 
-StockMarket ships 73 news events. On the first start they are written to `config/StockMarket/news/DefaultEvents/`, one file per event, each with a picture in `pictures/`. Every event has its texts in English, German and Simplified Chinese. To change or switch off one of them, see [Changing a shipped event](config-files.md#changing-a-shipped-event).
+StockMarket ships 82 news events. On the first start they are written to `config/StockMarket/news/DefaultEvents/`, one file per event, each with a picture in `pictures/`. Every event has its texts in English, German and Simplified Chinese. To change or switch off one of them, see [Changing a shipped event](config-files.md#changing-a-shipped-event).
 
 ## Reading the tables
 
@@ -42,7 +42,7 @@ Notes under the effect mean:
 
 ## The events
 
-### Commodities (26)
+### Commodities (29)
 
 <table markdown>
 <thead>
@@ -321,6 +321,77 @@ Notes under the effect mean:
 </td>
 </tr>
 <tr markdown>
+<td markdown="span">![The great coastal copper seam runs dry](../../../assets/images/stockmarket/news/events/copper_seam_depleted.png){ .news-pic width="96" loading="lazy" }</td>
+<td markdown="span">The great coastal copper seam runs dry</td>
+<td markdown="span">`copper_seam_depleted`<br><details class="json-toggle"><summary>JSON</summary></details></td>
+<td markdown="span">![Copper ingot](../../../assets/images/stockmarket/news/items/copper_ingot.png){ .item-icon .no-zoom width="32" } `copper_ingot`<br>![Copper block](../../../assets/images/stockmarket/news/items/copper_block.png){ .item-icon .no-zoom width="32" } `copper_block`<br>![Raw copper](../../../assets/images/stockmarket/news/items/raw_copper.png){ .item-icon .no-zoom width="32" } `raw_copper` ×0.8</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `copper_seam_discovery`</td>
+</tr>
+<tr class="event-json" markdown>
+<td colspan="5" markdown="block">
+
+```json
+{
+  "id": "copper_seam_depleted",
+  "picture": "copper_seam_depleted.png",
+  "headline": {
+    "en_us": "The great coastal copper seam runs dry",
+    "zh_cn": "沿海大铜矿脉已告枯竭",
+    "de_de": "Die große Kupferader an der Küste ist erschöpft"
+  },
+  "text": {
+    "en_us": "The copper seam in the coastal cliffs that kept the foundries busy is giving out, its last galleries yielding little but bare rock. With the flood of raw ore drying up, traders expect ingots, blocks and raw copper to recover slowly to the prices they fetched before the find.",
+    "zh_cn": "曾让铸造厂忙碌不停的沿海崖壁铜矿脉正在枯竭，最后几条坑道几乎只挖出光秃的岩石。随着粗矿洪流逐渐断绝，商人预计铜锭、铜块与粗铜的价格将缓慢回升至发现矿脉之前的水平。",
+    "de_de": "Die Kupferader in den Küstenklippen, die die Gießereien auslastete, versiegt; ihre letzten Stollen liefern kaum mehr als nackten Fels. Da die Flut an Roherz nachlässt, erwarten Händler, dass sich Barren, Blöcke und Rohkupfer langsam wieder auf die Preise von vor dem Fund erholen."
+  },
+  "category": "commodities",
+  "weight": 10,
+  "undoes": "copper_seam_discovery",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
+  },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": 0.25,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "item": "minecraft:copper_ingot",
+      "weightFactor": 1.0
+    },
+    {
+      "item": "minecraft:copper_block",
+      "weightFactor": 1.0
+    },
+    {
+      "item": "minecraft:raw_copper",
+      "weightFactor": 0.8
+    }
+  ]
+}
+```
+
+</td>
+</tr>
+<tr markdown>
 <td markdown="span">![Nether quartz glut buries the market!](../../../assets/images/stockmarket/news/events/nether_quartz_glut.png){ .news-pic width="96" loading="lazy" }</td>
 <td markdown="span">Nether quartz glut buries the market!</td>
 <td markdown="span">`nether_quartz_glut`<br><details class="json-toggle"><summary>JSON</summary></details></td>
@@ -405,6 +476,69 @@ Notes under the effect mean:
     "durationSeconds": 3000,
     "reversal": "none"
   },
+  "markets": [
+    {
+      "item": "minecraft:amethyst_shard",
+      "weightFactor": 1.0
+    }
+  ]
+}
+```
+
+</td>
+</tr>
+<tr markdown>
+<td markdown="span">![The great geode is mined out - amethyst grows scarce again](../../../assets/images/stockmarket/news/events/amethyst_geode_exhausted.png){ .news-pic width="96" loading="lazy" }</td>
+<td markdown="span">The great geode is mined out - amethyst grows scarce again</td>
+<td markdown="span">`amethyst_geode_exhausted`<br><details class="json-toggle"><summary>JSON</summary></details></td>
+<td markdown="span">![Amethyst shard](../../../assets/images/stockmarket/news/items/amethyst_shard.png){ .item-icon .no-zoom width="32" } `amethyst_shard`</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `amethyst_geode_discovery`</td>
+</tr>
+<tr class="event-json" markdown>
+<td colspan="5" markdown="block">
+
+```json
+{
+  "id": "amethyst_geode_exhausted",
+  "picture": "amethyst_geode_exhausted.png",
+  "headline": {
+    "en_us": "The great geode is mined out - amethyst grows scarce again",
+    "zh_cn": "巨型晶洞已被采空——紫水晶再度稀缺",
+    "de_de": "Die große Geode ist erschöpft - Amethyst wird wieder knapp"
+  },
+  "text": {
+    "en_us": "The colossal geode that flooded the caravans with crystal has finally been stripped to bare stone. With the last clusters hauled away, amethyst is trickling in at its old pace again, and jewelers expect the price to climb slowly back to where it stood before the find.",
+    "zh_cn": "曾让商队满载晶体的巨型晶洞终于被采得只剩光秃岩壁。最后的晶簇运走之后，紫水晶又恢复了往日缓慢的供应节奏，珠宝商预计其价格将逐步回升至发现晶洞之前的水平。",
+    "de_de": "Die gewaltige Geode, die die Karawanen mit Kristall überschwemmte, ist endgültig bis auf den nackten Fels abgebaut. Seit die letzten Drusen fortgeschafft sind, kommt Amethyst wieder im alten Tempo herein, und Juweliere erwarten, dass der Preis langsam auf das Niveau von vor dem Fund zurückklettert."
+  },
+  "category": "commodities",
+  "weight": 10,
+  "undoes": "amethyst_geode_discovery",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
+  },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": 0.3,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
   "markets": [
     {
       "item": "minecraft:amethyst_shard",
@@ -1134,6 +1268,69 @@ Notes under the effect mean:
 </td>
 </tr>
 <tr markdown>
+<td markdown="span">![End raids resume - shulker shells return to market](../../../assets/images/stockmarket/news/events/shulker_raids_resume.png){ .news-pic width="96" loading="lazy" }</td>
+<td markdown="span">End raids resume - shulker shells return to market</td>
+<td markdown="span">`shulker_raids_resume`<br><details class="json-toggle"><summary>JSON</summary></details></td>
+<td markdown="span">![Shulker shell](../../../assets/images/stockmarket/news/items/shulker_shell.png){ .item-icon .no-zoom width="32" } `shulker_shell`</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `shulker_shell_shortage`</td>
+</tr>
+<tr class="event-json" markdown>
+<td colspan="5" markdown="block">
+
+```json
+{
+  "id": "shulker_raids_resume",
+  "picture": "shulker_raids_resume.png",
+  "headline": {
+    "en_us": "End raids resume - shulker shells return to market",
+    "zh_cn": "末地突袭重启——潜影壳重返市场",
+    "de_de": "End-Raubzüge laufen wieder - Shulker-Schalen kehren auf den Markt zurück"
+  },
+  "text": {
+    "en_us": "Fresh raiding parties have pushed back into the End cities, and the first crates of shulker shells are reaching the traders after a long drought. Merchants expect the shortage to ease, with the price sinking slowly back to its old level as supply recovers.",
+    "zh_cn": "新的突袭队重新深入末地城，久旱之后第一批潜影壳终于运抵商人手中。商人预计短缺将会缓解，随着供给恢复，价格将缓慢回落至往日水平。",
+    "de_de": "Neue Raubzüge sind wieder in die End-Städte vorgedrungen, und nach langer Durststrecke erreichen die ersten Kisten mit Shulker-Schalen die Händler. Kaufleute erwarten, dass die Knappheit nachlässt und der Preis mit dem wachsenden Angebot langsam auf sein altes Niveau sinkt."
+  },
+  "category": "commodities",
+  "weight": 10,
+  "undoes": "shulker_shell_shortage",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
+  },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": -0.3,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "item": "minecraft:shulker_shell",
+      "weightFactor": 1.0
+    }
+  ]
+}
+```
+
+</td>
+</tr>
+<tr markdown>
 <td markdown="span">![Outer islands yield a chorus-fruit glut](../../../assets/images/stockmarket/news/events/chorus_fruit_bumper_harvest.png){ .news-pic width="96" loading="lazy" }</td>
 <td markdown="span">Outer islands yield a chorus-fruit glut</td>
 <td markdown="span">`chorus_fruit_bumper_harvest`<br><details class="json-toggle"><summary>JSON</summary></details></td>
@@ -1509,7 +1706,7 @@ Notes under the effect mean:
 </tbody>
 </table>
 
-### Politics (7)
+### Politics (10)
 
 <table markdown>
 <thead>
@@ -1570,7 +1767,7 @@ Notes under the effect mean:
 <td markdown="span">Trade council abandons the gold standard!</td>
 <td markdown="span">`end_of_gold_standard`<br><details class="json-toggle"><summary>JSON</summary></details></td>
 <td markdown="span">![Gold ingot](../../../assets/images/stockmarket/news/items/gold_ingot.png){ .item-icon .no-zoom width="32" } `gold_ingot`</td>
-<td markdown="span">![Permanent chart: the price falls, moves to a new level and stays there](../../../assets/images/stockmarket/news/charts/permanent-down.svg){ .effect-chart .no-zoom width="64" }<br>:material-arrow-down-bold:{ .news-down } −20%, permanent<br>requirements</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `gold_reserve_standard`</td>
 </tr>
 <tr class="event-json" markdown>
 <td colspan="5" markdown="block">
@@ -1590,24 +1787,42 @@ Notes under the effect mean:
     "de_de": "Nach Jahren goldgedeckten Handels hat der Rat beschlossen, den Handel zwischen den Dörfern von den Goldreserven zu lösen. Die strukturelle Nachfrage, die den Goldpreis stützte, ist damit Geschichte, und Analysten erwarten, dass sich der alte Aufschlag dauerhaft abbaut."
   },
   "category": "politics",
-  "weight": 2,
-  "cooldownSeconds": 86400,
-  "impact": {
-    "type": "crash",
-    "peakFactor": -0.2,
-    "rampUpSeconds": 300,
-    "durationSeconds": 1500,
-    "reversal": "none"
+  "weight": 10,
+  "undoes": "gold_reserve_standard",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
   },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": -0.2,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
   "markets": [
-    { "item": "minecraft:gold_ingot", "weightFactor": 1.0 }
+    {
+      "item": "minecraft:gold_ingot",
+      "weightFactor": 1.0
+    }
   ],
-  "requires": [
-    { "type": "firedBefore", "eventId": "gold_reserve_standard", "minSecondsAgo": 10800 },
-    { "type": "notFired",    "eventId": "end_of_gold_standard" },
-    { "type": "keyEquals",   "key": "era", "value": "gold_standard" }
-  ],
-  "records": { "era": "fiat" }
+  "records": {
+    "era": "fiat"
+  }
 }
 ```
 
@@ -1653,6 +1868,73 @@ Notes under the effect mean:
   ],
   "requires": [
     { "type": "notFired", "eventId": "import_tariff_treaty" }
+  ]
+}
+```
+
+</td>
+</tr>
+<tr markdown>
+<td markdown="span">![Trade council lifts the import tariff on foreign metals](../../../assets/images/stockmarket/news/events/import_tariff_lifted.png){ .news-pic width="96" loading="lazy" }</td>
+<td markdown="span">Trade council lifts the import tariff on foreign metals</td>
+<td markdown="span">`import_tariff_lifted`<br><details class="json-toggle"><summary>JSON</summary></details></td>
+<td markdown="span">![Iron ingot](../../../assets/images/stockmarket/news/items/iron_ingot.png){ .item-icon .no-zoom width="32" } `iron_ingot`<br>![Gold ingot](../../../assets/images/stockmarket/news/items/gold_ingot.png){ .item-icon .no-zoom width="32" } `gold_ingot` ×0.8</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `import_tariff_treaty`</td>
+</tr>
+<tr class="event-json" markdown>
+<td colspan="5" markdown="block">
+
+```json
+{
+  "id": "import_tariff_lifted",
+  "picture": "import_tariff_lifted.png",
+  "headline": {
+    "en_us": "Trade council lifts the import tariff on foreign metals",
+    "zh_cn": "贸易议会取消外国金属进口关税",
+    "de_de": "Handelsrat hebt den Einfuhrzoll auf ausländische Metalle auf"
+  },
+  "text": {
+    "en_us": "Under pressure from smiths and builders the trade council has torn up its import tariff treaty. Foreign iron and gold cross the border without a surcharge again, and analysts expect the premium to fade slowly until prices are back at their old level.",
+    "zh_cn": "在铁匠与建筑商的压力下，贸易议会废止了进口关税协定。外国铁与金再度免附加费入境，分析师预计溢价将逐步消退，直至价格回到原来的水平。",
+    "de_de": "Auf Druck der Schmiede und Baumeister hat der Handelsrat seinen Einfuhrzoll-Vertrag aufgekündigt. Ausländisches Eisen und Gold überqueren die Grenze wieder ohne Aufschlag, und Analysten erwarten, dass der Zuschlag langsam schwindet, bis die Preise wieder auf ihrem alten Niveau liegen."
+  },
+  "category": "politics",
+  "weight": 10,
+  "undoes": "import_tariff_treaty",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
+  },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": -0.18,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "item": "minecraft:iron_ingot",
+      "weightFactor": 1.0
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "weightFactor": 0.8
+    }
   ]
 }
 ```
@@ -1718,6 +2000,73 @@ Notes under the effect mean:
 </td>
 </tr>
 <tr markdown>
+<td markdown="span">![The mint completes the great recoinage](../../../assets/images/stockmarket/news/events/mint_recoinage_completed.png){ .news-pic width="96" loading="lazy" }</td>
+<td markdown="span">The mint completes the great recoinage</td>
+<td markdown="span">`mint_recoinage_completed`<br><details class="json-toggle"><summary>JSON</summary></details></td>
+<td markdown="span">![Gold ingot](../../../assets/images/stockmarket/news/items/gold_ingot.png){ .item-icon .no-zoom width="32" } `gold_ingot`<br>![Iron ingot](../../../assets/images/stockmarket/news/items/iron_ingot.png){ .item-icon .no-zoom width="32" } `iron_ingot` ×0.6</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `mint_recoinage_reform`</td>
+</tr>
+<tr class="event-json" markdown>
+<td colspan="5" markdown="block">
+
+```json
+{
+  "id": "mint_recoinage_completed",
+  "picture": "mint_recoinage_completed.png",
+  "headline": {
+    "en_us": "The mint completes the great recoinage",
+    "zh_cn": "铸币厂完成全国通货重铸",
+    "de_de": "Die Münze schließt die große Umprägung ab"
+  },
+  "text": {
+    "en_us": "The royal mint has struck the last of the new heavy coins, and its furnaces are cooling for the first time since the reform began. With the mint's hunger for gold and iron finally sated, analysts expect both metals to slide slowly back to the prices they held before the recoinage.",
+    "zh_cn": "皇家铸币厂已打制完最后一批新式重币，熔炉自改革以来首次冷却。随着铸币厂对金与铁的需求终于得到满足，分析师预计这两种金属的价格将缓慢回落至重铸之前的水平。",
+    "de_de": "Die königliche Münze hat die letzten der neuen schweren Münzen geschlagen, und ihre Öfen kühlen zum ersten Mal seit Beginn der Reform ab. Da der Metallhunger der Münze endlich gestillt ist, erwarten Analysten, dass Gold und Eisen langsam auf ihre Preise von vor der Umprägung zurückgleiten."
+  },
+  "category": "politics",
+  "weight": 10,
+  "undoes": "mint_recoinage_reform",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
+  },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": -0.28,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "item": "minecraft:gold_ingot",
+      "weightFactor": 1.0
+    },
+    {
+      "item": "minecraft:iron_ingot",
+      "weightFactor": 0.6
+    }
+  ]
+}
+```
+
+</td>
+</tr>
+<tr markdown>
 <td markdown="span">![Trade council embargoes all foreign metals!](../../../assets/images/stockmarket/news/events/metals_export_embargo.png){ .news-pic width="96" loading="lazy" }</td>
 <td markdown="span">Trade council embargoes all foreign metals!</td>
 <td markdown="span">`metals_export_embargo`<br><details class="json-toggle"><summary>JSON</summary></details></td>
@@ -1751,6 +2100,77 @@ Notes under the effect mean:
     "durationSeconds": 2700,
     "reversal": "none"
   },
+  "markets": [
+    {
+      "item": "minecraft:iron_ingot",
+      "weightFactor": 1.0
+    },
+    {
+      "item": "minecraft:copper_ingot",
+      "weightFactor": 0.8
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "weightFactor": 0.6
+    }
+  ]
+}
+```
+
+</td>
+</tr>
+<tr markdown>
+<td markdown="span">![Trade council ends the embargo on foreign metals](../../../assets/images/stockmarket/news/events/metals_embargo_lifted.png){ .news-pic width="96" loading="lazy" }</td>
+<td markdown="span">Trade council ends the embargo on foreign metals</td>
+<td markdown="span">`metals_embargo_lifted`<br><details class="json-toggle"><summary>JSON</summary></details></td>
+<td markdown="span">![Iron ingot](../../../assets/images/stockmarket/news/items/iron_ingot.png){ .item-icon .no-zoom width="32" } `iron_ingot`<br>![Copper ingot](../../../assets/images/stockmarket/news/items/copper_ingot.png){ .item-icon .no-zoom width="32" } `copper_ingot` ×0.8<br>![Gold ingot](../../../assets/images/stockmarket/news/items/gold_ingot.png){ .item-icon .no-zoom width="32" } `gold_ingot` ×0.6</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `metals_export_embargo`</td>
+</tr>
+<tr class="event-json" markdown>
+<td colspan="5" markdown="block">
+
+```json
+{
+  "id": "metals_embargo_lifted",
+  "picture": "metals_embargo_lifted.png",
+  "headline": {
+    "en_us": "Trade council ends the embargo on foreign metals",
+    "zh_cn": "贸易议会解除外国金属禁运",
+    "de_de": "Handelsrat beendet das Embargo auf ausländische Metalle"
+  },
+  "text": {
+    "en_us": "The embargo on foreign metals has been lifted after the home foundries failed to keep up with demand. Cheap imports are rolling across the border again, and traders expect domestic iron, copper and gold to ease slowly back to their pre-embargo prices.",
+    "zh_cn": "由于本土铸造厂无法满足需求，对外国金属的禁运已被解除。廉价进口货再度源源过境，商人预计国内铁、铜与金的价格将缓慢回落至禁运前的水平。",
+    "de_de": "Das Embargo auf ausländische Metalle ist aufgehoben, nachdem die heimischen Gießereien mit der Nachfrage nicht Schritt halten konnten. Billige Einfuhren rollen wieder über die Grenze, und Händler erwarten, dass heimisches Eisen, Kupfer und Gold langsam auf ihre Preise von vor dem Embargo sinken."
+  },
+  "category": "politics",
+  "weight": 10,
+  "undoes": "metals_export_embargo",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
+  },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": -0.24,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
   "markets": [
     {
       "item": "minecraft:iron_ingot",
@@ -1832,7 +2252,7 @@ Notes under the effect mean:
 <td markdown="span">Council scraps the luxury tax on gems and gold</td>
 <td markdown="span">`luxury_tax_repealed`<br><details class="json-toggle"><summary>JSON</summary></details></td>
 <td markdown="span">![Diamond](../../../assets/images/stockmarket/news/items/diamond.png){ .item-icon .no-zoom width="32" } `diamond`<br>![Emerald](../../../assets/images/stockmarket/news/items/emerald.png){ .item-icon .no-zoom width="32" } `emerald` ×0.8<br>![Gold ingot](../../../assets/images/stockmarket/news/items/gold_ingot.png){ .item-icon .no-zoom width="32" } `gold_ingot` ×0.6</td>
-<td markdown="span">![Permanent chart: the price rises, moves to a new level and stays there](../../../assets/images/stockmarket/news/charts/permanent-up.svg){ .effect-chart .no-zoom width="64" }<br>:material-arrow-up-bold:{ .news-up } +22%, permanent<br>requirements; undoes `luxury_goods_tax`</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `luxury_goods_tax`</td>
 </tr>
 <tr class="event-json" markdown>
 <td colspan="5" markdown="block">
@@ -1852,15 +2272,33 @@ Notes under the effect mean:
     "de_de": "Nach Monaten leerer Juweliergeschäfte und lautstarker Proteste der Gilden hat der Handelsrat die Luxussteuer auf Diamanten, Smaragde und Gold aufgehoben. Die Händler stauben ihre Vitrinen ab, und Käufer, die sich zurückgehalten haben, dürften an den Markt zurückkehren."
   },
   "category": "politics",
-  "weight": 2,
-  "cooldownSeconds": 86400,
-  "impact": {
-    "type": "trend",
-    "peakFactor": 0.22,
-    "rampUpSeconds": 1200,
-    "durationSeconds": 2700,
-    "reversal": "none"
+  "weight": 10,
+  "undoes": "luxury_goods_tax",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
   },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": 0.22,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
   "markets": [
     {
       "item": "minecraft:diamond",
@@ -1875,12 +2313,9 @@ Notes under the effect mean:
       "weightFactor": 0.6
     }
   ],
-  "requires": [
-    { "type": "firedBefore", "eventId": "luxury_goods_tax", "minSecondsAgo": 172800 },
-    { "type": "keyEquals",   "key": "luxury_tax", "value": "active" }
-  ],
-  "records": { "luxury_tax": "repealed" },
-  "undoes": "luxury_goods_tax"
+  "records": {
+    "luxury_tax": "repealed"
+  }
 }
 ```
 
@@ -2498,7 +2933,7 @@ Notes under the effect mean:
 </tbody>
 </table>
 
-### Economy (5)
+### Economy (7)
 
 <table markdown>
 <thead>
@@ -2601,6 +3036,73 @@ Notes under the effect mean:
 </td>
 </tr>
 <tr markdown>
+<td markdown="span">![Deep quarry shuts down - deepslate supply shrinks](../../../assets/images/stockmarket/news/events/deepslate_quarry_closed.png){ .news-pic width="96" loading="lazy" }</td>
+<td markdown="span">Deep quarry shuts down - deepslate supply shrinks</td>
+<td markdown="span">`deepslate_quarry_closed`<br><details class="json-toggle"><summary>JSON</summary></details></td>
+<td markdown="span">![Cobbled deepslate](../../../assets/images/stockmarket/news/items/cobbled_deepslate.png){ .item-icon .no-zoom width="32" } `cobbled_deepslate`<br>![Deepslate](../../../assets/images/stockmarket/news/items/deepslate.png){ .item-icon .no-zoom width="32" } `deepslate` ×0.8</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `deepslate_quarry_expansion`</td>
+</tr>
+<tr class="event-json" markdown>
+<td colspan="5" markdown="block">
+
+```json
+{
+  "id": "deepslate_quarry_closed",
+  "picture": "deepslate_quarry_closed.png",
+  "headline": {
+    "en_us": "Deep quarry shuts down - deepslate supply shrinks",
+    "zh_cn": "深部采石场关闭——深板岩供应萎缩",
+    "de_de": "Tiefer Steinbruch stillgelegt - Tiefengestein wird knapper"
+  },
+  "text": {
+    "en_us": "The vast quarry sunk into the deep stone layers has been shut after flooding in its lowest galleries, and the trade council has declined to pay for the repairs. With the endless stream of cobbled deepslate gone, analysts expect its price to drift slowly back to where it stood before the quarry opened.",
+    "zh_cn": "直抵深层岩的巨大采石场因最深处坑道进水而关闭，贸易议会拒绝出资修复。源源不断的深板岩圆石就此断流，分析师预计其价格将缓慢回到采石场开工前的水平。",
+    "de_de": "Der gewaltige Steinbruch in den tiefen Gesteinsschichten wurde nach einem Wassereinbruch in seinen untersten Sohlen stillgelegt, und der Handelsrat verweigert das Geld für die Reparatur. Da der endlose Strom an Bruch-Tiefengestein versiegt, erwarten Analysten, dass sein Preis langsam auf das Niveau von vor der Eröffnung des Steinbruchs zurückkehrt."
+  },
+  "category": "economy",
+  "weight": 10,
+  "undoes": "deepslate_quarry_expansion",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
+  },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": 0.2,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
+  "markets": [
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "weightFactor": 1.0
+    },
+    {
+      "item": "minecraft:deepslate",
+      "weightFactor": 0.8
+    }
+  ]
+}
+```
+
+</td>
+</tr>
+<tr markdown>
 <td markdown="span">![New river plantations turn sugar cane cheap for good](../../../assets/images/stockmarket/news/events/sugarcane_plantation_boom.png){ .news-pic width="96" loading="lazy" }</td>
 <td markdown="span">New river plantations turn sugar cane cheap for good</td>
 <td markdown="span">`sugarcane_plantation_boom`<br><details class="json-toggle"><summary>JSON</summary></details></td>
@@ -2634,6 +3136,77 @@ Notes under the effect mean:
     "durationSeconds": 3000,
     "reversal": "none"
   },
+  "markets": [
+    {
+      "item": "minecraft:sugar_cane",
+      "weightFactor": 1.0
+    },
+    {
+      "item": "minecraft:sugar",
+      "weightFactor": 0.8
+    },
+    {
+      "item": "minecraft:paper",
+      "weightFactor": 0.4
+    }
+  ]
+}
+```
+
+</td>
+</tr>
+<tr markdown>
+<td markdown="span">![Blight spreads through the river plantations](../../../assets/images/stockmarket/news/events/sugarcane_plantation_blight.png){ .news-pic width="96" loading="lazy" }</td>
+<td markdown="span">Blight spreads through the river plantations</td>
+<td markdown="span">`sugarcane_plantation_blight`<br><details class="json-toggle"><summary>JSON</summary></details></td>
+<td markdown="span">![Sugar cane](../../../assets/images/stockmarket/news/items/sugar_cane.png){ .item-icon .no-zoom width="32" } `sugar_cane`<br>![Sugar](../../../assets/images/stockmarket/news/items/sugar.png){ .item-icon .no-zoom width="32" } `sugar` ×0.8<br>![Paper](../../../assets/images/stockmarket/news/items/paper.png){ .item-icon .no-zoom width="32" } `paper` ×0.4</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `sugarcane_plantation_boom`</td>
+</tr>
+<tr class="event-json" markdown>
+<td colspan="5" markdown="block">
+
+```json
+{
+  "id": "sugarcane_plantation_blight",
+  "picture": "sugarcane_plantation_blight.png",
+  "headline": {
+    "en_us": "Blight spreads through the river plantations",
+    "zh_cn": "枯萎病在河畔种植园蔓延",
+    "de_de": "Fäule breitet sich in den Flussplantagen aus"
+  },
+  "text": {
+    "en_us": "A creeping blight has taken hold in the great sugar-cane plantations along the river deltas, and field after field is being burned to stop it. With the flood of cane thinning out, the trade council expects sugar cane, sugar and paper to recover slowly to the prices they had before the boom.",
+    "zh_cn": "一种蔓延缓慢的枯萎病侵袭了大河三角洲的大片甘蔗种植园，一块又一块田地被焚烧以阻止其扩散。随着甘蔗洪流逐渐消退，贸易议会预计甘蔗、糖与纸的价格将缓慢回升至繁荣之前的水平。",
+    "de_de": "Eine schleichende Fäule hat die großen Zuckerrohrplantagen in den Flussdeltas erfasst, und Feld um Feld wird abgebrannt, um sie aufzuhalten. Da die Rohrschwemme abebbt, erwartet der Handelsrat, dass sich Zuckerrohr, Zucker und Papier langsam auf ihre Preise von vor dem Boom erholen."
+  },
+  "category": "economy",
+  "weight": 10,
+  "undoes": "sugarcane_plantation_boom",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
+  },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": 0.25,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
   "markets": [
     {
       "item": "minecraft:sugar_cane",
@@ -2770,7 +3343,7 @@ Notes under the effect mean:
 </tbody>
 </table>
 
-### Disaster (8)
+### Disaster (9)
 
 <table markdown>
 <thead>
@@ -3132,6 +3705,73 @@ Notes under the effect mean:
     "durationSeconds": 3000,
     "reversal": "none"
   },
+  "markets": [
+    {
+      "item": "minecraft:cod",
+      "weightFactor": 1.0
+    },
+    {
+      "item": "minecraft:cooked_cod",
+      "weightFactor": 0.6
+    }
+  ]
+}
+```
+
+</td>
+</tr>
+<tr markdown>
+<td markdown="span">![Cod grounds recover after years of rest](../../../assets/images/stockmarket/news/events/cod_grounds_recovered.png){ .news-pic width="96" loading="lazy" }</td>
+<td markdown="span">Cod grounds recover after years of rest</td>
+<td markdown="span">`cod_grounds_recovered`<br><details class="json-toggle"><summary>JSON</summary></details></td>
+<td markdown="span">![Cod](../../../assets/images/stockmarket/news/items/cod.png){ .item-icon .no-zoom width="32" } `cod`<br>![Cooked cod](../../../assets/images/stockmarket/news/items/cooked_cod.png){ .item-icon .no-zoom width="32" } `cooked_cod` ×0.6</td>
+<td markdown="span">![Story chart: several steps up and down](../../../assets/images/stockmarket/news/charts/story.svg){ .effect-chart .no-zoom width="64" }<br>story: `reversal`<br>undoes `cod_overfishing_crisis`</td>
+</tr>
+<tr class="event-json" markdown>
+<td colspan="5" markdown="block">
+
+```json
+{
+  "id": "cod_grounds_recovered",
+  "picture": "cod_grounds_recovered.png",
+  "headline": {
+    "en_us": "Cod grounds recover after years of rest",
+    "zh_cn": "休渔多年后鳕鱼场重现生机",
+    "de_de": "Dorschgründe erholen sich nach Jahren der Schonung"
+  },
+  "text": {
+    "en_us": "After seasons of strict catch limits the great cod grounds are teeming again, and the fleets are returning with full holds for the first time in years. Fishmongers say the breeding stock has rebuilt itself, and the prices of fresh and cooked cod are expected to ease slowly back to their old level.",
+    "zh_cn": "经过数季严格的限捕，大鳕鱼场再度鱼群密布，船队多年来首次满载而归。鱼贩说繁殖种群已经恢复，鲜鳕鱼与熟鳕鱼的价格预计将缓慢回落至往日水平。",
+    "de_de": "Nach mehreren Saisons strenger Fangquoten wimmeln die großen Dorschgründe wieder vor Fisch, und die Flotten kehren zum ersten Mal seit Jahren mit vollen Laderäumen zurück. Fischhändler sagen, der Laichbestand habe sich erholt, und die Preise für frischen wie gebratenen Dorsch dürften langsam auf ihr altes Niveau sinken."
+  },
+  "category": "disaster",
+  "weight": 10,
+  "undoes": "cod_overfishing_crisis",
+  "undoDelaySeconds": {
+    "min": 259200,
+    "max": 1814400
+  },
+  "undoRepeatDelaySeconds": {
+    "min": 86400,
+    "max": 259200
+  },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": {
+            "min": 28800,
+            "max": 86400
+          },
+          "targetFactor": -0.3,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
   "markets": [
     {
       "item": "minecraft:cod",
@@ -4030,12 +4670,23 @@ Some events belong together:
 
 | Story | Events |
 |---|---|
-| Gold standard | `gold_reserve_standard` raises gold for good and can start `gold_rush_rumor`. At least 3 hours later, `end_of_gold_standard` can lower it again. Each happens once per world. |
-| Luxury tax | `luxury_goods_tax` lowers gems and gold for good. At least two days later, `luxury_tax_repealed` takes the change back exactly. Then the tax can come again. |
+| Gold standard | `gold_reserve_standard` raises gold for good and can start `gold_rush_rumor`. Its counterpart `end_of_gold_standard` takes the change back, 3 to 21 days later at the earliest. `gold_reserve_standard` happens once per world. |
+| Luxury tax | `luxury_goods_tax` lowers gems and gold for good. Its counterpart `luxury_tax_repealed` takes the change back exactly, 3 to 21 days later at the earliest. Then the tax can come again. |
+| Amethyst geode | `amethyst_geode_discovery` makes amethyst cheaper for good. `amethyst_geode_exhausted` takes it back. |
+| Cod grounds | `cod_overfishing_crisis` raises cod for good. `cod_grounds_recovered` takes it back. |
+| Copper seam | `copper_seam_discovery` makes copper cheaper for good. `copper_seam_depleted` takes it back. |
+| Deepslate quarry | `deepslate_quarry_expansion` makes deepslate cheaper for good. `deepslate_quarry_closed` takes it back. |
+| Import tariff | `import_tariff_treaty` raises iron and gold for good. `import_tariff_lifted` takes it back. |
+| Metals embargo | `metals_export_embargo` raises iron, copper and gold for good. `metals_embargo_lifted` takes it back. |
+| Mint recoinage | `mint_recoinage_reform` raises gold and iron for good. `mint_recoinage_completed` takes it back. |
+| Shulker raids | `shulker_shell_shortage` raises shulker shells for good. `shulker_raids_resume` takes it back. |
+| Sugar cane plantations | `sugarcane_plantation_boom` makes sugar cane, sugar and paper cheaper for good. `sugarcane_plantation_blight` takes it back. |
 | Forest fire | `great_forest_fire` drives lumber up in five steps. When it ends, there is a 70% chance that `great_forest_fire_recovery` makes lumber cheap. |
 | Drought | `great_drought` drives crops up. When it ends, there is a 70% chance that `grain_relief_convoy` brings prices down. |
 | Winter solstice | `winter_solstice_gifting` lifts sweets and wool. When it ends, there is a 60% chance that `post_solstice_slump` drops the same markets. |
 | Speculation | `speculation_mania` pumps gems and gold. When it ends, there is a 60% chance that `margin_call_crash` follows. |
+
+Every permanent event has a counterpart that reverts it. Which markets they move and how stacked changes are reset is on [Stacked permanent news](stacked-news.md#which-news-are-affected).
 
 The `requires` and `chains` of each event are in its file. How they work is on [Advanced events](advanced-events.md).
 

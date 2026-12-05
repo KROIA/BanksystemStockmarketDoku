@@ -139,31 +139,47 @@ The server checks requirements when it plans an event and again when the event i
 
 ## Undoing a permanent change
 
-`undoes` takes back the permanent change of another event. The luxury tax lowers gem prices for good, and its repeal brings them back:
+`undoes` takes back the permanent change of another event. The luxury tax lowers gem prices for good, and its repeal brings them back. This is the shipped `luxury_tax_repealed` (the headline and text are shortened to English here, the shipped file has one per language):
 
 ```json
 {
   "id": "luxury_tax_repealed",
+  "picture": "luxury_tax_repealed.png",
   "headline": "Council scraps the luxury tax on gems and gold",
-  "text": "The trade council has repealed the luxury tax.",
-  "weight": 2,
-  "cooldownSeconds": 86400,
-  "impact": { "type": "trend", "peakFactor": 0.22, "rampUpSeconds": 1200, "durationSeconds": 2700, "reversal": "none" },
+  "text": "The trade council has repealed the luxury tax on diamonds, emeralds and gold.",
+  "category": "politics",
+  "weight": 10,
+  "undoes": "luxury_goods_tax",
+  "undoDelaySeconds": { "min": 259200, "max": 1814400 },
+  "undoRepeatDelaySeconds": { "min": 86400, "max": 259200 },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": { "min": 28800, "max": 86400 },
+          "targetFactor": 0.22,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
   "markets": [
-    { "item": "minecraft:diamond" },
+    { "item": "minecraft:diamond", "weightFactor": 1.0 },
     { "item": "minecraft:emerald", "weightFactor": 0.8 },
     { "item": "minecraft:gold_ingot", "weightFactor": 0.6 }
   ],
-  "requires": [
-    { "type": "firedBefore", "eventId": "luxury_goods_tax", "minSecondsAgo": 172800 },
-    { "type": "keyEquals", "key": "luxury_tax", "value": "active" }
-  ],
-  "records": { "luxury_tax": "repealed" },
-  "undoes": "luxury_goods_tax"
+  "records": { "luxury_tax": "repealed" }
 }
 ```
 
-While it runs, the event moves prices like any other event. When it ends, it doesn't apply its own permanent change. Instead it adds back exactly what `luxury_goods_tax` changed on each market. A market the tax never changed stays as it is. The undoing event must be permanent itself, otherwise it has nothing to apply at its end.
+The delays are in seconds: the first reversal becomes possible 3 to 21 days after the tax fired, every further one 1 to 3 days after the previous one. The single step lasts 8 to 24 hours.
+
+An event with `undoes` is the **counterpart** of that permanent event. It can't fire before the permanent event has fired. It only affects the markets that still carry a change of the permanent event, whatever its own `markets` say. While it runs, it moves prices like any other event. When it ends, it doesn't apply its own permanent change. Instead it moves each market's default price one step back toward its normal price, and takes one firing off the permanent event's count.
+
+The permanent event fires again only after the counterpart has reverted all its firings. If it fired several times, the counterpart fires as many times, and the last one lands exactly on the normal price. The first reversal becomes possible `undoDelaySeconds` after the permanent event fired (default 3 to 21 days), each further one `undoRepeatDelaySeconds` after the previous one (default 1 to 3 days). The counterpart must be permanent itself, and a permanent event without a counterpart fires only once. The reload report warns about it. See [Stacked permanent news](stacked-news.md) for the effect on a running world and the **Reset stacks** button.
 
 ## Chains
 
@@ -211,9 +227,9 @@ A chain can't start an `adminOnly` event: that is an error, and the chain is dro
 The shipped politics events tell one story with the registry:
 
 1. **`gold_reserve_standard`** raises gold for good. It requires `notFired` on itself, so it happens once per world. It records `era` = `gold_standard`. When its `hold` step starts, it has a 50% chance to start `gold_rush_rumor` 5 to 15 minutes later.
-2. **`end_of_gold_standard`** lowers gold for good. It requires that the gold standard fired at least 3 hours ago, that `era` is still `gold_standard`, and that it never fired itself. It records `era` = `fiat`.
+2. **`end_of_gold_standard`** is its counterpart (`undoes` `gold_reserve_standard`). It has no requirements of its own. It moves gold back to its normal price, see [Stacked permanent news](stacked-news.md).
 
-The luxury tax works the same way, but can repeat: `luxury_goods_tax` requires `luxury_tax` not to be `active` and sets it to `active`. `luxury_tax_repealed` requires `active` and at least two days since the tax, sets `repealed` and undoes the tax. Then the tax can come again.
+The luxury tax works the same way, but can repeat: `luxury_goods_tax` requires `luxury_tax` not to be `active` and sets it to `active`. Its counterpart `luxury_tax_repealed` takes the change back, sets `luxury_tax` to `repealed` and has no requirements of its own. Then the tax can come again.
 
 ## Related pages
 

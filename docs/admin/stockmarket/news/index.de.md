@@ -53,12 +53,13 @@ Ein Ereignis listet die Items auf, die es betrifft. Es bewegt einen Markt nur, w
 
 Öffne es mit `/stockmarket manage` → **Plugins verwalten** und klicke dann im Eintrag **NewsPlugin** auf **Plugin-Einstellungen öffnen**. Du brauchst das StockMarket-Admin-Flag, siehe [Admins und Berechtigungen](../../permissions.md).
 
-Das Fenster hat drei Tabs: **Aktiv**, **Alle Ereignisse** und **Planer**. Darüber liegen zwei Knöpfe, die für alle Ereignisse gelten:
+Das Fenster hat drei Tabs: **Aktiv**, **Alle Ereignisse** und **Planer**. Darüber liegen drei Knöpfe, die für alle Ereignisse gelten:
 
 | Knopf | Was er tut |
 |---|---|
 | **Neu laden** | Liest alle News-Dateien neu ein und zeigt den Bericht, wie `/stockmarket news reload`. |
 | **Alle stoppen** | Stoppt jedes laufende Ereignis, wie `/stockmarket news stop all`. |
+| **Stapel abbauen** | Macht alle gestapelten dauerhaften News sofort rückgängig, siehe [Gestapelte dauerhafte News](stacked-news.md#fast-way-reset-stacks). Es gibt dafür keinen Befehl. |
 
 Rechts liegen die **News-Einstellungen pro Markt** (**News aktiviert**, **Empfindlichkeit**), die Marktliste und ein Preischart des gewählten Markts. Das Ergebnis jedes Knopfs erscheint in einer Statuszeile oben.
 
@@ -118,6 +119,10 @@ Klicke auf ein Ereignis im Tab **Aktiv** oder **Alle Ereignisse** oder auf ein g
 
 Drücke Esc, um zum Plugin-Fenster zurückzukehren.
 
+## Gestapelte dauerhafte News { #stacked-permanent-news }
+
+Dauerhafte Ereignisse (`"reversal": "none"` oder ein letzter Schritt mit `permanent`) können sich in älteren Welten gestapelt haben. Mit **Stapel abbauen** setzt du alle Stapel auf einmal zurück. Sonst nehmen die Gegenereignisse sie langsam zurück. Beides steht unter [Gestapelte dauerhafte News](stacked-news.md).
+
 ## Master- und Slave-Server { #master-and-slave-servers }
 
 News laufen nur auf dem Master. Der Master wählt die Ereignisse aus, bewegt die Preise und führt den Verlauf. Die Schlagzeilen erreichen die Spieler auf jedem Slave, und die Zeitung auf einem Slave liest den Verlauf des Masters. Die News-Befehle funktionieren auch auf Slaves; sie werden an den Master weitergereicht. Nur die Tab-Vervollständigung der Ereignisnamen fehlt auf Slaves. Siehe [Master- und Slave-Server](../../multi-server.md).
@@ -138,4 +143,5 @@ Eine neue Welt startet mit eingeschaltetem NewsPlugin, und es abonniert jeden ne
 - [News-Konfigurationsdateien](config-files.md): wo die Ereignisdateien liegen.
 - [Dein erstes Ereignis schreiben](tutorial.md): Schritt für Schritt.
 - [News-Befehle](commands.md): jeder `/stockmarket news`-Befehl.
+- [Gestapelte dauerhafte News](stacked-news.md): dauerhafte Ereignisse zurücknehmen und Stapel zurücksetzen.
 - [News-Plugin](../plugins/news.md): die Einstellungen pro Markt.

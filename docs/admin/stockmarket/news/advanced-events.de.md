@@ -139,31 +139,47 @@ Der Server prüft die Bedingungen, wenn er ein Ereignis plant, und noch einmal, 
 
 ## Eine dauerhafte Änderung zurücknehmen { #undoing-a-permanent-change }
 
-`undoes` nimmt die dauerhafte Änderung eines anderen Ereignisses zurück. Die Luxussteuer senkt die Preise von Edelsteinen dauerhaft, und ihre Abschaffung bringt sie zurück:
+`undoes` nimmt die dauerhafte Änderung eines anderen Ereignisses zurück. Die Luxussteuer senkt die Preise von Edelsteinen dauerhaft, und ihre Abschaffung bringt sie zurück. Das ist das mitgelieferte `luxury_tax_repealed` (Schlagzeile und Text sind hier auf Englisch gekürzt, die mitgelieferte Datei hat je einen pro Sprache):
 
 ```json
 {
   "id": "luxury_tax_repealed",
+  "picture": "luxury_tax_repealed.png",
   "headline": "Council scraps the luxury tax on gems and gold",
-  "text": "The trade council has repealed the luxury tax.",
-  "weight": 2,
-  "cooldownSeconds": 86400,
-  "impact": { "type": "trend", "peakFactor": 0.22, "rampUpSeconds": 1200, "durationSeconds": 2700, "reversal": "none" },
+  "text": "The trade council has repealed the luxury tax on diamonds, emeralds and gold.",
+  "category": "politics",
+  "weight": 10,
+  "undoes": "luxury_goods_tax",
+  "undoDelaySeconds": { "min": 259200, "max": 1814400 },
+  "undoRepeatDelaySeconds": { "min": 86400, "max": 259200 },
+  "sequences": [
+    {
+      "name": "reversal",
+      "steps": [
+        {
+          "name": "reversal",
+          "durationSeconds": { "min": 28800, "max": 86400 },
+          "targetFactor": 0.22,
+          "curve": "linear",
+          "permanent": true
+        }
+      ]
+    }
+  ],
   "markets": [
-    { "item": "minecraft:diamond" },
+    { "item": "minecraft:diamond", "weightFactor": 1.0 },
     { "item": "minecraft:emerald", "weightFactor": 0.8 },
     { "item": "minecraft:gold_ingot", "weightFactor": 0.6 }
   ],
-  "requires": [
-    { "type": "firedBefore", "eventId": "luxury_goods_tax", "minSecondsAgo": 172800 },
-    { "type": "keyEquals", "key": "luxury_tax", "value": "active" }
-  ],
-  "records": { "luxury_tax": "repealed" },
-  "undoes": "luxury_goods_tax"
+  "records": { "luxury_tax": "repealed" }
 }
 ```
 
-Während es läuft, bewegt das Ereignis die Preise wie jedes andere Ereignis. Wenn es endet, wendet es nicht seine eigene dauerhafte Änderung an. Stattdessen fügt es genau das wieder hinzu, was `luxury_goods_tax` auf jedem Markt geändert hat. Ein Markt, den die Steuer nie geändert hat, bleibt, wie er ist. Das zurücknehmende Ereignis muss selbst dauerhaft sein, sonst hat es an seinem Ende nichts anzuwenden.
+Die Verzögerungen sind in Sekunden: Die erste Rücknahme wird 3 bis 21 Tage nach der Auslösung der Steuer möglich, jede weitere 1 bis 3 Tage nach der vorherigen. Der einzelne Schritt dauert 8 bis 24 Stunden.
+
+Ein Ereignis mit `undoes` ist das **Gegenereignis** dieses dauerhaften Ereignisses. Es kann nicht feuern, bevor das dauerhafte Ereignis gefeuert hat. Es betrifft nur die Märkte, die noch eine Änderung des dauerhaften Ereignisses tragen, egal was in seinen eigenen `markets` steht. Während es läuft, bewegt es die Preise wie jedes andere Ereignis. Wenn es endet, wendet es nicht seine eigene dauerhafte Änderung an. Stattdessen bewegt es den Standardpreis jedes Markts einen Schritt zurück zu seinem normalen Preis und nimmt eine Auslösung von der Zählung des dauerhaften Ereignisses weg.
+
+Das dauerhafte Ereignis feuert erst wieder, nachdem das Gegenereignis alle seine Auslösungen zurückgenommen hat. Hat es mehrmals gefeuert, feuert das Gegenereignis ebenso oft, und das letzte landet genau auf dem normalen Preis. Die erste Rücknahme ist `undoDelaySeconds` nach der Auslösung des dauerhaften Ereignisses möglich (Standard 3 bis 21 Tage), jede weitere `undoRepeatDelaySeconds` nach der vorherigen (Standard 1 bis 3 Tage). Das Gegenereignis muss selbst dauerhaft sein, und ein dauerhaftes Ereignis ohne Gegenereignis feuert nur einmal. Der Neulade-Bericht warnt davor. Siehe [Gestapelte dauerhafte News](stacked-news.md) für die Wirkung in einer laufenden Welt und den Knopf **Stapel abbauen**.
 
 ## Ketten { #chains }
 
@@ -211,9 +227,9 @@ Eine Kette kann kein `adminOnly`-Ereignis starten: Das ist ein Fehler, und die K
 Die mitgelieferten Politik-Ereignisse erzählen mithilfe des Registers eine Geschichte:
 
 1. **`gold_reserve_standard`** hebt Gold dauerhaft an. Es setzt `notFired` auf sich selbst voraus, passiert also einmal pro Welt. Es speichert `era` = `gold_standard`. Wenn sein Schritt `hold` beginnt, startet es mit 50 % Wahrscheinlichkeit 5 bis 15 Minuten später `gold_rush_rumor`.
-2. **`end_of_gold_standard`** senkt Gold dauerhaft. Es setzt voraus, dass der Goldstandard vor mindestens 3 Stunden gefeuert hat, dass `era` noch `gold_standard` ist und dass es selbst nie gefeuert hat. Es speichert `era` = `fiat`.
+2. **`end_of_gold_standard`** ist sein Gegenereignis (`undoes` `gold_reserve_standard`). Es hat keine eigenen Bedingungen. Es bringt Gold auf seinen normalen Preis zurück, siehe [Gestapelte dauerhafte News](stacked-news.md).
 
-Die Luxussteuer funktioniert genauso, kann sich aber wiederholen: `luxury_goods_tax` setzt voraus, dass `luxury_tax` nicht `active` ist, und setzt den Wert auf `active`. `luxury_tax_repealed` setzt `active` und mindestens zwei Tage seit der Steuer voraus, setzt `repealed` und nimmt die Steuer zurück. Danach kann die Steuer erneut kommen.
+Die Luxussteuer funktioniert genauso, kann sich aber wiederholen: `luxury_goods_tax` setzt voraus, dass `luxury_tax` nicht `active` ist, und setzt den Wert auf `active`. Ihr Gegenereignis `luxury_tax_repealed` nimmt die Änderung zurück, setzt `luxury_tax` auf `repealed` und hat keine eigenen Bedingungen. Danach kann die Steuer erneut kommen.
 
 ## Verwandte Seiten { #related-pages }
 

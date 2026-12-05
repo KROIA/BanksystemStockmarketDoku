@@ -53,12 +53,13 @@ An event lists the items it affects. It only moves a market if all of these are 
 
 Open it with `/stockmarket manage` → **Manage Plugins**, then click **Open Plugin Settings** in the **NewsPlugin** entry. You need the StockMarket admin flag, see [Admins and permissions](../../permissions.md).
 
-The window has three tabs: **Active**, **All events** and **Scheduler**. Above them are two buttons for all events:
+The window has three tabs: **Active**, **All events** and **Scheduler**. Above them are three buttons for all events:
 
 | Button | What it does |
 |---|---|
 | **Reload** | Reads all news files again and shows the report, like `/stockmarket news reload`. |
 | **Stop all** | Stops every running event, like `/stockmarket news stop all`. |
+| **Reset stacks** | Undoes all stacked permanent news at once, see [Stacked permanent news](stacked-news.md#fast-way-reset-stacks). It has no command. |
 
 On the right are the **Per-Market News Settings** (**News enabled**, **Sensitivity**), the market list and a price chart of the selected market. The result of every button shows in a status line at the top.
 
@@ -118,6 +119,10 @@ Click an event in the **Active** or **All events** tab, or a planned event in th
 
 Press Esc to go back to the plugin window.
 
+## Stacked permanent news
+
+Permanent events (`"reversal": "none"` or a `permanent` last step) can have stacked up in older worlds. **Reset stacks** undoes all stacks at once. Otherwise the counterpart events revert them slowly. Both ways are on [Stacked permanent news](stacked-news.md).
+
 ## Master and slave servers
 
 News runs only on the master. The master picks the events, moves the prices and keeps the history. Headlines reach the players on every slave, and the newspaper on a slave reads the master's history. The news commands work on slaves too; they are passed to the master. Only the tab completion of event names is missing on slaves. See [Master and slave servers](../../multi-server.md).
@@ -138,4 +143,5 @@ A new world starts with the NewsPlugin switched on, and it subscribes every new 
 - [News config files](config-files.md): where the event files live.
 - [Writing your first event](tutorial.md): step by step.
 - [News commands](commands.md): every `/stockmarket news` command.
+- [Stacked permanent news](stacked-news.md): reversing permanent events and resetting stacks.
 - [News plugin](../plugins/news.md): the per-market settings.

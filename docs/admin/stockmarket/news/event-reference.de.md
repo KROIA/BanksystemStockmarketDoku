@@ -71,6 +71,8 @@ Eine Datei mit einer `id` auf oberster Ebene und ohne `events` oder `scheduler` 
 | `records` | nein | | Werte, die das Ereignis bei seiner Veröffentlichung in das Gedächtnis der Welt schreibt. Siehe [Fortgeschrittene Ereignisse](advanced-events.md#the-world-event-registry). |
 | `chains` | nein | | Folgeereignisse. Siehe [Fortgeschrittene Ereignisse](advanced-events.md#chains). |
 | `undoes` | nein | | Nimmt die dauerhafte Änderung eines anderen Ereignisses zurück. Siehe [Fortgeschrittene Ereignisse](advanced-events.md#undoing-a-permanent-change). |
+| `undoDelaySeconds` | nein | 3 bis 21 Tage | Nur mit `undoes`: wie lange nach der Auslösung des dauerhaften Ereignisses die erste Rücknahme möglich wird. Eine Zahl in Sekunden oder `{ "min": …, "max": … }`. |
+| `undoRepeatDelaySeconds` | nein | 1 bis 3 Tage | Nur mit `undoes`: wie lange nach einer Rücknahme die nächste möglich wird. Gleiches Format. |
 
 Ein Ereignis hat entweder `impact` oder `sequences`, nie beides. Es gibt kein Feld `enabled`: Du schaltest Ereignisse mit `/stockmarket news enable` und `disable` oder im Fenster des News-Plugins ein und aus.
 
@@ -157,7 +159,7 @@ Jeder `type` füllt den Zeitablauf aus, den du weglässt:
 
 Bei `exponential` ist `reversalSeconds` die Zeit, in der etwa zwei Drittel der Wirkung abklingen. Das Ereignis endet nach dem Sechsfachen dieser Zeit, wenn fast nichts mehr übrig ist.
 
-Mit `"reversal": "none"` klingt die Wirkung nie ab. Wenn die Haltephase endet, wird die Änderung dauerhaft in den Standardpreis des Markts geschrieben. Ein dauerhaftes Ereignis lässt sich mit [`undoes`](advanced-events.md#undoing-a-permanent-change) zurücknehmen.
+Mit `"reversal": "none"` klingt die Wirkung nie ab. Wenn die Haltephase endet, wird die Änderung dauerhaft in den Standardpreis des Markts geschrieben. Ein dauerhaftes Ereignis feuert nur einmal, bis sein Gegenereignis ([`undoes`](advanced-events.md#undoing-a-permanent-change)) es zurückgenommen hat, siehe [Gestapelte dauerhafte News](stacked-news.md).
 
 Alle Dauern sind in Sekunden Serverlaufzeit angegeben und werden mit dem `impactDurationMultiplier` des Planers gestreckt. Jeder `peakFactor` wird mit `impactStrengthMultiplier` skaliert. Mit der mitgelieferten [scheduler.json](config-files.md#schedulerjson) dauert jedes Ereignis dreimal so lang und bewegt die Preise halb so weit, wie seine Datei sagt.
 

@@ -71,6 +71,8 @@ A file with an `id` at the top and no `events` or `scheduler` is read as one eve
 | `records` | no | | Values the event writes into the world memory when it is published. See [Advanced events](advanced-events.md#the-world-event-registry). |
 | `chains` | no | | Follow-up events. See [Advanced events](advanced-events.md#chains). |
 | `undoes` | no | | Takes back the permanent change of another event. See [Advanced events](advanced-events.md#undoing-a-permanent-change). |
+| `undoDelaySeconds` | no | 3 to 21 days | Only with `undoes`: how long after the permanent event fired the first reversal becomes possible. A number of seconds, or `{ "min": …, "max": … }`. |
+| `undoRepeatDelaySeconds` | no | 1 to 3 days | Only with `undoes`: how long after a reversal the next one becomes possible. Same format. |
 
 An event has either `impact` or `sequences`, never both. There is no `enabled` field: you switch events on and off with `/stockmarket news enable` and `disable` or in the News plugin window.
 
@@ -157,7 +159,7 @@ Each `type` fills in the timing you leave out:
 
 With `exponential`, `reversalSeconds` is the time in which about two thirds of the effect fade. The event ends after six times that, when almost nothing is left.
 
-With `"reversal": "none"`, the effect never fades. When the hold ends, the change is written into the market's default price for good. A permanent event can be taken back with [`undoes`](advanced-events.md#undoing-a-permanent-change).
+With `"reversal": "none"`, the effect never fades. When the hold ends, the change is written into the market's default price for good. A permanent event fires only once until its counterpart ([`undoes`](advanced-events.md#undoing-a-permanent-change)) has taken it back, see [Stacked permanent news](stacked-news.md).
 
 All durations are in seconds of server running time and are stretched by the scheduler's `impactDurationMultiplier`. Every `peakFactor` is scaled by `impactStrengthMultiplier`. With the shipped [scheduler.json](config-files.md#schedulerjson), every event lasts three times as long and moves prices half as far as its file says.
 
