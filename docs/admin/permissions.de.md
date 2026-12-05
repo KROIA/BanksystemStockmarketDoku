@@ -25,7 +25,7 @@ Ein Operator ohne das Flag ist kein Admin: Er kann sich das Flag selbst geben, a
 **Admins von BankSystem** können:
 
 - die bankfähigen Items auswählen und, mit Operator-Level 2, die [Mod-Einstellungen](banksystem/settings.md) ändern;
-- jedes Konto öffnen, bearbeiten und einfrieren;
+- jedes Konto öffnen, bearbeiten und sperren;
 - jedes Unternehmen verwalten;
 - den Audit-Bildschirm, die Kontostandverläufe und die Berichte verwenden;
 - die [Chat-Alarme](audit/alerts.md) erhalten.

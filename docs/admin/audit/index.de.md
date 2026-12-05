@@ -13,7 +13,7 @@ Alle Aufzeichnungen schreibt der Master-Server. In einem Netzwerk zeichnet er au
 
 | Aufzeichnung | Enthält | Lesen mit |
 |---|---|---|
-| **Transaktionsbuch** | Jede Änderung des Kontostands jedes Kontos: Einzahlungen, Abhebungen, Überweisungen, Auszahlungen, Dividenden, Handel, Admin-Änderungen, Einfrieren. Jeder Eintrag enthält die Zeit, den Betrag, wer ihn verursacht hat und den Kontostand danach. | Das [Audit-Fenster](investigating.md#the-audit-screen) |
+| **Transaktionsbuch** | Jede Änderung des Kontostands jedes Kontos: Einzahlungen, Abhebungen, Überweisungen, Auszahlungen, Dividenden, Handel, Admin-Änderungen, Sperren. Jeder Eintrag enthält die Zeit, den Betrag, wer ihn verursacht hat und den Kontostand danach. | Das [Audit-Fenster](investigating.md#the-audit-screen) |
 | **Kontoverlauf** | Die Kontostände aller Konten über die Zeit. | Das [Kontostandsdiagramm](investigating.md#balance-history-with-flags) und der [Serververlauf](investigating.md#the-whole-server) |
 | **Verdachtsmarkierungen** | Muster, die oft auf Cheating hindeuten, etwa große Abhebungen oder plötzlicher Reichtum. | [Chat-Alarme](alerts.md), Marker im Kontostandsdiagramm, das Audit-Log |
 | **Audit-Log** | Jede Admin-Aktion und jede Markierung, eine einfache Textdatei pro Tag. | Jeder Texteditor, siehe [Täglicher Bericht und Berichte](reports.md) |
@@ -30,8 +30,8 @@ Die Aufzeichnungen liegen in SQLite-Datenbanken und Textdateien im Weltordner, s
 - **Ein großer Fall über mehrere Server:** Exportiere die Speicherstände und lade sie in das [Audit Tool](audit-tool.md).
 - **Ein täglicher Blick auf die Wirtschaft:** Lies den [täglichen Bericht](reports.md#the-daily-digest).
 
-!!! tip "Erst einfrieren, dann untersuchen"
-    Während du ein Konto untersuchst, [friere es ein](../banksystem/accounts.md#freezing-an-account). Dann kann nichts hinein oder hinaus, und nichts geht verloren.
+!!! tip "Erst sperren, dann untersuchen"
+    Während du ein Konto untersuchst, [sperre es](../banksystem/accounts.md#freezing-an-account). Dann kann nichts hinein oder hinaus, und nichts geht verloren.
 
 ## Verwandte Seiten { #related-pages }
 

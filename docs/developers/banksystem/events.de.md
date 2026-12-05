@@ -5,7 +5,7 @@ description: "Jedes Event, das eine abhängige Mod abonnieren kann, mit den Rege
 
 # Events und Signale { #events-and-signals }
 
-BankSystem sagt anderen Mods Bescheid, wenn sich etwas ändert: Nutzer und Konten, Items, die Netzwerkverbindung, das Vertrauen in Slaves, Auszahlungen, das Einfrieren von Konten, Einträge im Transaktionsbuch und Verdachtsmarkierungen. Abonniere die Events, statt regelmäßig nachzufragen.
+BankSystem sagt anderen Mods Bescheid, wenn sich etwas ändert: Nutzer und Konten, Items, die Netzwerkverbindung, das Vertrauen in Slaves, Auszahlungen, das Sperren von Konten, Einträge im Transaktionsbuch und Verdachtsmarkierungen. Abonniere die Events, statt regelmäßig nachzufragen.
 
 ```java
 IBankSystemEvents events = BankSystemMod.getAPI().getEvents();
@@ -46,7 +46,7 @@ Jedes Event wird auf einer Seite (Master, Slave oder beide) und auf einem Thread
 - **Server-Thread.** Die meisten Events. Du darfst den Spielzustand direkt anfassen.
 - **Netzwerk-Thread.** Die vier Verbindungs-Events werden auf einem Netzwerk-Thread ausgelöst. Blockiere im Listener nicht und fasse dort keinen Spielzustand an: Gib die Arbeit zuerst an den Server-Thread weiter, zum Beispiel mit `server.execute(() -> …)`.
 - **Thread des Schreibers.** Einträge im Transaktionsbuch und Verdachtsmarkierungen werden auf dem Thread ausgelöst, der den Eintrag geschrieben hat: dem Server-Thread, einem Thread, der Anfragen bearbeitet (von einem Slave weitergeleitete Aufrufe), oder dem Datenbank-Thread (regelmäßige Prüfungen). Halte diese Listener schnell und threadsicher, und gib Arbeit am Spielzustand an den Server-Thread weiter.
-- **Thread des Aufrufers.** `getAccountFreezeChangedEvent()` wird auf dem Thread ausgelöst, der das Konto eingefroren oder aufgetaut hat. Gib Arbeit am Spielzustand an den Server-Thread weiter.
+- **Thread des Aufrufers.** `getAccountFreezeChangedEvent()` wird auf dem Thread ausgelöst, der das Konto gesperrt oder freigegeben hat. Gib Arbeit am Spielzustand an den Server-Thread weiter.
 
 Im Zweifel gib die Arbeit an den Server-Thread weiter.
 
@@ -72,7 +72,7 @@ Im Zweifel gib die Arbeit an den Server-Thread weiter.
 | `getTrustChangedSignal()` | `DataEvent<TrustChangeInfo>` | Master | Server | Einem Slave vertraut oder das Vertrauen entzogen wurde. |
 | `getPayoutExecutedEvent()` | `DataEvent<PayoutExecutedInfo>` | Master | Server | Ein Auszahlungsplan gelaufen ist, gezahlt hat oder fehlgeschlagen ist. |
 | `getDividendPaidEvent()` | `DataEvent<DividendPaidEvent>` | Master | Server | `payDividend` eine Dividende gezahlt hat. |
-| `getAccountFreezeChangedEvent()` | `DataEvent<AccountFreezeChangedEvent>` | Master | Aufrufer | Ein Konto eingefroren oder aufgetaut wurde. |
+| `getAccountFreezeChangedEvent()` | `DataEvent<AccountFreezeChangedEvent>` | Master | Aufrufer | Ein Konto gesperrt oder freigegeben wurde. |
 | `getTransactionLoggedEvent()` | `DataEvent<TransactionLoggedEvent>` | Master | Schreiber | Ein Eintrag ins Transaktionsbuch geschrieben wurde. |
 | `getSuspicionFlaggedEvent()` | `DataEvent<SuspicionFlaggedEvent>` | Master | Schreiber | Eine Verdachtsmarkierung gesetzt wurde. |
 
@@ -151,7 +151,7 @@ Beide werden nur auf dem Master ausgelöst, auf dem Server-Thread.
 | `TARGET_NO_DEPOSIT_RIGHT` | Der Zielspieler hat auf dem gewählten Zielkonto kein Recht zum Einzahlen. |
 | `CURRENCY_ITEM_MISSING` | Ein Plan in einem Item: Das Unternehmenskonto hat keine Bank für das Item oder nicht genug davon, oder für den Plan ist kein Item gesetzt. |
 | `PAUSED` | Ein Dividendenplan wurde zurückgehalten: Die Aktienprüfung des Unternehmens hat mehr Aktien in Bankkonten gefunden, als geprägt wurden, und noch kein Admin hat das bestätigt. |
-| `ACCOUNT_FROZEN` | Das Unternehmenskonto ist eingefroren. |
+| `ACCOUNT_FROZEN` | Das Unternehmenskonto ist gesperrt. |
 | `UNKNOWN` | Jeder andere Fehlschlag. |
 
 `status` ist ein `PayoutHistoryRecord.Status` aus `net.kroia.banksystem.data.table.record`, also außerhalb des API-Packages. Vergleiche über den Namen; es können neue Werte hinzukommen.
@@ -166,17 +166,17 @@ Beide werden nur auf dem Master ausgelöst, auf dem Server-Thread.
 | `holderCount` | Anzahl der bezahlten Konten |
 | `time` | Zeit in Epoch-Millisekunden |
 
-## Eingefrorene Konten { #account-freezes }
+## Gesperrte Konten { #account-freezes }
 
-`getAccountFreezeChangedEvent()` wird auf dem Master einmal pro echter Änderung ausgelöst, auf dem Thread, der das Konto eingefroren oder aufgetaut hat. Denselben Zustand erneut zu setzen löst es nicht aus.
+`getAccountFreezeChangedEvent()` wird auf dem Master einmal pro echter Änderung ausgelöst, auf dem Thread, der das Konto gesperrt oder freigegeben hat. Denselben Zustand erneut zu setzen löst es nicht aus.
 
 | Feld von `AccountFreezeChangedEvent` | Bedeutung |
 |---|---|
 | `accountNumber` | Das Konto |
-| `frozen` | `true` = jetzt eingefroren |
+| `frozen` | `true` = jetzt gesperrt |
 | `actor` | Der `LedgerActor`, der es geändert hat |
 
-Wie das Einfrieren funktioniert, steht unter [BankSystem-API](api.md#frozen-accounts).
+Wie das Sperren funktioniert, steht unter [BankSystem-API](api.md#frozen-accounts).
 
 ## Einträge im Transaktionsbuch { #ledger-rows }
 
@@ -188,7 +188,7 @@ Einträge werden nur geschrieben, während BankSystem auf dem Master läuft, vom
 |---|---|
 | `accountNumber` | Das Konto, zu dem der Eintrag gehört |
 | `type` | Der `LedgerType` |
-| `itemId` | Short-ID des Items; `0` bei Einträgen ohne Item (Einfrieren, Kontobearbeitung) |
+| `itemId` | Short-ID des Items; `0` bei Einträgen ohne Item (Sperren, Kontobearbeitung) |
 | `amount` | Rohbetrag; `0`, wenn es keinen gibt. Bei manchen Typen mit Vorzeichen, zum Beispiel bei Überweisungen: `-x` beim Sender, `+x` beim Empfänger. Siehe [Typ-Codes](transaction-ledger.md#type-codes). |
 | `actor` | Der `LedgerActor`, der ihn verursacht hat |
 | `otherAccount` | Das andere Konto einer Überweisung oder Auszahlung oder `null` |

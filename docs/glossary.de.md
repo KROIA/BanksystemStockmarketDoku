@@ -29,9 +29,9 @@ Ein Item, das in der Bank erlaubt ist. Standardmäßig sind das Geld, Eisenbarre
 
 Geld oder Items auf deinem Konto, die eine offene Order reserviert hat. Du kannst sie nicht ausgeben oder abheben, bis die Order ausgeführt ist oder du sie stornierst. Siehe [Grundlagen des Handels](stockmarket/trading.md#where-the-money-and-items-come-from).
 
-### Eingefrorenes Konto { #frozen-account }
+### Gesperrtes Konto { #frozen-account }
 
-Ein Konto, das ein Admin gesperrt hat. Es kann nicht handeln, bis der Admin es wieder auftaut.
+Ein Konto, das ein Admin gesperrt hat. Es kann nicht handeln, bis der Admin es wieder freigibt.
 
 ### Geld { #money }
 

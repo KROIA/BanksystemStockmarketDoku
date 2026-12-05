@@ -1,6 +1,6 @@
 ---
 title: "Bankkonten"
-description: "Dein persönliches Konto, weitere Konten eröffnen, ein Konto mit anderen Spielern teilen, ihre Rechte und eingefrorene Konten."
+description: "Dein persönliches Konto, weitere Konten eröffnen, ein Konto mit anderen Spielern teilen, ihre Rechte und gesperrte Konten."
 ---
 
 # Bankkonten { #bank-accounts }
@@ -84,9 +84,9 @@ Benutzer mit **Erlaubt zu verwalten** können auf **Konto löschen** klicken.
 
 Dein persönliches Konto lässt sich nicht löschen. Das Konto eines Unternehmens auch nicht: Solange ein Unternehmen es nutzt, ist **Konto löschen** ausgegraut.
 
-## Eingefrorene Konten { #frozen-accounts }
+## Gesperrte Konten { #frozen-accounts }
 
-Ein Admin kann ein Konto einfrieren. Das Verwaltungsfenster zeigt dann eine graue Markierung **Eingefroren**. Solange ein Konto eingefroren ist, geht nichts hinein oder hinaus: keine Einzahlungen, Abhebungen, Überweisungen, Auszahlungen oder Handel. Deine offenen Orders am Aktienmarkt werden storniert, und was sie reserviert hatten, geht zurück auf das Konto. Du behältst, was darauf ist, und kannst es dir weiterhin ansehen. Bitte einen Admin, es wieder freizugeben.
+Ein Admin kann ein Konto sperren. Das Verwaltungsfenster zeigt dann eine graue Markierung **Gesperrt**. Solange ein Konto gesperrt ist, geht nichts hinein oder hinaus: keine Einzahlungen, Abhebungen, Überweisungen, Auszahlungen oder Handel. Deine offenen Orders am Aktienmarkt werden storniert, und was sie reserviert hatten, geht zurück auf das Konto. Du behältst, was darauf ist, und kannst es dir weiterhin ansehen. Bitte einen Admin, es wieder freizugeben.
 
 ## Wenn etwas schiefgeht { #if-something-goes-wrong }
 

@@ -39,8 +39,8 @@ StockMarket hat kein eigenes Geld. Jeder Handel nutzt ein [BankSystem-Bankkonto]
 
 Du kannst mit jedem Konto handeln, auf dem du **Erlaubt einzuzahlen** und **Erlaubt abzuheben** hast. Dazu gehören gemeinsame Konten, zum Beispiel eines, das du mit Freunden führst. Wähle das Konto mit dem Kontoknopf oben im Handelsbildschirm.
 
-!!! note "Eingefrorene Konten"
-    Ein Admin kann ein Bankkonto einfrieren. Seine offenen Orders werden storniert, und es kann nicht handeln, bis der Admin es wieder auftaut.
+!!! note "Gesperrte Konten"
+    Ein Admin kann ein Bankkonto sperren. Seine offenen Orders werden storniert, und es kann nicht handeln, bis der Admin es wieder freigibt.
 
 Jedes Item, das einen Markt hat, kann in die Bank, auch wenn der Admin es nie von Hand erlaubt hat.
 

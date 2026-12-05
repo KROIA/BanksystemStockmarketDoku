@@ -77,5 +77,5 @@ Für einen Fall über mehrere Server oder einen langen Zeitraum exportierst du d
 ## Verwandte Seiten { #related-pages }
 
 - [Alarme und Verdachtsmarkierungen](alerts.md): was jede Markierung bedeutet.
-- [Konten verwalten](../banksystem/accounts.md): Konten einfrieren und korrigieren.
+- [Konten verwalten](../banksystem/accounts.md): Konten sperren und korrigieren.
 - [Täglicher Bericht und Berichte](reports.md): eine Zusammenfassung eines Tages oder der letzten Stunden.

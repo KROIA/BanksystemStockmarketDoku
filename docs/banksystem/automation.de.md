@@ -68,7 +68,7 @@ Ein Block, der vor Version 2.2.0 aufgestellt wurde, weiß nicht, wer ihn eingeri
 | Der Knopf **Mit Bank verbinden** des Download Blocks ist orange | Der Block ist noch mit keinem Konto verbunden. Der Knopf blinkt, wenn du etwas versuchst, das ein Konto braucht. | Klicke darauf und wähle ein Konto. |
 | Im Upload Block stauen sich Items | Die Bank erlaubt diese Items nicht, oder der Spieler, der den Block verbunden hat, hat **Erlaubt einzuzahlen** verloren. | Hake **Erlaube Items zu droppen** an, filtere die Items vor dem Block heraus oder prüfe die Kontorechte. |
 | Der Download Block füllt nicht mehr nach | Die Bedingung ist nicht erfüllt, die Bank ist leer, oder der Spieler, der ihn gespeichert hat, hat **Erlaubt abzuheben** verloren. | Prüfe **Bank Kontostand** und die Bedingung und klicke dann erneut auf **Speichern**. |
-| Die Blöcke halten an, und nichts erklärt warum | Vielleicht hat ein Admin das Konto eingefroren. Der Upload Block behält die Items dann in seinen Slots, und der Download Block füllt nicht nach. Keiner der beiden Blöcke sendet eine Chatnachricht. | Such im [Verwaltungsfenster](bank-accounts.md#frozen-accounts) des Kontos nach der grauen Markierung **Eingefroren** und frag einen Admin. |
+| Die Blöcke halten an, und nichts erklärt warum | Vielleicht hat ein Admin das Konto gesperrt. Der Upload Block behält die Items dann in seinen Slots, und der Download Block füllt nicht nach. Keiner der beiden Blöcke sendet eine Chatnachricht. | Such im [Verwaltungsfenster](bank-accounts.md#frozen-accounts) des Kontos nach der grauen Markierung **Gesperrt** und frag einen Admin. |
 
 ## Verwandte Seiten { #related-pages }
 

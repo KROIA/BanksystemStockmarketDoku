@@ -33,7 +33,8 @@ Use these everywhere, so all pages agree:
 | bankable item | bankfähiges Item |
 | item | Item (the mods say "Item"; vanilla things can be "Gegenstand" where it reads better) |
 | locked amount | reservierter Betrag |
-| freeze / frozen | einfrieren / eingefroren |
+| freeze / frozen (lock) | sperren / gesperrt |
+| unfreeze (unlock) | freigeben |
 | market | Markt |
 | order, buy order, sell order | Order, Kauforder, Verkaufsorder |
 | market order / limit order | Market-Order / Limit-Order |

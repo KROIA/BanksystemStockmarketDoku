@@ -89,7 +89,7 @@ Der Knopf **Verlauf** oben rechts öffnet ein Diagramm der Kontostände deines K
 | *Der Zustand von … verhindert das Einlagern in der Bank* | Das Item ist in einem Zustand, den die Bank nicht einlagern kann, zum Beispiel verdorbenes Essen aus einer anderen Mod. | Behalte es in deinem Inventar. |
 | *Crafted … could not be deposited into the bank and was moved to your inventory* | **Auto-deposit output** war an, aber die Bank kann dieses Item nicht einlagern. | Nichts: Das Item ist in deinem Inventar. |
 | Das Kästchen **Use Bank Items** ist ausgegraut | Du hast auf diesem Konto kein **Erlaubt abzuheben**. | Wähle ein anderes Konto oder bitte einen Verwalter um das Recht. |
-| Eine Chatnachricht sagt, dass das Konto eingefroren ist | Ein Admin hat das Konto eingefroren. Nichts kann hinein oder hinaus. | Frag einen Admin. Deine Items bleiben, wo sie sind. |
+| Eine Chatnachricht sagt, dass das Konto gesperrt ist | Ein Admin hat das Konto gesperrt. Nichts kann hinein oder hinaus. | Frag einen Admin. Deine Items bleiben, wo sie sind. |
 
 ## Verwandte Seiten { #related-pages }
 

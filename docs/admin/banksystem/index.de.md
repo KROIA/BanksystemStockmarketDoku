@@ -13,7 +13,7 @@ Die meiste Admin-Arbeit in BankSystem findet an zwei Orten statt: im Fenster **B
 |---|---|
 | Das Startguthaben, die Kontolimits oder das automatische Speichern ändern | [Mod Settings](settings.md) |
 | Festlegen, welche Items Spieler in die Bank legen können | [Bankfähige Items](bankable-items.md) |
-| Den Kontostand eines Spielers korrigieren, einen reservierten Betrag freigeben oder ein Konto einfrieren | [Konten verwalten](accounts.md) |
+| Den Kontostand eines Spielers korrigieren, einen reservierten Betrag freigeben oder ein Konto sperren | [Konten verwalten](accounts.md) |
 | Aktiensymbole hinzufügen oder mit kopierten Aktien umgehen | [Unternehmen und Aktien](companies.md) |
 | Sehen, wer welches Geld bewegt hat, und Alarme bekommen | [Audit und Anti-Cheat](../audit/index.md) |
 | BankSystem auf mehreren Servern betreiben | [Master- und Slave-Server](../multi-server.md) |
@@ -22,7 +22,7 @@ Die meiste Admin-Arbeit in BankSystem findet an zwei Orten statt: im Fenster **B
 ## Gut zu wissen { #good-to-know }
 
 - **Das Admin-Flag ist nicht der Operator-Status.** Auch ein Operator braucht `/banksystem op`, um die Konten anderer Spieler zu öffnen. Ein Server mit LuckPerms kann das Flag stattdessen an einen Berechtigungs-Node binden.
-- **Jede Admin-Änderung wird aufgezeichnet.** Geänderte Kontostände, eingefrorene Konten und geschlossene Banken landen mit deinem Namen im Transaktionsbuch.
+- **Jede Admin-Änderung wird aufgezeichnet.** Geänderte Kontostände, gesperrte Konten und geschlossene Banken landen mit deinem Namen im Transaktionsbuch.
 - **In einem Netzwerk entscheidet der Master.** Einstellungen, Admins und bankfähige Items liegen auf dem Master-Server. Ein Slave, der nicht vertrauenswürdig ist, kann keine Admin-Änderungen vornehmen.
 
 ## Verwandte Seiten { #related-pages }

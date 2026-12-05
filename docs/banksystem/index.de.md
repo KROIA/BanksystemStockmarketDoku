@@ -35,7 +35,7 @@ BankSystem ist auch die Geldbörse für [StockMarket](../stockmarket/index.md). 
 - **Nicht jedes Item passt in die Bank.** Dein Server-Admin legt fest, welche Items erlaubt sind. Beschädigte oder verzauberte Items lassen sich nicht einlagern.
 - **Geld in der Bank ist sicher.** Bargeld in deinem Inventar, in einer Truhe oder in einem Haufen ist nur ein Item, das andere Spieler nehmen können.
 - **Ein Konto, viele Server.** In einem Netzwerk aus mehreren Servern ist dein Konto auf allen dasselbe.
-- **Admins können Konten einfrieren.** Ein eingefrorenes Konto behält alles, was darin ist, aber nichts bewegt sich, bis ein Admin es wieder freigibt.
+- **Admins können Konten sperren.** Ein gesperrtes Konto behält alles, was darin ist, aber nichts bewegt sich, bis ein Admin es wieder freigibt.
 
 ## Verwandte Seiten { #related-pages }
 

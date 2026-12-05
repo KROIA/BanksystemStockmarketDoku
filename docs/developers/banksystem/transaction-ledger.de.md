@@ -123,7 +123,7 @@ Der Code steht in `type_code`. Codes werden nie neu nummeriert oder wiederverwen
 | 23 | `SHARE_REDEEM` | Aktien wurden an einer Aktien-Prägestation eingelöst |
 | 24 | `SHARE_TRADE` | Geprägte Aktien wurden in eine Bank gelegt oder aus ihr genommen |
 | 25 | `ACCOUNT_DELETE_PAYOUT` | Der Kontostand eines gelöschten Nutzers wurde ihm als Items ausgehändigt |
-| 26 | `ACCOUNT_FREEZE` | Ein Konto wurde eingefroren oder aufgetaut; Betrag `0`, Item `0`, Notiz `frozen` oder `unfrozen` |
+| 26 | `ACCOUNT_FREEZE` | Ein Konto wurde gesperrt oder freigegeben; Betrag `0`, Item `0`, Notiz `frozen` oder `unfrozen` |
 | 27 | `ADMIN_DISALLOW_ITEM` | Ein Admin hat ein Item verboten; ein Eintrag pro Besitzer mit dem entfernten Kontostand |
 | 28 | `ACCOUNT_DELETE_LOSS` | Der Kontostand eines gelöschten Nutzers, der nicht ausgehändigt werden konnte und vernichtet wurde; die Notiz endet mit `not delivered: <reason>` |
 | 29 | `RAW_CHANGE` | Eine Änderung, die kein anderer Eintrag abdeckt (siehe [Doppelte Einträge vermeiden](#avoiding-double-rows)); mit Vorzeichen, die Notiz nennt den Aufruf |

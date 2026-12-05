@@ -30,8 +30,8 @@ Alle Geschäfte laufen über dein Bankkonto:
 
 Du kannst mit jedem Konto handeln, auf dem du die Berechtigungen **Einzahlen** und **Abheben** hast, zum Beispiel mit einem gemeinsamen Konto mit Freunden. Klicke auf den Kontoknopf oben im Handelsbildschirm, um eines zu wählen. Konten, mit denen du nicht handeln kannst, sind ausgegraut. Der **Kontostand** in der oberen Leiste zeigt, was das gewählte Konto enthält.
 
-!!! note "Eingefrorene Konten"
-    Wenn ein Admin dein Bankkonto eingefroren hat, kannst du damit nicht handeln. Du bekommst die Meldung *„Dieses Bankkonto wurde von einem Admin gesperrt und kann nicht handeln“*. Seine offenen Orders wurden beim Einfrieren storniert, und ihr Geld und ihre Items sind wieder auf dem Konto.
+!!! note "Gesperrte Konten"
+    Wenn ein Admin dein Bankkonto gesperrt hat, kannst du damit nicht handeln. Du bekommst die Meldung *„Dieses Bankkonto wurde von einem Admin gesperrt und kann nicht handeln“*. Seine offenen Orders wurden beim Sperren storniert, und ihr Geld und ihre Items sind wieder auf dem Konto.
 
 ## Der Handelsbildschirm { #the-trading-screen }
 

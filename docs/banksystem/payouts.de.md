@@ -73,7 +73,7 @@ Die Spalte **Status** zeigt, warum die letzte Ausführung fehlgeschlagen ist:
 | **Ziel nicht gefunden** | Der Spieler oder sein Konto existiert nicht mehr. | Wähle ein neues Ziel. |
 | **Kein Einzahlungsrecht** | Der Spieler hat auf dem gewählten Konto kein **Erlaubt einzuzahlen** mehr. | Wähle ein anderes Konto des Spielers oder bitte einen Verwalter dieses Kontos, das Recht wieder zu vergeben. |
 
-Eine pausierte Auszahlung zeigt in der Spalte **Nächste** den Text **PAUSIERT**. Das Fenster Auszahlung bearbeiten zeigt die letzte Ausführung genauer. Dort siehst du auch **Pausiert** und **Konto eingefroren**: Die Auszahlung wurde pausiert, oder ein Admin hat das Unternehmenskonto eingefroren.
+Eine pausierte Auszahlung zeigt in der Spalte **Nächste** den Text **PAUSIERT**. Das Fenster Auszahlung bearbeiten zeigt die letzte Ausführung genauer. Dort siehst du auch **Pausiert** und **Konto gesperrt**: Die Auszahlung wurde pausiert, oder ein Admin hat das Unternehmenskonto gesperrt.
 
 Eine fehlgeschlagene Ausführung wird nicht wiederholt. Die Auszahlung wartet auf ihre nächste Ausführung und zählt den verpassten Betrag mit. Klicke in der Zeile auf **Verpasste zahlen**, um das Verpasste zu zahlen. Du kannst alles oder nur einen Teil zahlen.
 

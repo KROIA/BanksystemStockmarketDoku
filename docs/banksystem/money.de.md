@@ -78,7 +78,7 @@ Du kannst Bargeld als Haufen in die Welt legen. Halte Banknoten oder Münzen in 
 |---|---|---|
 | *Du hast nicht genügend Geld auf der Bank um N abzuheben* | Das Konto enthält weniger, als du gewählt hast. | Wähle eine kleinere Summe. |
 | *Bitte zuerst ein Bankkonto auswählen* | Im Geldautomaten ist kein Konto gewählt. | Klicke auf den Konto-Knopf und wähle eines. |
-| Eine Chatnachricht sagt, dass das Konto eingefroren ist | Ein Admin hat das Konto eingefroren. | Frag einen Admin. |
+| Eine Chatnachricht sagt, dass das Konto gesperrt ist | Ein Admin hat das Konto gesperrt. | Frag einen Admin. |
 
 ## Verwandte Seiten { #related-pages }
 

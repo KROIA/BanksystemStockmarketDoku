@@ -132,7 +132,7 @@ Nützliche Abfragen auf `IAsyncBankManager` (jede hat auf `ISyncServerBankManage
 | `getOrCreatePersonalBankAccountAsync(UUID)` | Das persönliche Konto, angelegt, falls es fehlt |
 | `getBankAccountsAsync(UUID)` | Jedes Konto, in dem der Spieler Mitglied ist |
 | `getPersonalBankAsync(UUID owner, ItemID)` / `getOrCreatePersonalBankAsync(…)` | Eine Bank des persönlichen Kontos |
-| `bankAccountExistsAsync(int)` / `isAccountFrozenAsync(int)` | Ob das Konto existiert oder eingefroren ist |
+| `bankAccountExistsAsync(int)` / `isAccountFrozenAsync(int)` | Ob das Konto existiert oder gesperrt ist |
 | `isItemIDAllowedAsync(ItemID)` / `getAllowedItemsAsync()` | Welche Items in die Bank dürfen |
 | `getItemFractionScaleFactorAsync()` | Roh-Einheiten pro Item, `100` |
 | `isSlaveServerTrustedAsync(String slaveID)` | Ob ein Slave vertrauenswürdig ist. Siehe [Ist dieser Slave vertrauenswürdig?](#is-this-slave-trusted) |
@@ -211,7 +211,7 @@ Jede Änderung gibt einen `BankStatus` zurück. Alles außer `SUCCESS` bedeutet,
 | `FAILED_NO_BANK` | Das Konto hat keine Bank für dieses Item, zum Beispiel das Ziel einer Überweisung. |
 | `FAILED_NO_MASTER_CONNECTION` | Nur auf einem Slave: Der Master wurde nicht erreicht, oder er meldet, dass der Aufruf nicht ausgeführt wurde. Es hat sich nichts geändert. |
 | `FAILED_EXTERNAL_UNAVAILABLE` | Die Bank ist an eine Währungs-Mod gebunden, die gerade nicht verfügbar ist. |
-| `FAILED_ACCOUNT_FROZEN` | Das Konto ist eingefroren, und der Aufruf war eine Spieleraktion. |
+| `FAILED_ACCOUNT_FROZEN` | Das Konto ist gesperrt, und der Aufruf war eine Spieleraktion. |
 
 ## Mit einem Konto arbeiten (`IAsyncBankAccount`) { #working-with-an-account-iasyncbankaccount }
 
@@ -244,9 +244,9 @@ void unsubscribeBankChanges(int accountNr, Consumer<BankAccountData> callback);
 
 Nach einer Änderung am Konto bekommt der Callback einen Schnappschuss auf dem Server-Thread, höchstens einmal pro Tick. Dieselbe Instanz zweimal zu abonnieren bewirkt nichts; melde dich mit derselben Instanz wieder ab. Abonnements werden nicht gespeichert, abonniere also nach einem Neustart erneut.
 
-### Eingefrorene Konten { #frozen-accounts }
+### Gesperrte Konten { #frozen-accounts }
 
-Admins können ein Konto einfrieren. Solange es eingefroren ist, lehnt der Master Spieleraktionen darauf (Einzahlungen, Abhebungen, Überweisungen, Konverter, Upload- und Download-Blöcke, Crafting, Aktienhandel) mit `FAILED_ACCOUNT_FROZEN` ab.
+Admins können ein Konto sperren. Solange es gesperrt ist, lehnt der Master Spieleraktionen darauf (Einzahlungen, Abhebungen, Überweisungen, Konverter, Upload- und Download-Blöcke, Crafting, Aktienhandel) mit `FAILED_ACCOUNT_FROZEN` ab.
 
 ```java
 // ISyncServerBankManager (master)
@@ -258,8 +258,8 @@ CompletableFuture<Boolean> isAccountFrozenAsync(int accountNumber);
 
 Eine echte Änderung schreibt einen `ACCOUNT_FREEZE`-Eintrag ins Transaktionsbuch und löst [`getAccountFreezeChangedEvent()`](events.md#account-freezes) aus. Den aktuellen Zustand erneut zu setzen bewirkt nichts.
 
-!!! warning "Rohe Bank-Aufrufe ignorieren das Einfrieren"
-    Einfache `deposit`-, `withdraw`-, Reservierungs- und Freigabe-Aufrufe ohne Typ für das Transaktionsbuch sowie Änderungen durch Admins gehen auf einem eingefrorenen Konto weiterhin durch. Wenn deine Mod Guthaben eines Spielers bewegt, prüfe zuerst `isAccountFrozen(Async)`.
+!!! warning "Rohe Bank-Aufrufe ignorieren das Sperren"
+    Einfache `deposit`-, `withdraw`-, Reservierungs- und Freigabe-Aufrufe ohne Typ für das Transaktionsbuch sowie Änderungen durch Admins gehen auf einem gesperrten Konto weiterhin durch. Wenn deine Mod Guthaben eines Spielers bewegt, prüfe zuerst `isAccountFrozen(Async)`.
 
 ### Einen Nutzer entfernen { #removing-a-user }
 

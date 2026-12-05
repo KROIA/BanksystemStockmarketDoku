@@ -69,7 +69,7 @@ Nur der Master-Server postet, also erscheint jedes Ereignis genau einmal. Slaves
 | `bank-payout` | Ein Unternehmen seine Mitglieder bezahlt. Gepostet für das empfangende Konto. |
 | `bank-dividend` | Ein Unternehmen eine Dividende zahlt. Eine Dividendenausschüttung ist eine Nachricht mit der Summe und der Anzahl der Aktionäre. |
 | `bank-share` | Aktien geprägt, eingelöst oder gehandelt werden. |
-| `bank-admin` | Ein Admin einen Kontostand ändert, ein Konto freigibt, einfriert, bearbeitet oder schließt oder ein bankfähiges Item entfernt. Das Entfernen eines Items ist eine Nachricht für alle Konten. |
+| `bank-admin` | Ein Admin einen Kontostand ändert, ein Konto sperrt, freigibt, bearbeitet oder schließt oder ein bankfähiges Item entfernt. Das Entfernen eines Items ist eine Nachricht für alle Konten. |
 | `bank-suspicion` | Eine [Verdachtsmarkierung](audit/alerts.md) gesetzt wird. |
 | `bank-other` | Alles andere, zum Beispiel das Startguthaben. |
 

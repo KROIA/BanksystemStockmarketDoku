@@ -71,5 +71,5 @@ BankSystem schickt außerdem jede Admin-Aktion in den Chat, zum Beispiel *AdminN
 ## Verwandte Seiten { #related-pages }
 
 - [Im Spiel untersuchen](investigating.md): ein markiertes Konto untersuchen.
-- [Konten verwalten](../banksystem/accounts.md): ein Konto einfrieren oder einen Kontostand korrigieren.
+- [Konten verwalten](../banksystem/accounts.md): ein Konto sperren oder einen Kontostand korrigieren.
 - [Täglicher Bericht und Berichte](reports.md): alle Markierungen eines Tages in einer Datei.

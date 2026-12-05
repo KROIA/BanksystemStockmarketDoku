@@ -38,7 +38,7 @@ Wenn BankSystem die Items von Mods entfernt, die nicht mehr installiert sind (zu
 | Das Item ist beschädigt oder verzaubert. | Solche Items können nicht eingezahlt werden. Der Spieler muss es reparieren oder die Verzauberung entfernen. |
 | Das Item ist umbenannt oder trägt andere zusätzliche Daten. | Es ist ein anderes Item als das einfache. Lass genau dieses Item mit `/banksystem allowItemInHand` zu. |
 | *Der Zustand von … verhindert das Einlagern in der Bank* | Ein Item mit [Einzahlungsbedingung](banksystem/bankable-items.md#items-whose-data-changes), zum Beispiel altes Essen aus TerraFirmaCraft, ist nicht frisch genug. |
-| Das Konto ist eingefroren. | Hebe das Einfrieren auf, siehe [Konten verwalten](banksystem/accounts.md#freezing-an-account). |
+| Das Konto ist gesperrt. | Gib es frei, siehe [Konten verwalten](banksystem/accounts.md#freezing-an-account). |
 | Der Spieler ist auf einem nicht vertrauenswürdigen Slave. | Siehe unten. |
 
 ## Probleme auf einem Slave-Server { #problems-on-a-slave-server }

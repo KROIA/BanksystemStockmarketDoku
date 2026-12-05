@@ -123,7 +123,7 @@ Eine erfolgreiche Dividende löst [`getDividendPaidEvent()`](events.md#payouts-a
 | `NO_SHARES` | Niemand sonst hält Aktien in einem Bankkonto. |
 | `INSUFFICIENT_FUNDS` | Der freie Kontostand deckt die Summe nicht. Bei Geld auch, wenn das Unternehmenskonto keine Geld-Bank hat. |
 | `CURRENCY_ITEM_MISSING` | Das Unternehmenskonto hat keine Bank für das Item, oder `currencyItem` ist `Company.CURRENCY_UNSET` (keine Währung gesetzt). |
-| `ACCOUNT_FROZEN` | Das Unternehmenskonto ist eingefroren. |
+| `ACCOUNT_FROZEN` | Das Unternehmenskonto ist gesperrt. |
 | `SHARES_UNDER_REVIEW` | In Bankkonten liegen mehr Aktien, als das Unternehmen geprägt hat. Dividenden ruhen, bis ein Admin das bestätigt, siehe [Integrität der Aktien](../../admin/banksystem/companies.md#share-integrity). |
 | `INTERNAL` | Etwas anderes ist schiefgegangen; sieh im Server-Log nach. |
 | `NO_PERMISSION` | Wird von `payDividend` nicht zurückgegeben. |

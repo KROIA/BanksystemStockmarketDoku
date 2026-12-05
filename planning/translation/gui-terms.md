@@ -49,7 +49,7 @@ Generated from the mods' and Minecraft's `en_us.json` → `de_de.json` (by key) 
 | \ | \ | Minecraft |
 | Abundance | Häufigkeit | StockMarket |
 | Abundance. | Häufigkeit | StockMarket |
-| Account frozen | Konto eingefroren | BankSystem |
+| Account frozen | Konto gesperrt | BankSystem |
 | Accumulation Rate | Akkumulationsrate | StockMarket |
 | Active | Aktiv | StockMarket |
 | Actor | Akteur | BankSystem |
@@ -208,8 +208,8 @@ Generated from the mods' and Minecraft's `en_us.json` → `de_de.json` (by key) 
 | Flow Saturation | Fluss-Sättigung | StockMarket |
 | Flow Sensitivity | Fluss-Empfindlichkeit | StockMarket |
 | Founders | Gründer | BankSystem |
-| Freeze | Einfrieren | BankSystem |
-| Frozen | Eingefroren | BankSystem |
+| Freeze | Sperren | BankSystem |
+| Frozen | Gesperrt | BankSystem |
 | green | Grün | Minecraft |
 | History | Verlauf | BankSystem |
 | History retention sweep (minutes) | History retention sweep (minutes) | BankSystem |
@@ -464,7 +464,7 @@ Generated from the mods' and Minecraft's `en_us.json` → `de_de.json` (by key) 
 | Type | Typ / Typ: %s | BankSystem, Minecraft |
 | Unbind | Trennen | BankSystem |
 | Under Maintenance | In Wartung | StockMarket |
-| Unfreeze | Auftauen | BankSystem |
+| Unfreeze | Freigeben | BankSystem |
 | Unlock | Freigeben | BankSystem |
 | Upcoming events (planned) | Anstehende Ereignisse (geplant) | StockMarket |
 | Upcoming Payouts | Anstehende Zahlungen | BankSystem |

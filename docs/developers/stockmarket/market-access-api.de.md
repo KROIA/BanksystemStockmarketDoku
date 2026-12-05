@@ -96,7 +96,7 @@ Der `status` der Antwort (`CreateOrderRequest.Status`) sagt, was passiert ist. B
 | `MARKET_CLOSED` | Der Markt ist in Wartung oder außerhalb seiner Handelszeiten. Es wurde nichts reserviert. |
 | `ORDER_TOO_LARGE` | Über der max. Ordergröße des Markts. `detail` = das Limit in Items. |
 | `TRADING_TOO_FAST` | Der Handels-Cooldown des Spielers ist noch nicht abgelaufen. `detail` = die verbleibenden Millisekunden. |
-| `ACCOUNT_FROZEN` | Ein BankSystem-Admin hat das Bankkonto eingefroren. |
+| `ACCOUNT_FROZEN` | Ein BankSystem-Admin hat das Bankkonto gesperrt. |
 | `NO_BANK_ACCOUNT`, `NO_BANK_USER`, `NO_PERMISSION_TO_DEPOSIT`, `NO_PERMISSION_TO_WITHDRAW` | Der Spieler darf nicht von diesem Konto aus handeln. |
 | `NOT_ENOUGH_MONEY`, `NOT_ENOUGH_ITEM` | Das Konto hat nicht genug. |
 | Andere (`NO_ITEM_BANK`, `UNABLE_TO_LOCK_MONEY`, …) | Die Bank konnte das Geld oder die Items nicht reservieren. |

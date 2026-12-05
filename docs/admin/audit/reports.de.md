@@ -17,7 +17,7 @@ BankSystem löscht diese Dateien nie. Räume sie selbst auf, wenn der Ordner zu 
 
 `<yyyy-mm-dd>.log` bekommt eine Zeile pro Ereignis dieses Tages:
 
-- jede Admin-Änderung an einem Konto: Kontostände gesetzt, erhöht oder verringert, Beträge freigegeben, Banken geschlossen, Konten bearbeitet, eingefroren oder aufgetaut;
+- jede Admin-Änderung an einem Konto: Kontostände gesetzt, erhöht oder verringert, Beträge freigegeben, Banken geschlossen, Konten bearbeitet, gesperrt oder freigegeben;
 - Items, die ein Admin zugelassen oder entfernt hat, mit einer zusätzlichen Zeile für jedes Konto, das ein Item verloren hat;
 - vergebene oder entzogene BankSystem-Adminrechte sowie Slave-Server, die als vertrauenswürdig eingestuft oder wieder herabgestuft wurden;
 - Aktien-Alarme, die mit `/company shares acknowledge` akzeptiert wurden;

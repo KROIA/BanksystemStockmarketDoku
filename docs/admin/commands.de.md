@@ -43,7 +43,7 @@ Die Flags und die Nodes erklärt [Admins und Berechtigungen](permissions.md). Be
 | `/money add [player] <amount>` | Flag | Fügt Geld hinzu. |
 | `/money remove [player] <amount>` | Flag | Entfernt Geld. |
 | `/money set [player] <amount>` | Flag | Setzt den Geld-Kontostand. |
-| `/banksystem freeze <account> [on\|off]` | Flag | Friert ein Konto ein oder hebt das Einfrieren auf. Von der Konsole aus: Master. |
+| `/banksystem freeze <account> [on\|off]` | Flag | Sperrt ein Konto oder gibt es frei. Von der Konsole aus: Master. |
 | `/company manage "<name>"` | Flag | Öffnet den Verwaltungsbildschirm eines beliebigen Unternehmens. |
 | `/company shares acknowledge "<name>"` | Flag | Akzeptiert einen Aktienüberschuss und setzt die Dividenden fort. |
 | `/banksystem symbols list\|add\|remove\|reload` | Flag | Verwaltet die Aktiensymbole. Master. Siehe [Unternehmen und Aktien](banksystem/companies.md#share-symbols). |

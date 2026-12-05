@@ -35,7 +35,7 @@ Die Einstellungen liegen im Weltordner, also hat jede Welt ihre eigenen. [Datend
 |---|---|
 | jeden Schalter beider Mods sehen | [Funktionen ein- und ausschalten](features.md) |
 | einen Befehl nachschlagen | [Admin-Befehle](commands.md) |
-| den Kontostand eines Spielers korrigieren oder ein Konto einfrieren | [Konten verwalten](banksystem/accounts.md) |
+| den Kontostand eines Spielers korrigieren oder ein Konto sperren | [Konten verwalten](banksystem/accounts.md) |
 | herausfinden, wer geschummelt hat | [Audit und Anti-Cheat](audit/index.md) |
 | ein Problem lösen | [Fehlerbehebung](troubleshooting.md) |
 
