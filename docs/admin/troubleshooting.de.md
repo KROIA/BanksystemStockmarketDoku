@@ -13,13 +13,22 @@ Beide Mods prüfen ihre Daten, bevor eine Welt lädt. Wenn etwas nicht stimmt, h
 
 | Grund | Was du tust |
 |---|---|
-| *Gespeicherte Bank-Items gehören zu Mods, die nicht installiert sind* | Du hast eine Mod entfernt, deren Items in der Bank lagen. Installiere die Mod wieder. Oder entferne die Items: Im Einzelspieler klickst du auf **Fehlende Items entfernen und laden**; auf einem Server schaltest du **Items fehlender Mods entfernen (einmalig)** in `settings.json` ein und startest neu. Das Entfernen löscht diese Bestände aus jedem Konto, nachdem die Daten von BankSystem gesichert wurden. |
+| *Gespeicherte Bank-Items gehören zu Mods, die nicht installiert sind* | Du hast eine Mod entfernt, deren Items in der Bank lagen. Installiere die Mod wieder. Oder entferne die Items: Im Einzelspieler klickst du auf **Fehlende Items entfernen und laden**; auf einem Server schaltest du **Items fehlender Mods entfernen (einmalig)** in `settings.json` ein und startest neu. Das Entfernen löscht diese Bestände aus jedem Konto, nachdem die Daten von BankSystem gesichert wurden. StockMarket entfernt auch ihre Märkte, siehe [unten](#after-removing-items-of-missing-mods). |
 | *Diese unterschiedlichen Items würden zum selben Item werden* | Eine geänderte Mod oder eine geänderte [Komponentenliste](banksystem/bankable-items.md#changing-the-lists-on-a-world-in-use) würde Items zusammenführen, die jetzt verschieden sind. Mach die Änderung rückgängig oder bestätige das Zusammenführen: **Zusammenführen bestätigen und laden** im Einzelspieler, **Confirm pending item merge (one-shot)** in `settings.json` auf einem Server. Beim Bestätigen werden ihre Bestände addiert. |
 | Eine ausstehende Weltreparatur im Log | Die Item-Liste wurde von einer sehr alten Version von BankSystem beschädigt. Sichere die Welt, schalte **Confirm pending world repair (one-shot)** in `settings.json` ein und starte neu. |
 | *Diese Welt wurde von einer neueren Version gespeichert* | Die Welt wurde vorher mit einer neueren Version der Mod geöffnet. Aktualisiere die Mod oder stelle ein Backup von vorher wieder her. |
 | *Die Aktualisierung der Daten dieser Welt auf die neue Version ist fehlgeschlagen* | Lies den Grund im Log und behebe ihn. Öffne die Welt dann erneut, um die Aktualisierung fortzusetzen. Oder stelle das Backup-Zip wieder her, das die Meldung nennt. Siehe [Installation und Updates](install.md#updating). |
 
 Die einmaligen Einstellungen schalten sich nach einem Start selbst aus. Bearbeite `settings.json` nur, während der Server gestoppt ist, siehe [Mod-Einstellungen](banksystem/settings.md#the-settings-file).
+
+## Nach dem Entfernen von Items fehlender Mods { #after-removing-items-of-missing-mods }
+
+Wenn BankSystem die Items von Mods entfernt, die nicht mehr installiert sind (zum Beispiel bei einem Server-Backup, das ohne Create gestartet wird), löscht StockMarket die Märkte dieser Items sofort. Ihr Preis- und Orderverlauf wird im Hintergrund aus der Datenbank gelöscht, nachdem der Server gestartet ist. Auf einem großen Server kann das eine Weile dauern.
+
+- Die Serverkonsole zeigt eine Startzeile, alle 10% eine Zeile und eine Abschlusszeile mit der Dauer.
+- Online-Admins von StockMarket sehen dieselben Zeilen im Chat: Spieler mit `stockmarket.admin.notify` oder Operator-Level 2 ohne Berechtigungs-Mod (siehe [Admins und Berechtigungen](permissions.md)). Ein Admin, der während der Bereinigung beitritt, bekommt den aktuellen Prozentwert. Kleine Bereinigungen (unter 10 000 Zeilen) bleiben aus dem Chat.
+- Während die Bereinigung läuft, können Charts langsam laden, weil sie auf sie warten.
+- Stoppt der Server, bevor die Bereinigung fertig ist, läuft sie beim nächsten Start weiter.
 
 ## Spieler können ein Item nicht in die Bank legen { #players-cant-put-an-item-into-the-bank }
 

@@ -13,13 +13,22 @@ Both mods check their data before a world loads. If something is wrong, they sto
 
 | Reason | What to do |
 |---|---|
-| *Saved bank items belong to mods that are not installed* | You removed a mod whose items were in the bank. Install the mod again. Or remove the items: in singleplayer click **Remove missing items and load**; on a server turn on **Remove items of missing mods (one-shot)** in `settings.json` and start again. Removing deletes those balances from every account, after a backup of the BankSystem data. |
+| *Saved bank items belong to mods that are not installed* | You removed a mod whose items were in the bank. Install the mod again. Or remove the items: in singleplayer click **Remove missing items and load**; on a server turn on **Remove items of missing mods (one-shot)** in `settings.json` and start again. Removing deletes those balances from every account, after a backup of the BankSystem data. StockMarket removes their markets too, see [below](#after-removing-items-of-missing-mods). |
 | *These different items would become the same item* | A changed mod or a changed [component list](banksystem/bankable-items.md#changing-the-lists-on-a-world-in-use) would merge items that are different now. Undo the change, or confirm the merge: **Confirm merge and load** in singleplayer, **Confirm pending item merge (one-shot)** in `settings.json` on a server. Confirming adds their balances together. |
 | A pending world repair in the log | The item list was damaged by a very old BankSystem version. Back up the world, turn on **Confirm pending world repair (one-shot)** in `settings.json` and start again. |
 | *This world was saved by a newer version* | The world was opened with a newer version of the mod before. Update the mod, or restore a backup from before. |
 | *Upgrading this world's data to the new version failed* | Read the reason in the log and fix it, then open the world again to continue the upgrade. Or restore the backup zip the message names. See [Installation and updates](install.md#updating). |
 
 The one-shot settings switch themselves off after one start. Edit `settings.json` only while the server is stopped, see [Mod Settings](banksystem/settings.md#the-settings-file).
+
+## After removing items of missing mods
+
+When BankSystem removes the items of mods that are no longer installed (for example a server backup started without Create), StockMarket deletes the markets of those items at once. Their price and order history is deleted from the database in the background, after the server has started. On a large server this can take a while.
+
+- The server console shows a start line, a line every 10% and a finish line with the duration.
+- Online StockMarket admins see the same lines in chat: players with `stockmarket.admin.notify`, or operator level 2 without a permission mod (see [Admins and permissions](permissions.md)). An admin who joins during the cleanup gets the current percentage. Small cleanups (under 10 000 rows) stay out of the chat.
+- While the cleanup runs, charts can load slowly, because they wait for it.
+- If the server stops before the cleanup is finished, it continues at the next start.
 
 ## Players can't put an item into the bank
 
