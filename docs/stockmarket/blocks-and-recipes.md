@@ -1,11 +1,12 @@
 ---
 title: Blocks and recipes
 description: The Stock Market Block, the Trading Software, the Stock Market Display and the Newspaper, with their crafting recipes.
+tags: ["Crafting", "Recipes", "Blocks", "Items"]
 ---
 
 # Blocks and recipes
 
-StockMarket adds two blocks and two items. Some recipes use parts from BankSystem: the **Terminal Block**, the **Empty Software** and the **Display**. You find their recipes on the [BankSystem recipe page](../banksystem/blocks-and-recipes.md).
+StockMarket adds three blocks and two items. Some recipes use parts from BankSystem: the **Terminal Block**, the **Empty Software** and the **Display**. You find their recipes on the [BankSystem recipe page](../banksystem/blocks-and-recipes.md).
 
 | Block or item | What it does |
 |---|---|
@@ -13,6 +14,7 @@ StockMarket adds two blocks and two items. Some recipes use parts from BankSyste
 | **Trading Software** | Turns a Terminal Block into a Stock Market Block. |
 | **Stock Market Display** | Shows a live price chart on a wall. |
 | **Newspaper** | Opens the market news. |
+| **Market Interface** | Lets a CC: Tweaked computer read prices and trade. Needs CC: Tweaked. See [below](#market-interface). |
 
 ## Stock Market Block
 
@@ -56,6 +58,22 @@ One **Paper** and one **Ink Sac**, anywhere in the crafting grid. You only need 
 </figure>
 
 How to read it: [Market news](newspaper.md).
+
+## Market Interface
+
+<figure markdown="span">
+  ![The Market Interface block](../assets/images/stockmarket/market-interface-block.png){ width="100" }
+</figure>
+
+Connects a CC: Tweaked computer to the markets: a Lua program can read prices and place orders. Needs CC: Tweaked.
+
+Iron Nuggets in the corners, an **Emerald** at the top, two BankSystem **Circuit Boards** left and right of a **Metal Case Block**, and a **Bank Transmitter Module** at the bottom.
+
+<figure markdown="span">
+  ![Crafting recipe: iron nuggets in the corners, an emerald on top, Circuit Boards beside a Metal Case Block, a Bank Transmitter Module below make a Market Interface](../assets/images/stockmarket/recipe-market-interface-block.png){ width="350" }
+</figure>
+
+How to use it: [Market Interface](computercraft.md).
 
 ## Related pages
 

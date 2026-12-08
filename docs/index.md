@@ -62,7 +62,7 @@ Your diamonds deserve better than a chest in the basement. Put them in the bank,
 Your BankSystem account is your wallet for everything. You move items and money between your inventory and the bank at the Bank Terminal, and you trade from the bank at the Stock Market Block. A company can give its shares their own market. See [How the two mods work together](together.md).
 
 <figure markdown="span">
-  ![Items move between your inventory and your bank account at the Bank Terminal, and between your bank account and the markets at the Stock Market Block; company shares get their own market](assets/images/shared/economy-overview.svg){ width="700" }
+  ![Items move between your inventory and your bank account at the Bank Terminal, and between your bank account and the markets at the Stock Market Block; company shares get their own market](assets/images/shared/economy-overview.svg){ width="700" .own-size }
 </figure>
 
 **Built for servers:** one economy across [several servers](admin/multi-server.md) · [admin roles and LuckPerms](admin/permissions.md) · [audit trail, suspicion alerts and the Audit Tool](admin/audit/index.md) · [placeholders](admin/placeholders.md), [Discord feed](admin/discord.md) and a [web view](admin/web-interface.md).

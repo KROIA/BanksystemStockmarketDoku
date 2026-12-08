@@ -112,6 +112,7 @@ Im Fenster ist jede Integration ein Abschnitt mit einem Ein/Aus-Kästchen in sei
 | **Numismatics-Integration** | `NUMISMATICS_ENABLED` | an | | Lässt Spieler Konten an Numismatics [binden](../../banksystem/currency-bindings.md). Aus: Gebundenes Geld bleibt in Numismatics und kann sich nicht bewegen, bis du die Integration wieder einschaltest. |
 | **Lightman's-Currency-Integration** | `LIGHTMANS_CURRENCY_ENABLED` | an | | Dasselbe für Lightman's Currency. |
 | **Discord-Feed** | `DISCORD_ENABLED` | aus | | Postet Bank-Ereignisse in Discord. Siehe [Discord-Feed](../discord.md). |
+| **ComputerCraft-Integration** | `COMPUTERCRAFT_ENABLED` | an | | Lässt CC: Tweaked-Computer das [Bank-Interface](../../banksystem/computercraft.md) nutzen. Aus: Jeder Aufruf antwortet *disabled on this server*. Wirkt ohne Neustart. Die [Marktschnittstelle](../../stockmarket/computercraft.md) braucht diesen Schalter ebenfalls an. |
 
 ## Verwandte Seiten { #related-pages }
 

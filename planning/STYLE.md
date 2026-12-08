@@ -248,6 +248,7 @@ description: "One sentence."   # shown in search results and link previews
 - `title` matches the page's `# Heading`.
 - `description` is one sentence, under 160 characters.
 - Optional: `hide: [toc]` on short pages, `hide: [navigation]` on the home page.
+- Optional: `tags: ["Crafting", "Recipes"]` = search keywords for words a reader types but the page doesn't use often (e.g. "crafting" for the recipe pages). The search weights them far above the text, so a page with the tag comes first. They aren't shown on the page (the tags plugin is off). German pages get German words, plus English ones players use, like "Craften". Use them sparingly: only on the page that answers the word.
 
 ## 10. Translations
 

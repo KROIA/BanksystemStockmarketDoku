@@ -1,11 +1,12 @@
 ---
 title: "Blöcke und Rezepte"
 description: "Der Aktienmarkt-Block, die Handels Software, die Aktienmarkt-Anzeige und die Zeitung mit ihren Rezepten."
+tags: ["Herstellen", "Craften", "Crafting", "Rezepte", "Blöcke", "Items"]
 ---
 
 # Blöcke und Rezepte { #blocks-and-recipes }
 
-StockMarket fügt zwei Blöcke und zwei Items hinzu. Einige Rezepte nutzen Teile aus BankSystem: den **Terminal Block**, die **Leere Software** und den **Bildschirm**. Ihre Rezepte findest du auf der [Rezeptseite von BankSystem](../banksystem/blocks-and-recipes.md).
+StockMarket fügt drei Blöcke und zwei Items hinzu. Einige Rezepte nutzen Teile aus BankSystem: den **Terminal Block**, die **Leere Software** und den **Bildschirm**. Ihre Rezepte findest du auf der [Rezeptseite von BankSystem](../banksystem/blocks-and-recipes.md).
 
 | Block oder Item | Was es tut |
 |---|---|
@@ -13,6 +14,7 @@ StockMarket fügt zwei Blöcke und zwei Items hinzu. Einige Rezepte nutzen Teile
 | **Handels Software** | Macht aus einem Terminal Block einen Aktienmarkt-Block. |
 | **Aktienmarkt-Anzeige** | Zeigt einen Live-Preischart an einer Wand. |
 | **Zeitung** | Öffnet die Marktnachrichten. |
+| **Marktschnittstelle** | Lässt einen CC: Tweaked-Computer Preise lesen und handeln. Benötigt CC: Tweaked. Siehe [unten](#market-interface). |
 
 ## Aktienmarkt-Block { #stock-market-block }
 
@@ -56,6 +58,22 @@ Ein **Papier** und ein **Tintenbeutel**, an beliebiger Stelle im Handwerksfeld. 
 </figure>
 
 So liest du sie: [Marktnachrichten](newspaper.md).
+
+## Marktschnittstelle { #market-interface }
+
+<figure markdown="span">
+  ![Der Block Marktschnittstelle](../assets/images/stockmarket/market-interface-block.png){ width="100" }
+</figure>
+
+Verbindet einen CC: Tweaked-Computer mit den Märkten: Ein Lua-Programm kann Preise lesen und Orders platzieren. Benötigt CC: Tweaked.
+
+Eisenklumpen in den Ecken, ein **Smaragd** oben, zwei **Print Platinen** aus BankSystem links und rechts von einem **Metall Gehäuse Block** und ein **Bank Sender Modul** unten.
+
+<figure markdown="span">
+  ![Rezept: Eisenklumpen in den Ecken, ein Smaragd oben, Print Platinen neben einem Metall Gehäuse Block und ein Bank Sender Modul darunter ergeben eine Marktschnittstelle](../assets/images/stockmarket/recipe-market-interface-block.png){ width="350" }
+</figure>
+
+So benutzt du sie: [Marktschnittstelle](computercraft.md).
 
 ## Verwandte Seiten { #related-pages }
 

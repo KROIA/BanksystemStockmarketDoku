@@ -140,6 +140,7 @@ nav:
       - Start here:
           - getting-started.md
           - together.md
+          - computercraft.md
           - glossary.md
       - BankSystem:
           - banksystem/index.md
@@ -147,6 +148,7 @@ nav:
           - banksystem/bank-terminal.md
           - banksystem/money.md
           - banksystem/automation.md
+          - banksystem/computercraft.md
           - banksystem/displays.md
           - banksystem/currency-bindings.md
           - Companies:
@@ -165,6 +167,7 @@ nav:
           - stockmarket/newspaper.md
           - stockmarket/villager-trading.md
           - stockmarket/display-block.md
+          - stockmarket/computercraft.md
           - stockmarket/blocks-and-recipes.md
   - Server Admin:
       - admin/index.md

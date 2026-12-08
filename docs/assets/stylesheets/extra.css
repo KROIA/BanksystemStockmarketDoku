@@ -423,3 +423,8 @@
     display: none;
   }
 }
+
+/* Use the whole screen width (user request 2026-12-07); Material caps it at 61rem. */
+.md-grid {
+  max-width: none;
+}

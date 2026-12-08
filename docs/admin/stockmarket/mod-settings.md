@@ -102,6 +102,7 @@ Each integration is a section with an on/off box in its header.
 | **Placeholders (TAB / Placeholder API)** | `PLACEHOLDERS_ENABLED` | on | See [Placeholders](../placeholders.md). Restart required. |
 | **Sync admin flag with LuckPerms** | `SYNC_ADMIN_FLAG_WITH_PERMISSION` | off | Keeps the admin flag and the node `stockmarket.admin` in step. See [Admins and permissions](../permissions.md#syncing-the-admin-flag-with-luckperms). Restart required. |
 | **Discord feed (trades and alerts)** | `DISCORD_ENABLED` | off | See [Discord feed](../discord.md). |
+| **ComputerCraft integration** | `COMPUTERCRAFT_ENABLED` | on | Lets CC: Tweaked computers use the [Market Interface](../../stockmarket/computercraft.md). Off: every call answers *disabled on this server*. Takes effect without a restart. Slave servers always keep it on, so set it on the master. |
 | **Web interface (read-only)** | `WEB_INTERFACE_ENABLED` | off | See [Web interface](../web-interface.md). |
 | **Port** | `WEB_INTERFACE_PORT` | `8090` | The web interface's port, 1024 to 65535. |
 | **Download item textures** | `WEB_INTERFACE_DOWNLOAD_TEXTURES` | on | A dedicated master server downloads the Minecraft client once from Mojang, so the web interface shows vanilla item icons. See [Item icons](../web-interface.md#item-icons). |

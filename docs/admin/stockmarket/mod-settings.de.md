@@ -102,6 +102,7 @@ Jede Integration ist ein Abschnitt mit einem An/Aus-Kästchen in seiner Kopfzeil
 | **Platzhalter (TAB / Placeholder API)** | `PLACEHOLDERS_ENABLED` | an | Siehe [Platzhalter](../placeholders.md). Neustart erforderlich. |
 | **Admin-Flag mit LuckPerms synchronisieren** | `SYNC_ADMIN_FLAG_WITH_PERMISSION` | aus | Hält das Admin-Flag und den Node `stockmarket.admin` im Gleichstand. Siehe [Admins und Berechtigungen](../permissions.md#syncing-the-admin-flag-with-luckperms). Neustart erforderlich. |
 | **Discord-Feed (Trades und Warnungen)** | `DISCORD_ENABLED` | aus | Siehe [Discord-Feed](../discord.md). |
+| **ComputerCraft-Integration** | `COMPUTERCRAFT_ENABLED` | an | Lässt CC: Tweaked-Computer die [Marktschnittstelle](../../stockmarket/computercraft.md) nutzen. Aus: Jeder Aufruf antwortet *disabled on this server*. Wirkt ohne Neustart. Slave-Server lassen sie immer an, also stelle sie auf dem Master ein. |
 | **Web-Oberfläche (nur lesen)** | `WEB_INTERFACE_ENABLED` | aus | Siehe [Web-Oberfläche](../web-interface.md). |
 | **Port** | `WEB_INTERFACE_PORT` | `8090` | Der Port der Web-Oberfläche, 1024 bis 65535. |
 | **Item-Texturen herunterladen** | `WEB_INTERFACE_DOWNLOAD_TEXTURES` | an | Ein dedizierter Master-Server lädt einmal den Minecraft-Client von Mojang herunter, damit die Web-Oberfläche Vanilla-Item-Icons zeigt. Siehe [Item-Icons](../web-interface.md#item-icons). |

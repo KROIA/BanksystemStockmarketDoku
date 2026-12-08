@@ -1,6 +1,7 @@
 ---
 title: "Blöcke und Rezepte"
 description: "Alle Blöcke und Items von BankSystem, wie der Terminal Block mit Software programmiert wird, und jedes Rezept."
+tags: ["Herstellen", "Craften", "Crafting", "Rezepte", "Blöcke", "Items"]
 ---
 
 # Blöcke und Rezepte { #blocks-and-recipes }
@@ -17,6 +18,7 @@ Die Maschinen von BankSystem bestehen aus wenigen Teilen: einer **Print Platine*
 | **Bank Upload Block** | Sendet Items aus Trichtern in die Bank. | [Automatisierung](automation.md) |
 | **Bank Download Block** | Füllt sich selbst aus der Bank auf. | [Automatisierung](automation.md) |
 | **Bank Anzeige** | Zeigt ein Konto an einer Wand. | [Bank Anzeige](displays.md) |
+| **Bank-Interface** | Lässt einen CC: Tweaked-Computer deine Konten nutzen. Benötigt CC: Tweaked. | [Bank-Interface](computercraft.md) |
 | **Aktien-Prägestation** | Stellt Unternehmensaktien her. | [Aktien und Aktien-Prägestation](shares.md) |
 | **Metall Gehäuse Block** | Ein Bauteil für die anderen Blöcke. | |
 | **Geldhaufen Block** | Ein Haufen Bargeld. Du stellst ihn nicht her: Mache mit Geld einen Rechtsklick auf einen Block. | [Geld und Geldautomat](money.md#the-money-stockpile) |
@@ -131,6 +133,11 @@ Die Software wird nicht verbraucht. Ein programmierter Block droppt beim Abbauen
 <figure markdown="span">
   ![Rezept: ein Bildschirm in der Mitte, Glasscheiben darum, eine Euro-Münze darunter und Eisenklumpen in den Ecken ergeben eine Bank Anzeige](../assets/images/banksystem/recipe-banksystem-display-block.png){ width="350" }
   <figcaption>Bank Anzeige</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Rezept: Metall Gehäuse Block oben, ein Bank Sender Modul, ein Trichter und ein Bank Empfänger Modul in der Mittelreihe, eine Print Platine darunter und Eisenklumpen in den Ecken ergeben ein Bank-Interface](../assets/images/banksystem/recipe-bank-interface-block.png){ width="350" }
+  <figcaption>Bank-Interface</figcaption>
 </figure>
 
 </div>

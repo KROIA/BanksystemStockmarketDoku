@@ -16,6 +16,8 @@ User decision 2026-11-24: script every image except the Discord feed. Tracker it
 
 ## Rules for every picture
 
+- **CC: Tweaked monitor walls** (user note 2026-12-08): monitors placed by script don't connect into one wall correctly; the wall flickers until one block is broken and placed again. Fix that in the scene before the shot (e.g. place the monitors one by one without their multiblock data, or set one to air and back after placing, then wait), and check that the wall shows one steady picture. CC shots run on Fabric with CC 1.119.0: the NeoForge CC jar crashes the dev client, CC 1.120+ on Fabric needs a newer Fabric API than the test setup has.
+
 - **Window 1920×1080, GUI scale 2** for every picture, BankSystem and StockMarket (user decision 2026-11-24: at 1280×720 buttons overlapped). English, vanilla resource pack. The pages stretch every picture to the text width (recipes and block icons excepted) and open the full size on click.
 - **In the world:** HUD hidden unless the row says "HUD on", noon and clear weather, no overlays of other mods (JEI, minimap).
 - **Names are invented:** players **Tavrik**, **Quenby** and **Brindle** (the same as in the Audit Tool pictures), the company **Acme Mining**, the accounts **Savings** (Tavrik) and **Farm Co-op** (Tavrik and Quenby). Never a real player name, never "Dev".

@@ -62,7 +62,7 @@ Deine Diamanten haben Besseres verdient als eine Truhe im Keller. Bring sie zur 
 Dein BankSystem-Konto ist deine Geldbörse für alles. Am Bank Terminal bewegst du Items und Geld zwischen deinem Inventar und der Bank, und am Aktienmarkt-Block handelst du direkt aus der Bank. Ein Unternehmen kann seinen Aktien einen eigenen Markt geben. Siehe [So arbeiten die beiden Mods zusammen](together.md).
 
 <figure markdown="span">
-  ![Items wandern am Bank Terminal zwischen deinem Inventar und deinem Bankkonto und am Aktienmarkt-Block zwischen deinem Bankkonto und den Märkten; Unternehmensaktien bekommen einen eigenen Markt](assets/images/shared/economy-overview.svg){ width="700" }
+  ![Items wandern am Bank Terminal zwischen deinem Inventar und deinem Bankkonto und am Aktienmarkt-Block zwischen deinem Bankkonto und den Märkten; Unternehmensaktien bekommen einen eigenen Markt](assets/images/shared/economy-overview.svg){ width="700" .own-size }
 </figure>
 
 **Für Server gebaut:** eine Wirtschaft über [mehrere Server](admin/multi-server.md) · [Admin-Rollen und LuckPerms](admin/permissions.md) · [Audit-Protokoll, Verdachtsalarme und das Audit Tool](admin/audit/index.md) · [Platzhalter](admin/placeholders.md), [Discord-Feed](admin/discord.md) und eine [Web-Ansicht](admin/web-interface.md).

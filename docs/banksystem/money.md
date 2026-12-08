@@ -1,6 +1,7 @@
 ---
 title: Money and the ATM
 description: Money in the bank and as banknotes and coins, the ATM's Withdraw and Convert tabs, sending money to players, and the Money Stockpile.
+tags: ["Money", "Coins", "Banknotes", "Cash", "Currency"]
 ---
 
 # Money and the ATM

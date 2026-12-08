@@ -1,6 +1,7 @@
 ---
 title: "Blocks and recipes"
 description: All BankSystem blocks and items, how the Terminal Block is programmed with software, and every crafting recipe.
+tags: ["Crafting", "Recipes", "Blocks", "Items", "Machines"]
 ---
 
 # Blocks and recipes
@@ -17,6 +18,7 @@ BankSystem's machines are built from a few parts: a **Circuit Board**, a **Displ
 | **Bank Upload Block** | Sends items from hoppers into the bank. | [Automation](automation.md) |
 | **Bank Download Block** | Refills itself from the bank. | [Automation](automation.md) |
 | **Bank Display** | Shows an account on a wall. | [Bank Display](displays.md) |
+| **Bank Interface** | Lets a CC: Tweaked computer use your accounts. Needs CC: Tweaked. | [Bank Interface](computercraft.md) |
 | **Share Stamper** | Makes company shares. | [Shares and the Share Stamper](shares.md) |
 | **Metal Case Block** | A part for the other blocks. | |
 | **Money Stockpile Block** | A pile of cash. You don't craft it: right-click a block with money. | [Money and the ATM](money.md#the-money-stockpile) |
@@ -131,6 +133,11 @@ The software is not used up. A programmed block drops as itself when you break i
 <figure markdown="span">
   ![Crafting recipe: a Display in the middle, glass panes around it, a Dollar coin below, iron nuggets in the corners make a Bank Display](../assets/images/banksystem/recipe-banksystem-display-block.png){ width="350" }
   <figcaption>Bank Display</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Crafting recipe: Metal Case Block on top, a Bank Transmitter Module, a hopper and a Bank Receiver Module in the middle row, a Circuit Board below, iron nuggets in the corners make a Bank Interface](../assets/images/banksystem/recipe-bank-interface-block.png){ width="350" }
+  <figcaption>Bank Interface</figcaption>
 </figure>
 
 </div>

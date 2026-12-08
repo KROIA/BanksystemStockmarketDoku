@@ -1,6 +1,7 @@
 ---
 title: "Geld und Geldautomat"
 description: "Geld in der Bank und als Banknoten und Münzen, die Tabs Abheben und Wechseln des Geldautomaten, Geld an Spieler senden und der Geldhaufen."
+tags: ["Geld", "Münzen", "Banknoten", "Scheine", "Bargeld", "Währung"]
 ---
 
 # Geld und Geldautomat { #money-and-the-atm }

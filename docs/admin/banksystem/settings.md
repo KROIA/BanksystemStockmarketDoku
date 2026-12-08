@@ -112,6 +112,7 @@ In the screen, each integration is a section with an on/off box in its header. W
 | **Numismatics integration** | `NUMISMATICS_ENABLED` | on | | Lets players [bind](../../banksystem/currency-bindings.md) accounts to Numismatics. Off: bound money stays in Numismatics and can't move until you turn it on again. |
 | **Lightman's Currency integration** | `LIGHTMANS_CURRENCY_ENABLED` | on | | The same for Lightman's Currency. |
 | **Discord feed** | `DISCORD_ENABLED` | off | | Posts bank events to Discord. See [Discord feed](../discord.md). |
+| **ComputerCraft integration** | `COMPUTERCRAFT_ENABLED` | on | | Lets CC: Tweaked computers use the [Bank Interface](../../banksystem/computercraft.md). Off: every call answers *disabled on this server*. Takes effect without a restart. The [Market Interface](../../stockmarket/computercraft.md) needs this switch on too. |
 
 ## Related pages
 
