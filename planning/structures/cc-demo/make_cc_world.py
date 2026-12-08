@@ -4,7 +4,7 @@
 # Usage: python make_cc_world.py "<saves dir>"   (needs nbtlib; the game must be closed)
 # In the game: open "CC Demo", stand anywhere, run /function ccdemo:build (you become the blocks' owner).
 
-import json, os, re, shutil, sys
+import json, os, re, shutil, sys, textwrap
 import nbtlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,7 +24,8 @@ lvl.save()
 # Example programs straight from the docs pages, so the world runs what the pages show.
 def scripts(page):
     text = open(os.path.join(DOCS, page), encoding="utf-8").read()
-    return dict(re.findall(r'```lua title="([^"]+)"\n(.*?)```', text, re.S))
+    # the examples sit in collapsed blocks, indented by 4
+    return {k: textwrap.dedent(v).rstrip(" ") for k, v in re.findall(r'```lua title="([^"]+)"\n(.*?)```', text, re.S)}
 
 STARTUP = {
     0: 'local a = peripheral.find("bank_interface").accounts()\n'

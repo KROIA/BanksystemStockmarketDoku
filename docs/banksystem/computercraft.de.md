@@ -74,19 +74,50 @@ Passt der Name nur auf Varianten mit Zusatzdaten, antwortet der Aufruf `several 
 
 ## Funktionen { #functions }
 
-Der Peripherie-Typ ist `bank_interface`. Die Kontonummer ist immer das erste Argument. Beträge haben die Einheiten, die du im Spiel siehst: Items, oder Währungseinheiten bei Geld.
+`peripheral.find("bank_interface")` gibt dir ein Objekt vom Typ **bank_interface**. Das sind seine Methoden, geschrieben wie eine Deklaration in C++ oder Java: was jede zurückgibt, ihr Name und was sie nimmt. Du rufst sie mit einem Punkt auf, zum Beispiel `bank.balance(12, "minecraft:diamond")`.
 
-| Funktion | Gibt zurück |
+```cpp title="bank_interface"
+// Item: an item name such as "minecraft:diamond", or a bank item number (int).
+// A refused call returns nil and an error text instead (see Messages).
+class bank_interface {
+public:
+    Account[]  accounts();
+    ItemInfo[] items(string search);
+    double     balance(int account, Item item);
+    Balance[]  balances(int account);
+    double     deposit(int account, Item item = nil, int amount = nil);  // nil: every item, all of it
+    int        withdraw(int account, Item item, int amount);
+    bool       transfer(int from, int to, Item item, double amount);
+};
+
+struct Account  { int nr; string name; string type; };  // type: "personal", "company" or "shared"
+struct ItemInfo { int id; string item; string label; string[] tooltip; };
+struct Balance  { int id; string item; string label; double balance; };
+```
+
+Lua selbst kennt nur Zahlen, Strings, `true`/`false` und Tabellen. Die Typen sagen dir, was eine Methode davon will:
+
+- `int` und `double` sind Zahlen. `int` ist eine ganze Zahl, `double` darf Nachkommastellen haben.
+- `Balance[]` ist eine Lua-Liste, eine ab 1 nummerierte Tabelle. Geh sie mit `ipairs` durch.
+- `Balance` und die anderen Structs sind Tabellen mit diesen Feldern, zum Beispiel `bank.balances(12)[1].label`.
+
+Die Kontonummer ist immer das erste Argument. Beträge haben die Einheiten, die du im Spiel siehst: Items, oder Währungseinheiten bei Geld.
+
+<div class="lua-api" markdown>
+
+| Methode | Was sie tut |
 |---|---|
-| `accounts()` | Eine Liste von `{ nr, name, type }`, eine pro Konto, das der Besitzer nutzen kann. `type` ist `"personal"`, `"company"` oder `"shared"`. |
-| `items(search)` | Eine Liste von `{ id, item, label, tooltip }` für jedes Bank-Item, dessen Name den Text `search` enthält. `id` ist die Bank-Item-Nummer, `item` der Item-Name, `label` der Name im Spiel, `tooltip` eine Liste der Tooltip-Zeilen. |
-| `balance(account, item)` | Den Kontostand eines Items als Zahl. `0`, wenn das Konto keins hält. |
-| `balances(account)` | Eine Liste von `{ id, item, label, balance }`, eine Zeile pro Item im Konto. |
-| `deposit(account [, item [, amount]])` | Den gutgeschriebenen Betrag. Schiebt Items aus dem Eingangspuffer auf das Konto. Ohne `item` schiebt es alles. Mit `item` nur dieses Item. `amount` begrenzt die Anzahl. |
-| `withdraw(account, item, amount)` | Die Anzahl der Items, die in den Ausgangspuffer gelegt wurden. Es nimmt nur, was in den Puffer passt. `amount` muss eine ganze Zahl sein. Geld kommt als Geld-Items heraus. |
-| `transfer(from, to, item, amount)` | `true`. Verschiebt den Betrag innerhalb der Bank von Konto `from` auf Konto `to`. `to` kann jedes bestehende Konto sein. |
+| `accounts()` | Listet die Konten, die der Besitzer nutzen kann. `type` ist `"personal"`, `"company"` oder `"shared"`. |
+| `items(search)` | Listet jedes Bank-Item, dessen Name den Text `search` enthält. `id` ist die Bank-Item-Nummer, `item` der Item-Name, `label` der Name im Spiel, `tooltip` eine Liste der Tooltip-Zeilen. |
+| `balance(account, item)` | Gibt den Kontostand von `item` im Konto `account`. `0`, wenn das Konto keins hält. |
+| `balances(account)` | Listet jedes Item im Konto `account` mit seinem Kontostand. |
+| `deposit(account [, item [, amount]])` | Schiebt Items aus dem Eingangspuffer auf das Konto `account` und gibt den gutgeschriebenen Betrag. Ohne `item` schiebt es alles. Mit `item` nur dieses Item. `amount` begrenzt die Anzahl. |
+| `withdraw(account, item, amount)` | Legt `amount` von `item` aus dem Konto `account` in den Ausgangspuffer und gibt die Anzahl der bewegten Items. Es nimmt nur, was in den Puffer passt. Geld kommt als Geld-Items heraus. |
+| `transfer(from, to, item, amount)` | Verschiebt `amount` von `item` innerhalb der Bank von Konto `from` auf Konto `to`. `to` kann jedes bestehende Konto sein. Gibt `true`. |
 
-Listen sind normale Lua-Tabellen, also nutze `ipairs`. `deposit` und `withdraw` zählen ganze Items, darum muss `amount` eine ganze Zahl ab 1 sein. `transfer` akzeptiert auch Bruchteile, zum Beispiel `0.5` einer Währungseinheit.
+</div>
+
+`deposit` und `withdraw` zählen ganze Items, darum muss `amount` eine ganze Zahl ab 1 sein. `transfer` akzeptiert auch Bruchteile, zum Beispiel `0.5` einer Währungseinheit.
 
 ### Meldungen { #messages }
 
@@ -123,140 +154,185 @@ if not bank then error("No Bank Interface next to this computer", 0) end
 
 Speichere jedes Skript mit `edit <name>.lua`, wie unter [Computer und Lua](../computercraft.md#write-and-run-a-program) gezeigt.
 
-### Deine Konten auflisten { #list-your-accounts }
+??? example "Deine Konten auflisten"
 
-```lua title="accounts.lua"
-local bank = peripheral.find("bank_interface")
-if not bank then error("No Bank Interface next to this computer", 0) end
+    ```lua title="accounts.lua"
+    local bank = peripheral.find("bank_interface")
+    if not bank then error("No Bank Interface next to this computer", 0) end
 
-local accounts, err = bank.accounts()
-if not accounts then error(err, 0) end
+    local accounts, err = bank.accounts()
+    if not accounts then error(err, 0) end
 
-for _, a in ipairs(accounts) do
-  print(a.nr, a.type, a.name)
-end
-```
-
-### Die Kontostände eines Kontos zeigen { #show-the-balances-of-an-account }
-
-Starte es mit der Kontonummer: `balances 12`.
-
-```lua title="balances.lua"
-local bank = peripheral.find("bank_interface")
-if not bank then error("No Bank Interface next to this computer", 0) end
-
-local nr = tonumber(({ ... })[1])
-if not nr then error("Usage: balances <account number>", 0) end
-
-local rows, err = bank.balances(nr)
-if not rows then error(err, 0) end
-
-for _, row in ipairs(rows) do
-  print(row.label .. ": " .. row.balance)
-end
-```
-
-### Ein Item nachschlagen { #look-up-an-item }
-
-Starte es mit einem Suchwort: `finditem diamond`. Die `id` ist die Nummer, die du statt des Item-Namens nutzen kannst.
-
-```lua title="finditem.lua"
-local bank = peripheral.find("bank_interface")
-if not bank then error("No Bank Interface next to this computer", 0) end
-
-local rows, err = bank.items(({ ... })[1] or "")
-if not rows then error(err, 0) end
-
-for _, row in ipairs(rows) do
-  print(row.id, row.item, row.label)
-end
-```
-
-### Einzahlen, was ein Trichter liefert { #deposit-what-a-hopper-delivers }
-
-Stelle einen Trichter auf, der im Bank-Interface endet. Starte es mit der Kontonummer: `deposit 12`. Es zahlt alles ein, was im Eingangspuffer liegt.
-
-```lua title="deposit.lua"
-local bank = peripheral.find("bank_interface")
-if not bank then error("No Bank Interface next to this computer", 0) end
-
-local nr = tonumber(({ ... })[1])
-if not nr then error("Usage: deposit <account number>", 0) end
-
-local amount, err = bank.deposit(nr)
-if not amount then error(err, 0) end
-print("Deposited " .. amount)
-```
-
-Um nur ein Item einzuzahlen, füge es hinzu: `bank.deposit(nr, "minecraft:diamond")`. Um höchstens 64 einzuzahlen: `bank.deposit(nr, "minecraft:diamond", 64)`.
-
-### Items abheben { #withdraw-items }
-
-Stelle einen Trichter unter den Block, damit er den Ausgangspuffer leert. Starte es so: `withdraw 12 minecraft:diamond 5`.
-
-```lua title="withdraw.lua"
-local bank = peripheral.find("bank_interface")
-if not bank then error("No Bank Interface next to this computer", 0) end
-
-local nr, item, amount = ...
-nr, amount = tonumber(nr), tonumber(amount)
-if not (nr and item and amount) then error("Usage: withdraw <account> <item> <amount>", 0) end
-
-local moved, err = bank.withdraw(nr, item, amount)
-if not moved then error(err, 0) end
-print("Moved " .. moved .. " to the output buffer")
-```
-
-### Geld überweisen { #transfer-money }
-
-Starte es so: `pay 12 34 money 25.5`. Es verschiebt 25.5 Währungseinheiten von Konto 12 auf Konto 34.
-
-```lua title="pay.lua"
-local bank = peripheral.find("bank_interface")
-if not bank then error("No Bank Interface next to this computer", 0) end
-
-local from, to, item, amount = ...
-from, to, amount = tonumber(from), tonumber(to), tonumber(amount)
-if not (from and to and item and amount) then
-  error("Usage: pay <from> <to> <item> <amount>", 0)
-end
-
-local ok, err = bank.transfer(from, to, item, amount)
-if ok then print("Done") else print("Refused: " .. err) end
-```
-
-### Kontostand auf einem Monitor { #balance-on-a-monitor }
-
-Stelle einen **Monitor** von CC: Tweaked neben den Computer. Starte es mit der Kontonummer: `balancemonitor 12`. Es aktualisiert alle 10 Sekunden. Stoppe es mit **Strg+T**.
-
-```lua title="balancemonitor.lua"
-local bank = peripheral.find("bank_interface")
-local mon = peripheral.find("monitor")
-if not bank then error("No Bank Interface next to this computer", 0) end
-if not mon then error("No monitor next to this computer", 0) end
-
-local nr = tonumber(({ ... })[1])
-if not nr then error("Usage: balancemonitor <account number>", 0) end
-
-mon.setTextScale(0.5)
-
-while true do
-  local rows, err = bank.balances(nr)
-  mon.clear()
-  mon.setCursorPos(1, 1)
-  mon.write("Account " .. nr)
-  if not rows then
-    mon.setCursorPos(1, 2)
-    mon.write(err)
-  else
-    for i, row in ipairs(rows) do
-      mon.setCursorPos(1, i + 1)
-      mon.write(row.label .. ": " .. row.balance)
+    for _, a in ipairs(accounts) do
+      print(a.nr, a.type, a.name)
     end
-  end
-  sleep(10)
-end
-```
+    ```
+
+    ```text title="Ausgabe"
+    > accounts
+    12 personal Savings
+    34 company Mining Co.
+    57 shared Farm Fund
+    ```
+
+??? example "Die Kontostände eines Kontos zeigen"
+
+    Starte es mit der Kontonummer: `balances 12`.
+
+    ```lua title="balances.lua"
+    local bank = peripheral.find("bank_interface")
+    if not bank then error("No Bank Interface next to this computer", 0) end
+
+    local nr = tonumber(({ ... })[1])
+    if not nr then error("Usage: balances <account number>", 0) end
+
+    local rows, err = bank.balances(nr)
+    if not rows then error(err, 0) end
+
+    for _, row in ipairs(rows) do
+      print(row.label .. ": " .. row.balance)
+    end
+    ```
+
+    ```text title="Ausgabe"
+    > balances 12
+    Dollar: 11345.5
+    Diamond: 32
+    Iron Ingot: 64
+    Wheat: 120
+    ```
+
+??? example "Ein Item nachschlagen"
+
+    Starte es mit einem Suchwort: `finditem diamond`. Die `id` ist die Nummer, die du statt des Item-Namens nutzen kannst.
+
+    ```lua title="finditem.lua"
+    local bank = peripheral.find("bank_interface")
+    if not bank then error("No Bank Interface next to this computer", 0) end
+
+    local rows, err = bank.items(({ ... })[1] or "")
+    if not rows then error(err, 0) end
+
+    for _, row in ipairs(rows) do
+      print(row.id, row.item, row.label)
+    end
+    ```
+
+    ```text title="Ausgabe"
+    > finditem diamond
+    17 minecraft:diamond Diamond
+    18 minecraft:diamond_block Block of Diamond
+    203 minecraft:diamond_sword Diamond Sword
+    211 minecraft:diamond_pickaxe Diamond Pickaxe
+    ```
+
+??? example "Einzahlen, was ein Trichter liefert"
+
+    Stelle einen Trichter auf, der im Bank-Interface endet. Starte es mit der Kontonummer: `deposit 12`. Es zahlt alles ein, was im Eingangspuffer liegt.
+
+    ```lua title="deposit.lua"
+    local bank = peripheral.find("bank_interface")
+    if not bank then error("No Bank Interface next to this computer", 0) end
+
+    local nr = tonumber(({ ... })[1])
+    if not nr then error("Usage: deposit <account number>", 0) end
+
+    local amount, err = bank.deposit(nr)
+    if not amount then error(err, 0) end
+    print("Deposited " .. amount)
+    ```
+
+    ```text title="Ausgabe"
+    > deposit 12
+    Deposited 64
+    ```
+
+    Um nur ein Item einzuzahlen, füge es hinzu: `bank.deposit(nr, "minecraft:diamond")`. Um höchstens 64 einzuzahlen: `bank.deposit(nr, "minecraft:diamond", 64)`.
+
+??? example "Items abheben"
+
+    Stelle einen Trichter unter den Block, damit er den Ausgangspuffer leert. Starte es so: `withdraw 12 minecraft:diamond 5`.
+
+    ```lua title="withdraw.lua"
+    local bank = peripheral.find("bank_interface")
+    if not bank then error("No Bank Interface next to this computer", 0) end
+
+    local nr, item, amount = ...
+    nr, amount = tonumber(nr), tonumber(amount)
+    if not (nr and item and amount) then error("Usage: withdraw <account> <item> <amount>", 0) end
+
+    local moved, err = bank.withdraw(nr, item, amount)
+    if not moved then error(err, 0) end
+    print("Moved " .. moved .. " to the output buffer")
+    ```
+
+    ```text title="Ausgabe"
+    > withdraw 12 minecraft:diamond 5
+    Moved 5 to the output buffer
+    ```
+
+??? example "Geld überweisen"
+
+    Starte es so: `pay 12 34 money 25.5`. Es verschiebt 25.5 Währungseinheiten von Konto 12 auf Konto 34.
+
+    ```lua title="pay.lua"
+    local bank = peripheral.find("bank_interface")
+    if not bank then error("No Bank Interface next to this computer", 0) end
+
+    local from, to, item, amount = ...
+    from, to, amount = tonumber(from), tonumber(to), tonumber(amount)
+    if not (from and to and item and amount) then
+      error("Usage: pay <from> <to> <item> <amount>", 0)
+    end
+
+    local ok, err = bank.transfer(from, to, item, amount)
+    if ok then print("Done") else print("Refused: " .. err) end
+    ```
+
+    ```text title="Ausgabe"
+    > pay 12 34 money 25.5
+    Done
+    ```
+
+??? example "Kontostand auf einem Monitor"
+
+    Stelle einen **Monitor** von CC: Tweaked neben den Computer. Starte es mit der Kontonummer: `balancemonitor 12`. Es aktualisiert alle 10 Sekunden. Stoppe es mit **Strg+T**.
+
+    ```lua title="balancemonitor.lua"
+    local bank = peripheral.find("bank_interface")
+    local mon = peripheral.find("monitor")
+    if not bank then error("No Bank Interface next to this computer", 0) end
+    if not mon then error("No monitor next to this computer", 0) end
+
+    local nr = tonumber(({ ... })[1])
+    if not nr then error("Usage: balancemonitor <account number>", 0) end
+
+    mon.setTextScale(0.5)
+
+    while true do
+      local rows, err = bank.balances(nr)
+      mon.clear()
+      mon.setCursorPos(1, 1)
+      mon.write("Account " .. nr)
+      if not rows then
+        mon.setCursorPos(1, 2)
+        mon.write(err)
+      else
+        for i, row in ipairs(rows) do
+          mon.setCursorPos(1, i + 1)
+          mon.write(row.label .. ": " .. row.balance)
+        end
+      end
+      sleep(10)
+    end
+    ```
+
+    ```text title="Auf dem Monitor"
+    Account 12
+    Dollar: 11345.5
+    Diamond: 32
+    Iron Ingot: 64
+    ```
 
 ## Wenn etwas nicht klappt { #if-something-goes-wrong }
 

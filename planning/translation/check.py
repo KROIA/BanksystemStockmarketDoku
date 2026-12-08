@@ -22,14 +22,16 @@ def parts(path):
     if t.startswith("---\n"):
         end = t.index("\n---\n", 4)
         fm, body = t[4:end], t[end + 5:]
-    code = [m.group(0) for m in FENCE.finditer(body)]
+    # the title of a text block ("Output" / "Ausgabe") is prose and gets translated
+    code = [re.sub(r'^([ \t]*`{3,}text) title="[^"]*"', r"\1", m.group(0)) for m in FENCE.finditer(body)]
     prose = FENCE.sub("", body)
     lines = prose.split("\n")
     return {
         "front matter keys": [l.split(":")[0] for l in fm.split("\n") if re.match(r"\w", l)],
         "code blocks": code,
         "heading levels": [len(m.group(1)) for l in lines if (m := re.match(r"^\s*(#{1,6}) \S", l))],
-        "link/picture targets": Counter(re.findall(r"\]\(([^)\s]+)", prose)),
+        # a German variant of a picture (name-de.gif) counts as the same target
+        "link/picture targets": Counter(re.sub(r"-de(\.\w+)$", r"\1", t) for t in re.findall(r"\]\(([^)\s]+)", prose)),
         "inline code": Counter(re.findall(r"`[^`\n]+`", prose)),
         "attributes": Counter(a for a in re.findall(r"\{[^{}\n]*\}", prose) if not a.startswith("{ #")),
         "admonitions": [m.group(1) for l in lines if (m := re.match(r"^\s*(?:!!!|\?\?\?\+?) (\w+)", l))],

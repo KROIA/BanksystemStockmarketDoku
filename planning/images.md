@@ -16,6 +16,7 @@ User decision 2026-11-24: script every image except the Discord feed. Tracker it
 
 ## Rules for every picture
 
+- **Retake before every release** (user 2026-12-08): BS and SM rerun their docs-shot suites and the news-picture sync, so every scripted picture shows the released screens.
 - **CC: Tweaked monitor walls** (user note 2026-12-08): monitors placed by script don't connect into one wall correctly; the wall flickers until one block is broken and placed again. Fix that in the scene before the shot (e.g. place the monitors one by one without their multiblock data, or set one to air and back after placing, then wait), and check that the wall shows one steady picture. CC shots run on Fabric with CC 1.119.0: the NeoForge CC jar crashes the dev client, CC 1.120+ on Fabric needs a newer Fabric API than the test setup has.
 
 - **Window 1920×1080, GUI scale 2** for every picture, BankSystem and StockMarket (user decision 2026-11-24: at 1280×720 buttons overlapped). English, vanilla resource pack. The pages stretch every picture to the text width (recipes and block icons excepted) and open the full size on click.
