@@ -319,7 +319,7 @@ Die Funktionen tun, was ein Spieler an der Anzeige tut: den Markt wählen, ein z
 ```cpp title="market_display"
 // Item: an item name such as "minecraft:diamond", or a bank item number (int).
 // A refused call returns nil and an error text instead (see Messages).
-// The drawing functions (drawLine, drawRect, drawPoint, drawText, render,
+// The drawing functions (drawLine, drawLineSeries, drawRect, drawPoint, drawText, render,
 // getCanvasSize, getId) are on the page "Display drawing".
 class market_display {
 public:

@@ -319,7 +319,7 @@ The functions do what a player does at the display: pick the market, pick a seco
 ```cpp title="market_display"
 // Item: an item name such as "minecraft:diamond", or a bank item number (int).
 // A refused call returns nil and an error text instead (see Messages).
-// The drawing functions (drawLine, drawRect, drawPoint, drawText, render,
+// The drawing functions (drawLine, drawLineSeries, drawRect, drawPoint, drawText, render,
 // getCanvasSize, getId) are on the page "Display drawing".
 class market_display {
 public:

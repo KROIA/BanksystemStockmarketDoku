@@ -14,7 +14,7 @@ New to computers? Read [Computers and Lua](computercraft.md) first.
 
 You collect draw calls, then show them all at once:
 
-1. Call `drawLine`, `drawRect`, `drawPoint` and `drawText` as often as you like. Nothing appears yet.
+1. Call `drawLine`, `drawLineSeries`, `drawRect`, `drawPoint` and `drawText` as often as you like. Nothing appears yet.
 2. Call `render()`. The display now shows exactly the calls you collected, and the list is empty again. The drawing stays until the next `render()`.
 
 Every `render()` **replaces** the drawing on the display. To change one thing, collect all your calls again. A `render()` without any draw calls clears the drawing.
@@ -49,6 +49,7 @@ public:
     string getId();
     int, int getCanvasSize();                        // width, height
     bool drawLine(double x1, double y1, double x2, double y2, int color, string space = "canvas");
+    bool drawLineSeries(table points, int color, string space = "canvas");   // points: list of {x, y}
     bool drawRect(double x, double y, double w, double h, int color, bool filled = false, string space = "canvas");
     bool drawPoint(double x, double y, int color, string space = "canvas");
     bool drawText(double x, double y, string text, int color, string space = "canvas");
@@ -63,6 +64,7 @@ public:
 | `getId()` | `local id = display.getId()` | Gives the position of the display as text, `"x,y,z"`. Every block of one screen gives the same text, so you can tell displays apart. |
 | `getCanvasSize()` | `local w, h = display.getCanvasSize()` | Gives two numbers: the width and the height of the canvas in pixels. |
 | `drawLine(x1, y1, x2, y2, color [, space])` | `display.drawLine(0, 0, 50, 50, 0xFF5555)` | Collects a line from the first point to the second. |
+| `drawLineSeries(points, color [, space])` | `display.drawLineSeries({{0, 10}, {20, 40}, {40, 25}}, 0x55FFFF)` | Collects one connected line through a list of points. Each point is a pair `{x, y}` (or `{x = 0, y = 10}`). The whole line counts as **one** draw call, however many points it has. A missing entry, `nil`, NaN or an infinite value breaks the line and leaves a gap, for example the first values of a moving average. A point that is not a table, or a coordinate that is not a number, is an error. At most **Display points per line series** points (see Limits). In chart space the line is cut off at the edge of the plot area, like `drawLine`. |
 | `drawRect(x, y, w, h, color [, filled [, space]])` | `display.drawRect(10, 10, 40, 20, 0x55FF55, true)` | Collects a rectangle from `x, y` to `x + w, y + h`. `filled` is `false` by default and draws only the outline. `w` and `h` may be negative. In chart space, `w` is a time in milliseconds and `h` a value. |
 | `drawPoint(x, y, color [, space])` | `display.drawPoint(25, 30, 0xFFFF55)` | Collects a small square of 2 by 2 pixels around the position. |
 | `drawText(x, y, text, color [, space])` | `display.drawText(5, 5, "Hello", 0xFFFFFF)` | Collects `text` with its top left corner at the position. The text has at most 64 characters. |
@@ -74,12 +76,13 @@ Because the draw calls only collect, a script can make hundreds of them in one g
 
 ## Limits
 
-Two server settings limit the drawing. An admin changes them under **Integrations** in the [BankSystem settings](admin/banksystem/settings.md#integrations).
+Three server settings limit the drawing. An admin changes them under **Integrations** in the [BankSystem settings](admin/banksystem/settings.md#integrations).
 
 | Setting | Default | Range | What it limits |
 |---|---|---|---|
 | **Display draw calls per frame** (`DISPLAY_MAX_DRAW_CALLS`) | `256` | 1 to 8192 | How many draw calls you can collect between two `render()` calls. |
 | **Display render() calls per second** (`DISPLAY_MAX_RENDERS_PER_SECOND`) | `5` | 1 to 60 | How often you can call `render()` on one display. |
+| **Display points per line series** (`DISPLAY_MAX_SERIES_POINTS`) | `1024` | 2 to 8192 | How many points one `drawLineSeries` call may hold. |
 
 A refused `render()` keeps your collected calls, so you can try again a moment later.
 
@@ -90,6 +93,7 @@ When a call is refused, you get `nil` and one of these texts:
 | Text | What it means |
 |---|---|
 | `too many draw calls (max N)` | You collected more calls than the draw call limit allows. Call `render()`, or draw less. |
+| `too many points (max N)` | The list given to `drawLineSeries` is longer than the point limit allows. Send fewer points. |
 | `render() called too often (max N per second)` | The render limit is used up. Wait a moment. |
 | `space must be "canvas" or "chart"` | The `space` argument is something else. |
 | `color must be a whole number from 0 to 0xFFFFFFFF (0xRRGGBB or 0xAARRGGBB)` | The colour is not a valid number. |
@@ -120,6 +124,35 @@ When a call is refused, you get `nil` and one of these texts:
     ```
 
     To remove the drawing again, call `display.render()` without drawing anything first.
+
+??? example "A moving average as one line"
+
+    Draws a list of values as a line and its 5-value moving average over it, each as one draw call. The first four averages do not exist yet, so they stay `nil` and the average line starts with a gap. The same works in `"chart"` space with `{time, price}` points.
+
+    ```lua title="movingaverage.lua"
+    local display = peripheral.find("market_display")
+    if not display then error("No display next to this computer", 0) end
+
+    local values = {50, 52, 49, 55, 60, 58, 62, 65, 61, 66, 70, 68}
+    local N = 5
+    local w, h = display.getCanvasSize()
+    local step = w / (#values - 1)
+
+    local raw, avg = {}, {}
+    for i, v in ipairs(values) do
+      local y = h - v                      -- higher value = higher on screen
+      raw[i] = {(i - 1) * step, y}
+      if i >= N then
+        local sum = 0
+        for j = i - N + 1, i do sum = sum + values[j] end
+        avg[i] = {(i - 1) * step, h - sum / N}
+      end                                  -- avg[1..N-1] stay nil: a gap
+    end
+
+    display.drawLineSeries(raw, 0x888888)
+    display.drawLineSeries(avg, 0xFFFF55)
+    display.render()
+    ```
 
 ## Related pages
 

@@ -356,7 +356,7 @@ The functions do what the **Configure Display** window does. They act with the o
 
 ```cpp title="bank_display"
 // A refused call returns nil and an error text instead (see Messages).
-// The drawing functions (drawLine, drawRect, drawPoint, drawText, render,
+// The drawing functions (drawLine, drawLineSeries, drawRect, drawPoint, drawText, render,
 // getCanvasSize, getId) are on the page "Display drawing".
 class bank_display {
 public:
