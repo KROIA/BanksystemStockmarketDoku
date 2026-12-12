@@ -46,4 +46,4 @@ Du kannst nur Konten wählen, deren Benutzer du bist.
 
 - [Bank Terminal](bank-terminal.md): dasselbe Diagramm zum Kontoverlauf, aus der Nähe.
 - [Bankkonten](bank-accounts.md): wer als Benutzer eines Kontos zählt.
-- [Aktienmarkt-Anzeige](../stockmarket/display-block.md): ein Live-Preischart statt eines Kontostands.
+- [Stockmarket-Anzeige](../stockmarket/display-block.md): ein Live-Preischart statt eines Kontostands.

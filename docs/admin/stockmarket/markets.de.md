@@ -5,14 +5,14 @@ description: "Das Verwaltungsfenster: Märkte erstellen, Markt-Einstellungen, Wa
 
 # Märkte erstellen und verwalten { #creating-and-managing-markets }
 
-Auf einem Markt handeln Spieler ein Item gegen Geld. Du erstellst und verwaltest die Märkte im Fenster **Aktienmarkt-Verwaltung**. Öffne es mit `/stockmarket manage`. Du brauchst dafür das StockMarket-Admin-Flag, siehe [Admins und Berechtigungen](../permissions.md).
+Auf einem Markt handeln Spieler ein Item gegen Geld. Du erstellst und verwaltest die Märkte im Fenster **Stockmarket-Verwaltung**. Öffne es mit `/stockmarket manage`. Du brauchst dafür das StockMarket-Admin-Flag, siehe [Admins und Berechtigungen](../permissions.md).
 
 Das Fenster hat drei Tabs: **Übersicht**, **Märkte erstellen** und **Voreinstellungen**.
 
 ## Der Tab „Übersicht“ { #the-overview-tab }
 
 <figure markdown="span">
-  ![Der Tab „Übersicht“ im Fenster „Aktienmarkt-Verwaltung“](../../assets/images/stockmarket/management-overview.png){ width="600" }
+  ![Der Tab „Übersicht“ im Fenster „Stockmarket-Verwaltung“](../../assets/images/stockmarket/management-overview.png){ width="600" }
 </figure>
 
 Links siehst du alle Märkte in einem Raster mit einem Suchfeld. Klicke auf einen Markt, um sein Preischart zu sehen. Unter **Ausgewählter Markt** findest du:

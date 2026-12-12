@@ -13,10 +13,10 @@ Du brauchst drei Dinge:
 
 - **Einen Markt für das Item.** Nur Items mit einem Markt können gehandelt werden. Der Server-Admin erstellt die Märkte.
 - **Ein Bankkonto.** StockMarket hat keine eigene Geldbörse. Jeder Handel nutzt das Geld und die Items auf deinem [BankSystem-Bankkonto](../banksystem/bank-accounts.md). Jeder Spieler bekommt automatisch ein persönliches Konto.
-- **Einen Aktienmarkt-Block**, um den Handelsbildschirm zu öffnen. Um einen zu bauen, klicke einen **Terminal Block** aus BankSystem mit einer **Handels Software** mit Rechts an. Siehe [Blöcke und Rezepte](blocks-and-recipes.md).
+- **Einen Stockmarket-Block**, um den Handelsbildschirm zu öffnen. Um einen zu bauen, klicke einen **Terminal Block** aus BankSystem mit einer **Handels Software** mit Rechts an. Siehe [Blöcke und Rezepte](blocks-and-recipes.md).
 
 <figure markdown="span">
-  ![Der Aktienmarkt-Block](../assets/images/stockmarket/stockMarketTerminalBlock.png){ width="100" }
+  ![Der Stockmarket-Block](../assets/images/stockmarket/stockMarketTerminalBlock.png){ width="100" }
 </figure>
 
 ## Woher das Geld und die Items kommen { #where-the-money-and-items-come-from }
@@ -35,10 +35,10 @@ Du kannst mit jedem Konto handeln, auf dem du die Berechtigungen **Einzahlen** u
 
 ## Der Handelsbildschirm { #the-trading-screen }
 
-Klicke mit Rechts auf den Aktienmarkt-Block, um den Handelsbildschirm zu öffnen.
+Klicke mit Rechts auf den Stockmarket-Block, um den Handelsbildschirm zu öffnen.
 
 <figure markdown="span">
-  ![Den Handelsbildschirm an einem Aktienmarkt-Block öffnen, Diamant wählen und einen kaufen; der Handel erscheint danach unter Mein Verlauf](../assets/images/stockmarket/trading-screen.gif){ width="600" }
+  ![Den Handelsbildschirm an einem Stockmarket-Block öffnen, Diamant wählen und einen kaufen; der Handel erscheint danach unter Mein Verlauf](../assets/images/stockmarket/trading-screen.gif){ width="600" }
 </figure>
 
 Der Bildschirm hat drei Teile:

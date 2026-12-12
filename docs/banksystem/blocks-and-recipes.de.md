@@ -43,7 +43,7 @@ Die Maschinen von BankSystem bestehen aus wenigen Teilen: einer **Print Platine*
 |---|---|
 | **Banking Software** | **Bank Terminal Block** |
 | **Bankomat Software** | **Geldautomat** |
-| **Handels Software** (StockMarket) | **Aktienmarkt-Block**, siehe [StockMarket-Rezepte](../stockmarket/blocks-and-recipes.md) |
+| **Handels Software** (StockMarket) | **Stockmarket-Block**, siehe [StockMarket-Rezepte](../stockmarket/blocks-and-recipes.md) |
 | **Leere Software** | Wieder ein einfacher **Terminal Block** |
 
 Die Software wird nicht verbraucht. Ein programmierter Block droppt beim Abbauen als er selbst, du kannst ihn also umsetzen.
@@ -207,5 +207,5 @@ Das Rezeptbuch, oder JEI, wenn du es hast, zeigt jedes Geldrezept. Der [Geldauto
 ## Verwandte Seiten { #related-pages }
 
 - [Bank Terminal](bank-terminal.md): den Bank Terminal Block benutzen.
-- [StockMarket-Blöcke und -Rezepte](../stockmarket/blocks-and-recipes.md): die Handels Software und die Aktienmarkt-Anzeige.
+- [StockMarket-Blöcke und -Rezepte](../stockmarket/blocks-and-recipes.md): die Handels Software und die Stockmarket-Anzeige.
 - [Erste Schritte](../getting-started.md): dein erstes Terminal und deine erste Einzahlung.

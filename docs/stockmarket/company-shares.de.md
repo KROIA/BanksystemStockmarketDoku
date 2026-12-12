@@ -9,7 +9,7 @@ Spieler können in BankSystem Unternehmen gründen und deren Aktien prägen. Wen
 
 ## Unternehmensmärkte finden { #finding-company-markets }
 
-1. Öffne den Handelsbildschirm an einem **Aktienmarkt-Block**.
+1. Öffne den Handelsbildschirm an einem **Stockmarket-Block**.
 2. Klicke in der oberen Leiste auf **Markt auswählen**. Im Modus **Item / Item** klickst du auf **Wählen...** neben **ICH HABE:** oder **ICH WILL:**.
 3. Öffne den Tab **Unternehmen**. Normale Items findest du im Tab **Rohstoffe**.
 

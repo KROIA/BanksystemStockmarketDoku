@@ -48,7 +48,7 @@ Deine Diamanten haben Besseres verdient als eine Truhe im Keller. Bring sie zur 
 
     - Ein Markt für jedes Item, mit einem echten Orderbuch: [Market- und Limit-Orders](stockmarket/trading.md), die zwischen Spielern zusammengeführt werden.
     - Tausche im Modus [Item / Item](stockmarket/pair-trading.md) ein Item gegen ein anderes.
-    - [Kerzencharts](stockmarket/price-chart.md) im Handelsbildschirm, auf der [Aktienmarkt-Anzeige](stockmarket/display-block.md) und auf einer optionalen Webseite.
+    - [Kerzencharts](stockmarket/price-chart.md) im Handelsbildschirm, auf der [Stockmarket-Anzeige](stockmarket/display-block.md) und auf einer optionalen Webseite.
     - Märkte bleiben auch ohne Spieler lebendig: Plugins sorgen für Volumen, Preisbewegung und einen Handelsbot.
     - [Marktnachrichten](stockmarket/newspaper.md), die Preise bewegen.
     - [Unternehmensaktien](stockmarket/company-shares.md) werden wie jedes Item gehandelt, und [Dorfbewohner-Preise](stockmarket/villager-trading.md) folgen dem Markt.
@@ -59,10 +59,10 @@ Deine Diamanten haben Besseres verdient als eine Truhe im Keller. Bring sie zur 
 
 ## Wie sie zusammenpassen { #how-they-fit-together }
 
-Dein BankSystem-Konto ist deine Geldbörse für alles. Am Bank Terminal bewegst du Items und Geld zwischen deinem Inventar und der Bank, und am Aktienmarkt-Block handelst du direkt aus der Bank. Ein Unternehmen kann seinen Aktien einen eigenen Markt geben. Siehe [So arbeiten die beiden Mods zusammen](together.md).
+Dein BankSystem-Konto ist deine Geldbörse für alles. Am Bank Terminal bewegst du Items und Geld zwischen deinem Inventar und der Bank, und am Stockmarket-Block handelst du direkt aus der Bank. Ein Unternehmen kann seinen Aktien einen eigenen Markt geben. Siehe [So arbeiten die beiden Mods zusammen](together.md).
 
 <figure markdown="span">
-  ![Items wandern am Bank Terminal zwischen deinem Inventar und deinem Bankkonto und am Aktienmarkt-Block zwischen deinem Bankkonto und den Märkten; Unternehmensaktien bekommen einen eigenen Markt](assets/images/shared/economy-overview.svg){ width="700" .own-size }
+  ![Items wandern am Bank Terminal zwischen deinem Inventar und deinem Bankkonto und am Stockmarket-Block zwischen deinem Bankkonto und den Märkten; Unternehmensaktien bekommen einen eigenen Markt](assets/images/shared/economy-overview.svg){ width="700" .own-size }
 </figure>
 
 **Für Server gebaut:** eine Wirtschaft über [mehrere Server](admin/multi-server.md) · [Admin-Rollen und LuckPerms](admin/permissions.md) · [Audit-Protokoll, Verdachtsalarme und das Audit Tool](admin/audit/index.md) · [Platzhalter](admin/placeholders.md), [Discord-Feed](admin/discord.md) und eine [Web-Ansicht](admin/web-interface.md).

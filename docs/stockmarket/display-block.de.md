@@ -1,19 +1,19 @@
 ---
-title: "Aktienmarkt-Anzeige"
-description: "Baue aus Aktienmarkt-Anzeigen einen Wandbildschirm und wähle, welchen Markt oder welches Item-Paar er zeigt."
+title: "Stockmarket-Anzeige"
+description: "Baue aus Stockmarket-Anzeigen einen Wandbildschirm und wähle, welchen Markt oder welches Item-Paar er zeigt."
 ---
 
-# Aktienmarkt-Anzeige { #stock-market-display }
+# Stockmarket-Anzeige { #stock-market-display }
 
-Die **Aktienmarkt-Anzeige** zeigt den Live-Preischart eines Marktes an einer Wand. Mehrere Anzeigen nebeneinander, die denselben Markt zeigen, verbinden sich zu einem großen Bildschirm. Du kannst einen normalen Markt zeigen oder den Kurs zwischen zwei Items.
+Die **Stockmarket-Anzeige** zeigt den Live-Preischart eines Marktes an einer Wand. Mehrere Anzeigen nebeneinander, die denselben Markt zeigen, verbinden sich zu einem großen Bildschirm. Du kannst einen normalen Markt zeigen oder den Kurs zwischen zwei Items.
 
 <figure markdown="span">
-  ![Eine 3×2 große Aktienmarkt-Anzeige mit dem Diamant-Chart über einem Aktienmarkt-Block, daneben drei gestapelte kleinere Anzeigen, die jeweils einen anderen Markt zeigen](../assets/images/stockmarket/display-in-world.png){ width="600" }
+  ![Eine 3×2 große Stockmarket-Anzeige mit dem Diamant-Chart über einem Stockmarket-Block, daneben drei gestapelte kleinere Anzeigen, die jeweils einen anderen Markt zeigen](../assets/images/stockmarket/display-in-world.png){ width="600" }
 </figure>
 
 ## Bevor du anfängst { #before-you-start }
 
-- Du hast eine oder mehrere **Aktienmarkt-Anzeigen**. Das Rezept steht unter [Blöcke und Rezepte](blocks-and-recipes.md).
+- Du hast eine oder mehrere **Stockmarket-Anzeigen**. Das Rezept steht unter [Blöcke und Rezepte](blocks-and-recipes.md).
 - Der Markt, den du zeigen willst, existiert auf deinem Server.
 
 ## Einen Bildschirm bauen { #building-a-screen }
@@ -32,7 +32,7 @@ Ein neuer Bildschirm zeigt *Rechtsklick zum Konfigurieren*.
 4. Klicke auf **Anwenden**.
 
 <figure markdown="span">
-  ![Der Bildschirm Anzeige konfigurieren einer Aktienmarkt-Anzeige mit Diamant und Eisenbarren als Paar](../assets/images/stockmarket/display-config.png){ width="600" }
+  ![Der Bildschirm Anzeige konfigurieren einer Stockmarket-Anzeige mit Diamant und Eisenbarren als Paar](../assets/images/stockmarket/display-config.png){ width="600" }
 </figure>
 
 ## Genauer hinsehen { #looking-closer }

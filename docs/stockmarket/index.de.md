@@ -10,7 +10,7 @@ StockMarket fügt deinem Server einen Aktienmarkt hinzu. Jedes Item kann einen e
 StockMarket nutzt dein [BankSystem-Bankkonto](../banksystem/bank-accounts.md) als Geldbörse. Neu bei beiden Mods? Fang mit [Erste Schritte](../getting-started.md) an.
 
 <figure markdown="span">
-  ![Eine 3×2 große Aktienmarkt-Anzeige mit dem Diamant-Chart über einem Aktienmarkt-Block, daneben drei gestapelte kleinere Anzeigen, die jeweils einen anderen Markt zeigen](../assets/images/stockmarket/display-in-world.png){ width="600" }
+  ![Eine 3×2 große Stockmarket-Anzeige mit dem Diamant-Chart über einem Stockmarket-Block, daneben drei gestapelte kleinere Anzeigen, die jeweils einen anderen Markt zeigen](../assets/images/stockmarket/display-in-world.png){ width="600" }
 </figure>
 
 ## Was du tun kannst { #what-you-can-do }
@@ -23,7 +23,7 @@ StockMarket nutzt dein [BankSystem-Bankkonto](../banksystem/bank-accounts.md) al
 | Aktien des Unternehmens eines Spielers kaufen | [Unternehmensaktien handeln](company-shares.md) |
 | Die News lesen, die Preise bewegen | [Marktnachrichten](newspaper.md) |
 | Mit Dorfbewohnern für Geld handeln | [Dorfbewohner-Handel](villager-trading.md) |
-| Einen Live-Preischart an eine Wand hängen | [Aktienmarkt-Anzeige](display-block.md) |
+| Einen Live-Preischart an eine Wand hängen | [Stockmarket-Anzeige](display-block.md) |
 | Die Blöcke und Items herstellen | [Blöcke und Rezepte](blocks-and-recipes.md) |
 
 ## Gut zu wissen { #good-to-know }

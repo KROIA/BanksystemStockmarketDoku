@@ -8,7 +8,7 @@ description: "Wie dein Bankkonto, der Terminal Block und Unternehmensaktien Bank
 BankSystem ist die Bank: Sie verwahrt dein Geld und deine Items. StockMarket ist der Markt: Er handelt sie. Die beiden Mods teilen sich ein Konto, also fließt alles, was du am Markt kaufst oder verkaufst, in deine Bank hinein und aus ihr heraus. Diese Seite erklärt, wie sie zusammenhängen.
 
 <figure markdown="span">
-  ![Items wandern am Bank Terminal zwischen deinem Inventar und deinem Bankkonto und am Aktienmarkt-Block zwischen deinem Bankkonto und den Märkten; Unternehmensaktien bekommen einen eigenen Markt](assets/images/shared/economy-overview.svg){ width="600" }
+  ![Items wandern am Bank Terminal zwischen deinem Inventar und deinem Bankkonto und am Stockmarket-Block zwischen deinem Bankkonto und den Märkten; Unternehmensaktien bekommen einen eigenen Markt](assets/images/shared/economy-overview.svg){ width="600" }
 </figure>
 
 ## Ein Block, mehrere Aufgaben { #one-block-several-jobs }
@@ -19,13 +19,13 @@ Der **Terminal Block** aus BankSystem ist die Grundlage für alle Bank- und Mark
 |---|---|---|
 | **Banking Software** | **Bank Terminal Block** | Items zwischen deinem Inventar und der Bank bewegen. Siehe [Bank Terminal](banksystem/bank-terminal.md). |
 | **Bankomat Software** | **Geldautomat** | Geld als Banknoten und Münzen abheben. Siehe [Geld und der Geldautomat](banksystem/money.md). |
-| **Handels Software** (StockMarket) | **Aktienmarkt-Block** | Am Markt kaufen und verkaufen. Siehe [Grundlagen des Handels](stockmarket/trading.md). |
+| **Handels Software** (StockMarket) | **Stockmarket-Block** | Am Markt kaufen und verkaufen. Siehe [Grundlagen des Handels](stockmarket/trading.md). |
 | **Leere Software** | wieder **Terminal Block** | Nichts: Damit setzt du einen Block zurück. |
 
-Die Software wird nicht verbraucht. Du kannst jeden dieser Blöcke jederzeit umprogrammieren, zum Beispiel aus einem Bank Terminal einen Aktienmarkt-Block machen.
+Die Software wird nicht verbraucht. Du kannst jeden dieser Blöcke jederzeit umprogrammieren, zum Beispiel aus einem Bank Terminal einen Stockmarket-Block machen.
 
 <figure markdown="span">
-  ![Ein Geldautomat, ein Bank Terminal Block, ein Aktienmarkt-Block und ein einfacher Terminal Block nebeneinander](assets/images/shared/terminal-family.png){ width="600" }
+  ![Ein Geldautomat, ein Bank Terminal Block, ein Stockmarket-Block und ein einfacher Terminal Block nebeneinander](assets/images/shared/terminal-family.png){ width="600" }
 </figure>
 
 ## Dein Bankkonto ist deine Handelsgeldbörse { #your-bank-account-is-your-trading-wallet }

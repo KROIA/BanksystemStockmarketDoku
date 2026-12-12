@@ -30,7 +30,7 @@ Die Preise der Dorfbewohner kommen vom Marktpreis, mit einer Marge:
 - **Ein Dorfbewohner kauft** dir Items für weniger als den Marktpreis ab. Standardmäßig zahlt er 80% davon.
 - **Ein Dorfbewohner verkauft** dir Items für mehr als den Marktpreis. Standardmäßig verlangt er 120% davon.
 
-Der Aktienmarkt bringt dir also meist einen besseren Preis als ein Dorfbewohner. Dorfbewohner sind praktisch, wenn du weit weg von einem Aktienmarkt-Block bist oder wenn auf dem Markt niemand deine Items will.
+Der Aktienmarkt bringt dir also meist einen besseren Preis als ein Dorfbewohner. Dorfbewohner sind praktisch, wenn du weit weg von einem Stockmarket-Block bist oder wenn auf dem Markt niemand deine Items will.
 
 Die Preise ändern sich nicht mit jedem Handel am Markt. Der Server aktualisiert sie standardmäßig alle 20 Minuten.
 

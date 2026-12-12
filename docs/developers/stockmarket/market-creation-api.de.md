@@ -149,7 +149,7 @@ final class StockMarketBridge {   // only used when StockMarket is loaded
 static boolean openTradeScreen(ItemID market);
 ```
 
-Öffnet das Handelsfenster von StockMarket mit diesem Markt ausgewählt, ohne Aktienmarkt-Block. Der Server prüft trotzdem jede Order.
+Öffnet das Handelsfenster von StockMarket mit diesem Markt ausgewählt, ohne Stockmarket-Block. Der Server prüft trotzdem jede Order.
 
 - Gibt `false` zurück und tut nichts, wenn der Client den Markt nicht kennt: Er existiert nicht, oder der Spieler ist in keiner Welt.
 - Sonst gibt sie `true` zurück, und das Fenster öffnet sich, wenn der Server antwortet. Ein Slave ohne Verbindung zu seinem Master lehnt ab, und der Spieler bekommt eine Chatnachricht. Ein geschlossener oder pausierter Markt öffnet sich und zeigt sein Banner.

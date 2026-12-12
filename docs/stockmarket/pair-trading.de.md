@@ -15,7 +15,7 @@ Im Modus **Item / Item** tauschst du ein Item direkt gegen ein anderes, zum Beis
 
 ## Das Paar wählen { #choosing-the-pair }
 
-1. Öffne den Handelsbildschirm an einem **Aktienmarkt-Block**.
+1. Öffne den Handelsbildschirm an einem **Stockmarket-Block**.
 2. Klicke in der oberen Leiste auf **Item / Item**.
 3. Wähle neben **ICH HABE:** das Item, mit dem du bezahlst, zum Beispiel Eisen.
 4. Wähle neben **ICH WILL:** das Item, das du bekommen willst, zum Beispiel Diamanten.
@@ -72,4 +72,4 @@ Die Order wartet, bis der Kurs dein Limit erreicht. Sie erscheint im Chart als L
 
 - [Grundlagen des Handels](trading.md): dieselben Ordertypen mit Geld.
 - [Preischart und Orderbuch](price-chart.md): warum sich die Preise und damit der Kurs bewegen.
-- [Aktienmarkt-Anzeige](display-block.md): den Kurs eines Paars an einer Wand zeigen.
+- [Stockmarket-Anzeige](display-block.md): den Kurs eines Paars an einer Wand zeigen.

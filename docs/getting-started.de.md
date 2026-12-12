@@ -1,6 +1,6 @@
 ---
 title: "Erste Schritte"
-description: "Deine ersten zehn Minuten als Spieler: Bankkonto prüfen, Items einzahlen, einen Aktienmarkt-Block bauen und den ersten Handel machen."
+description: "Deine ersten zehn Minuten als Spieler: Bankkonto prüfen, Items einzahlen, einen Stockmarket-Block bauen und den ersten Handel machen."
 ---
 
 # Erste Schritte { #getting-started }
@@ -35,7 +35,7 @@ Am **Bank Terminal Block** kommen Items in die Bank und wieder heraus.
 Die Software wird nicht verbraucht. Behalte sie: Du kannst damit später weitere Blöcke programmieren.
 
 <figure markdown="span">
-  ![Ein Rechtsklick mit Banking Software macht einen Terminal Block zum Bank Terminal, und Handels Software macht einen anderen zum Aktienmarkt-Block](assets/images/shared/program-terminal.gif){ width="600" }
+  ![Ein Rechtsklick mit Banking Software macht einen Terminal Block zum Bank Terminal, und Handels Software macht einen anderen zum Stockmarket-Block](assets/images/shared/program-terminal.gif){ width="600" }
 </figure>
 
 ## 3. Bring Items in die Bank { #3-put-items-into-the-bank }
@@ -52,16 +52,16 @@ Das Eisen verschwindet aus den Slots, und sein Kontostand in der Itemliste links
 
 Nicht jedes Item kann in die Bank. Eisenbarren, Goldbarren, Diamanten, Smaragde, Kohle und jedes Item mit einem Markt gehen immer. Dein Server-Admin kann weitere erlauben. Items, die nicht in die Bank können, bleiben in den Slots, du verlierst sie also nicht.
 
-## 4. Baue einen Aktienmarkt-Block { #4-build-a-stock-market-block }
+## 4. Baue einen Stockmarket-Block { #4-build-a-stock-market-block }
 
-Platziere einen zweiten **Terminal Block**. Halte die **Handels Software** in der Hand und klicke mit Rechts darauf. Er wird zu einem **Aktienmarkt-Block**.
+Platziere einen zweiten **Terminal Block**. Halte die **Handels Software** in der Hand und klicke mit Rechts darauf. Er wird zu einem **Stockmarket-Block**.
 
 !!! tip "Eine Blockfamilie"
-    Das Bank Terminal, der Geldautomat und der Aktienmarkt-Block sind alle derselbe Terminal Block mit unterschiedlicher Software. Klicke einen davon mit einer anderen Software mit Rechts an, um ihn umzuprogrammieren. Siehe [So arbeiten die beiden Mods zusammen](together.md).
+    Das Bank Terminal, der Geldautomat und der Stockmarket-Block sind alle derselbe Terminal Block mit unterschiedlicher Software. Klicke einen davon mit einer anderen Software mit Rechts an, um ihn umzuprogrammieren. Siehe [So arbeiten die beiden Mods zusammen](together.md).
 
 ## 5. Verkaufe deine ersten Items { #5-sell-your-first-items }
 
-1. Klicke mit Rechts auf den Aktienmarkt-Block. Der Handelsbildschirm öffnet sich.
+1. Klicke mit Rechts auf den Stockmarket-Block. Der Handelsbildschirm öffnet sich.
 2. Wähle den Eisenmarkt in der oberen Leiste oder suche ihn über **Markt auswählen**.
 3. Öffne den Tab **Markt**.
 4. Gib eine **Menge** ein, zum Beispiel `10`.
