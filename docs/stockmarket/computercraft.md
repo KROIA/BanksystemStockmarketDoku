@@ -86,16 +86,16 @@ Prices and amounts are decimal numbers, in the units the game shows: an amount o
 
 <div class="lua-api" markdown>
 
-| Method | What it does |
-|---|---|
-| `accounts()` | Lists the accounts the computer can trade with. `type` is `"personal"`, `"company"` or `"shared"`. |
-| `list()` | Lists every market. `id` is the bank item number, `item` the item name, `label` the name shown in the game, `price` the current price. `open` is `true` when the market accepts orders right now: it is within its trading hours and not paused by an admin (**Under Maintenance**). |
-| `price(item)` | Gives the current price of the market of `item`. |
-| `buy(account, item, amount)` | Buys `amount` of `item` for account number `account` with a market order. A market order buys right away at the best prices on offer. Gives `true` once the order is accepted. |
-| `sell(account, item, amount)` | Sells `amount` of `item` from account `account` with a market order. Gives `true` once the order is accepted. |
-| `limit(account, item, amount, price)` | Places a limit order for account `account`. A positive `amount` buys, a negative `amount` sells. It fills at `price` or better and waits in the order book until then. Gives the order's number. |
-| `orders(account)` | Lists the open limit orders of account `account`. `type` is `"buy"` or `"sell"`, `amount` the order's size, `filled` how much is done. |
-| `cancel(orderID)` | Cancels one of the owner's open limit orders by its number. Gives `true` if it was cancelled. |
+| Method | Example | What it does |
+|---|---|---|
+| `accounts()` | `local list = market.accounts()` | Lists the accounts the computer can trade with. `type` is `"personal"`, `"company"` or `"shared"`. |
+| `list()` | `local markets = market.list()` | Lists every market. `id` is the bank item number, `item` the item name, `label` the name shown in the game, `price` the current price. `open` is `true` when the market accepts orders right now: it is within its trading hours and not paused by an admin (**Under Maintenance**). |
+| `price(item)` | `local price = market.price("minecraft:diamond")` | Gives the current price of the market of `item`. |
+| `buy(account, item, amount)` | `market.buy(12, "minecraft:diamond", 5)` | Buys `amount` of `item` for account number `account` with a market order. A market order buys right away at the best prices on offer. Gives `true` once the order is accepted. |
+| `sell(account, item, amount)` | `market.sell(12, "minecraft:diamond", 5)` | Sells `amount` of `item` from account `account` with a market order. Gives `true` once the order is accepted. |
+| `limit(account, item, amount, price)` | `local orderID = market.limit(12, "minecraft:diamond", 5, 150.5)` | Places a limit order for account `account`. A positive `amount` buys, a negative `amount` sells. It fills at `price` or better and waits in the order book until then. Gives the order's number. |
+| `orders(account)` | `local open = market.orders(12)` | Lists the open limit orders of account `account`. `type` is `"buy"` or `"sell"`, `amount` the order's size, `filled` how much is done. |
+| `cancel(orderID)` | `market.cancel(1042)` | Cancels one of the owner's open limit orders by its number. Gives `true` if it was cancelled. |
 
 </div>
 
@@ -325,7 +325,7 @@ class market_display {
 public:
     MarketInfo getMarket();
     bool       setMarket(Item item);
-    bool       setPair(Item item);
+    bool       setPair(Item item, Item pairItem);
     bool       clearPair();
     bool       setAutoScale(bool on);
     bool       setView(double candles, double back, double minPrice, double maxPrice, long timeframeMs = nil);
@@ -338,15 +338,15 @@ struct ViewInfo   { double candles; double back; double minPrice; double maxPric
 
 <div class="lua-api" markdown>
 
-| Method | What it does |
-|---|---|
-| `getMarket()` | Gives a table with the shown market: `item` is the item name and `id` the bank item number. `pairItem` and `pairId` are the second item of an item/item chart. `autoScale` tells whether the price axis fits itself. `item`, `id`, `pairItem` and `pairId` are missing while there is nothing to show. |
-| `setMarket(item)` | Shows the market of `item`. This is the **I want** item of the Configure Display window. The second item stays. The chart goes back to its own view, so call `setView` afterwards. Gives `true`. |
-| `setPair(item)` | Makes the chart an item/item chart with `item` as the **I have** item. Needs a market first. Gives `true`. |
-| `clearPair()` | Back to a normal price chart. Needs a market first. Gives `true`. |
-| `setAutoScale(on)` | `true`: the price axis fits the visible candles. `false`: it stays where `setView` put it. Gives `true`. |
-| `setView(candles, back, minPrice, maxPrice [, timeframeMs])` | Shows `candles` candles, the newest of them `back` candles before the latest one, between the prices `minPrice` and `maxPrice`. `back = 0` ends at the latest candle. `timeframeMs` is the length of one candle in milliseconds, for example `60000` for one minute. Without it, the chart keeps its timeframe. A length the chart doesn't offer falls back to its first one. Gives `true`. |
-| `getView()` | Gives the view as a table with `candles`, `back`, `minPrice`, `maxPrice`, `timeframeMs` (when set) and `autoScale`. Gives nothing while no view was set: the chart fits itself then. |
+| Method | Example | What it does |
+|---|---|---|
+| `getMarket()` | `local info = display.getMarket()` | Gives a table with the shown market: `item` is the item name and `id` the bank item number. `pairItem` and `pairId` are the second item of an item/item chart. `autoScale` tells whether the price axis fits itself. `item`, `id`, `pairItem` and `pairId` are missing while there is nothing to show. |
+| `setMarket(item)` | `display.setMarket("minecraft:diamond")` | Shows the market of `item`. This is the **I want** item of the Configure Display window. The second item stays. The chart goes back to its own view, so call `setView` afterwards. Gives `true`. |
+| `setPair(item, pairItem)` | `display.setPair("minecraft:diamond", "minecraft:gold_ingot")` | Shows an item/item chart in one call: `item` is the **I want** item, `pairItem` the **I have** item of the Configure Display window. The chart shows the price of `item` in `pairItem`. Like `setMarket`, the chart goes back to its own view. Gives `true`. |
+| `clearPair()` | `display.clearPair()` | Back to a normal price chart. Needs a market first. Gives `true`. |
+| `setAutoScale(on)` | `display.setAutoScale(false)` | `true`: the price axis fits the visible candles. `false`: it stays where `setView` put it. Gives `true`. |
+| `setView(candles, back, minPrice, maxPrice [, timeframeMs])` | `display.setView(60, 0, 80, 120, 60000)` | Shows `candles` candles, the newest of them `back` candles before the latest one, between the prices `minPrice` and `maxPrice`. `back = 0` ends at the latest candle. `timeframeMs` is the length of one candle in milliseconds, for example `60000` for one minute. Without it, the chart keeps its timeframe. A length the chart doesn't offer falls back to its first one. Gives `true`. |
+| `getView()` | `local view = display.getView()` | Gives the view as a table with `candles`, `back`, `minPrice`, `maxPrice`, `timeframeMs` (when set) and `autoScale`. Gives nothing while no view was set: the chart fits itself then. |
 
 </div>
 
@@ -364,7 +364,8 @@ Besides the messages of [Display drawing](../computercraft-drawing.md#messages),
 |---|---|
 | `unknown item X` | No item has this name or number. |
 | `no market for X` | The item exists but has no market, for example money. |
-| `no market set` | `setPair` or `clearPair` before the display shows a market. |
+| `no market set` | `clearPair` before the display shows a market. |
+| `pair item must differ from the market item` | `setPair` with the same item twice. |
 | `candles must be at least 5` | `setView` with fewer than 5 candles. |
 | `back must be 0 or more` | `setView` with a negative `back`. |
 | `price range must be 0 <= minPrice < maxPrice` | `setView` with a price range the chart can't show. |
@@ -398,6 +399,26 @@ Besides the messages of [Display drawing](../computercraft-drawing.md#messages),
       display.render()
       sleep(10)
     end
+    ```
+
+??? example "Show an item/item chart"
+
+    Shows the price of one item in another item, for example diamonds in emeralds, with the price axis fitting itself. Run it like this: `showpair minecraft:diamond minecraft:emerald`.
+
+    ```lua title="showpair.lua"
+    local display = peripheral.find("market_display")
+    if not display then error("No Market Display next to this computer", 0) end
+
+    local item, pairItem = ...
+    if not (item and pairItem) then error("Usage: showpair <item> <pair item>", 0) end
+
+    -- one call sets both items: "I want" = item, "I have" = pairItem
+    local ok, err = display.setPair(item, pairItem)
+    if not ok then error(err, 0) end
+    display.setAutoScale(true)
+
+    local m = display.getMarket()
+    print("Showing " .. m.item .. " in " .. m.pairItem)
     ```
 
 ---
