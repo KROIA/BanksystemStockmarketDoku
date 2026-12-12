@@ -141,6 +141,7 @@ nav:
           - getting-started.md
           - together.md
           - computercraft.md
+          - computercraft-drawing.md
           - glossary.md
       - BankSystem:
           - banksystem/index.md

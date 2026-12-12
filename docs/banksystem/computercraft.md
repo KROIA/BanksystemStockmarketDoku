@@ -344,9 +344,86 @@ Save each script with `edit <name>.lua` as shown in [Computers and Lua](../compu
 | A deposit credits `0` | The input buffer is empty, or the items can't be banked. | Check the hopper. Damaged and enchanted items aren't bankable. See [Bank accounts](bank-accounts.md). |
 | `no permission to withdraw on account N` | The owner of the block isn't allowed to withdraw. | Ask the account's manager for the right, or use another account. |
 
+## Bank Display { #bank-display }
+
+The [Bank Display](displays.md) is a wall screen that shows an account. With CC: Tweaked it is also a peripheral: a computer can choose what the display shows and draw its own lines, boxes and text on top of it. You find it with `peripheral.find("bank_display")`. The recipe is on [Blocks and recipes](blocks-and-recipes.md).
+
+Place the computer next to **any** block of a screen. The whole screen is one peripheral, however many blocks it has. The player who placed the display is its **owner**, like for the Bank Interface.
+
+### Choosing what it shows
+
+The functions do what the **Configure Display** window does. They act with the owner's rights, and the ComputerCraft integration setting is checked on every call.
+
+```cpp title="bank_display"
+// A refused call returns nil and an error text instead (see Messages).
+// The drawing functions (drawLine, drawRect, drawPoint, drawText, render,
+// getCanvasSize, getId) are on the page "Display drawing".
+class bank_display {
+public:
+    string    getDisplayType();
+    int       getAccount();
+    Account[] accounts();
+    bool      configure(string type, int account);
+};
+
+struct Account { int nr; string name; string type; };  // type: "personal", "company" or "shared"
+```
+
+<div class="lua-api" markdown>
+
+| Method | What it does |
+|---|---|
+| `getDisplayType()` | Gives `"overview"` (the balances), `"history"` (the balance chart) or `"none"` while the display isn't set up. |
+| `getAccount()` | Gives the number of the shown account. Gives nothing while no account is set. |
+| `accounts()` | Lists the accounts the display can show: those the owner is a member of. |
+| `configure(type, account)` | Sets the display type and the account at once, like **Save** in the Configure Display window. `type` is `"overview"` or `"history"`. The owner must be a member of the account. Gives `true`. |
+
+</div>
+
+### Drawing
+
+The drawing functions are the same on every display, so they have [their own page](../computercraft-drawing.md): lines, rectangles, points and text in pixels of the display, or on the balance chart in time and balance. Drawing needs no owner. It only needs the ComputerCraft integration to be on and obeys the two [limits](../computercraft-drawing.md#limits) of that page.
+
+### Bank Display messages { #bank-display-messages }
+
+Besides the messages of the [Bank Interface](#messages) (`no access to account N`, `no owner`, `disabled on this server`, `internal error`) and of [Display drawing](../computercraft-drawing.md#messages), `configure` answers:
+
+| Text | What it means |
+|---|---|
+| `type must be "overview" or "history"` | `type` is something else. |
+
+??? example "Mark a balance on the history chart"
+
+    Shows the history of an account and draws a red line at a balance of 1000, with a label. Run it with the account number: `balancemark 12`. A display next to the computer is needed. The line follows the chart when you zoom or move it.
+
+    ```lua title="balancemark.lua"
+    local display = peripheral.find("bank_display")
+    if not display then error("No Bank Display next to this computer", 0) end
+
+    local nr = tonumber(({ ... })[1])
+    if not nr then error("Usage: balancemark <account number>", 0) end
+
+    local LEVEL = 1000
+    local RED = 0xFF5555
+
+    local ok, err = display.configure("history", nr)
+    if not ok then error(err, 0) end
+
+    while true do
+      local now = os.epoch("utc")
+      -- chart space: x = time in epoch ms, y = balance
+      display.drawLine(now - 24 * 3600 * 1000, LEVEL, now + 3600 * 1000, LEVEL, RED, "chart")
+      display.drawText(now - 24 * 3600 * 1000, LEVEL, "goal " .. LEVEL, RED, "chart")
+      display.render()
+      sleep(10)
+    end
+    ```
+
 ## Related pages
 
 - [Computers and Lua](../computercraft.md): placing a computer and running your first program.
+- [Display drawing](../computercraft-drawing.md): the drawing functions of the Bank Display and the Market Display.
+- [Bank Display](displays.md): building a screen and setting it up by hand.
 - [Automation](automation.md): the Bank Upload and Download Blocks, without a computer.
 - [Bank accounts](bank-accounts.md): who may do what on an account.
 - [Market Interface](../stockmarket/computercraft.md): the same for trading.

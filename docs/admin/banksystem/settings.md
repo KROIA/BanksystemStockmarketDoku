@@ -113,6 +113,8 @@ In the screen, each integration is a section with an on/off box in its header. W
 | **Lightman's Currency integration** | `LIGHTMANS_CURRENCY_ENABLED` | on | | The same for Lightman's Currency. |
 | **Discord feed** | `DISCORD_ENABLED` | off | | Posts bank events to Discord. See [Discord feed](../discord.md). |
 | **ComputerCraft integration** | `COMPUTERCRAFT_ENABLED` | on | | Lets CC: Tweaked computers use the [Bank Interface](../../banksystem/computercraft.md). Off: every call answers *disabled on this server*. Takes effect without a restart. The [Market Interface](../../stockmarket/computercraft.md) needs this switch on too. |
+| **Display draw calls per frame** | `DISPLAY_MAX_DRAW_CALLS` | `256` | 1 to 8192 | How many draw calls (lines, rectangles, points, text) a script can collect for one frame, between two `render()` calls. More are refused with *too many draw calls*. Takes effect without a restart. See [Display drawing](../../computercraft-drawing.md). |
+| **Display render() calls per second** | `DISPLAY_MAX_RENDERS_PER_SECOND` | `5` | 1 to 60 | How often a script can call `render()` on one display. More are refused with *render() called too often*. Takes effect without a restart. |
 
 ## Related pages
 

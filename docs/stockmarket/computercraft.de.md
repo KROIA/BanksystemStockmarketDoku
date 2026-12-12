@@ -306,6 +306,100 @@ Speichere jedes Skript mit `edit <name>.lua`, wie unter [Computer und Lua](../co
     Diamond  159.62
     ```
 
+## Stockmarket-Anzeige { #market-display }
+
+Die [Stockmarket-Anzeige](display-block.md) ist ein Wandbildschirm mit einem Live-Preisdiagramm. Mit CC: Tweaked ist sie auch ein Peripheriegerät: Ein Computer kann den Markt wählen, das Diagramm bewegen und eigene Linien, Markierungen und Text darüber zeichnen. Du findest sie mit `peripheral.find("market_display")`. Das Rezept steht auf [Blöcke und Rezepte](blocks-and-recipes.md).
+
+Stelle den Computer neben **irgendeinen** Block eines Bildschirms. Der ganze Bildschirm ist ein einziges Peripheriegerät, egal aus wie vielen Blöcken er besteht. Eine Anzeige hat keinen Besitzer: Jeder Computer daneben kann sie steuern. Die Einstellung ComputerCraft-Integration wird bei jedem Aufruf geprüft.
+
+### Wählen, was sie zeigt { #choosing-what-it-shows }
+
+Die Funktionen tun, was ein Spieler an der Anzeige tut: den Markt wählen, ein zweites Item für ein Item/Item-Diagramm wählen und das Diagramm zoomen und verschieben. Ein Skript kann das auch, nachdem **Apply** schon benutzt wurde, was ein Spieler nicht kann.
+
+```cpp title="market_display"
+// Item: an item name such as "minecraft:diamond", or a bank item number (int).
+// A refused call returns nil and an error text instead (see Messages).
+// The drawing functions (drawLine, drawRect, drawPoint, drawText, render,
+// getCanvasSize, getId) are on the page "Display drawing".
+class market_display {
+public:
+    MarketInfo getMarket();
+    bool       setMarket(Item item);
+    bool       setPair(Item item);
+    bool       clearPair();
+    bool       setAutoScale(bool on);
+    bool       setView(double candles, double back, double minPrice, double maxPrice, long timeframeMs = nil);
+    ViewInfo   getView();
+};
+
+struct MarketInfo { string item; int id; string pairItem; int pairId; bool autoScale; };
+struct ViewInfo   { double candles; double back; double minPrice; double maxPrice; long timeframeMs; bool autoScale; };
+```
+
+<div class="lua-api" markdown>
+
+| Methode | Was sie tut |
+|---|---|
+| `getMarket()` | Gibt eine Tabelle mit dem gezeigten Markt: `item` ist der Item-Name und `id` die Bank-Item-Nummer. `pairItem` und `pairId` sind das zweite Item eines Item/Item-Diagramms. `autoScale` sagt, ob sich die Preisachse selbst anpasst. `item`, `id`, `pairItem` und `pairId` fehlen, solange es nichts zu zeigen gibt. |
+| `setMarket(item)` | Zeigt den Markt von `item`. Das ist das Item **I want** des Fensters Configure Display. Das zweite Item bleibt. Das Diagramm kehrt zu seiner eigenen Ansicht zurück, rufe also danach `setView` auf. Gibt `true`. |
+| `setPair(item)` | Macht das Diagramm zu einem Item/Item-Diagramm mit `item` als Item **I have**. Braucht zuerst einen Markt. Gibt `true`. |
+| `clearPair()` | Zurück zu einem normalen Preisdiagramm. Braucht zuerst einen Markt. Gibt `true`. |
+| `setAutoScale(on)` | `true`: Die Preisachse passt sich den sichtbaren Kerzen an. `false`: Sie bleibt, wo `setView` sie hingesetzt hat. Gibt `true`. |
+| `setView(candles, back, minPrice, maxPrice [, timeframeMs])` | Zeigt `candles` Kerzen, deren neueste `back` Kerzen vor der letzten liegt, zwischen den Preisen `minPrice` und `maxPrice`. `back = 0` endet an der letzten Kerze. `timeframeMs` ist die Länge einer Kerze in Millisekunden, zum Beispiel `60000` für eine Minute. Ohne sie behält das Diagramm seinen Zeitraum. Eine Länge, die das Diagramm nicht anbietet, fällt auf seine erste zurück. Gibt `true`. |
+| `getView()` | Gibt die Ansicht als Tabelle mit `candles`, `back`, `minPrice`, `maxPrice`, `timeframeMs` (wenn gesetzt) und `autoScale`. Gibt nichts, solange keine Ansicht gesetzt wurde: Das Diagramm passt sich dann selbst an. |
+
+</div>
+
+Schalte `setAutoScale` vor `setView` aus, wenn der Preisbereich so bleiben soll, wie du ihn gesetzt hast.
+
+### Zeichnen { #drawing }
+
+Die Zeichenfunktionen sind bei jeder Anzeige gleich, darum haben sie [eine eigene Seite](../computercraft-drawing.md): Linien, Rechtecke, Punkte und Text in Pixeln der Anzeige oder im Diagramm in Zeit und Preis. Der Chart-Raum macht eine Anzeige für Handelsskripte nützlich: Eine Linie bei `y = 90` bleibt beim Preis 90, wenn sich das Diagramm bewegt. Zeichnen gehorcht den beiden [Grenzen](../computercraft-drawing.md#limits) auf dieser Seite und der Einstellung **ComputerCraft-Integration** von BankSystem.
+
+### Meldungen der Stockmarket-Anzeige { #market-display-messages }
+
+Außer den Meldungen von [Display-Zeichnen](../computercraft-drawing.md#messages) antworten die Funktionen:
+
+| Text | Was es bedeutet |
+|---|---|
+| `unknown item X` | Kein Item hat diesen Namen oder diese Nummer. |
+| `no market for X` | Das Item gibt es, aber es hat keinen Markt, zum Beispiel Geld. |
+| `no market set` | `setPair` oder `clearPair`, bevor die Anzeige einen Markt zeigt. |
+| `candles must be at least 5` | `setView` mit weniger als 5 Kerzen. |
+| `back must be 0 or more` | `setView` mit einem negativen `back`. |
+| `price range must be 0 <= minPrice < maxPrice` | `setView` mit einem Preisbereich, den das Diagramm nicht zeigen kann. |
+| `timeframe must be positive` | `setView` mit einem `timeframeMs` von 0 oder weniger. |
+| `disabled on this server` | Ein Admin hat die Integration ausgeschaltet. |
+| `internal error` | Etwas Unerwartetes ist passiert. Das Server-Log hat Details. |
+
+??? example "Einen Markt zeigen und einen Preis markieren"
+
+    Zeigt einen Markt mit den letzten 60 Ein-Minuten-Kerzen und zeichnet bei einem Preis eine grüne Linie mit Beschriftung. Starte es so: `showmarket minecraft:diamond 100`. Die Trading-Bots unten bauen darauf auf.
+
+    ```lua title="showmarket.lua"
+    local display = peripheral.find("market_display")
+    if not display then error("No Market Display next to this computer", 0) end
+
+    local item, level = ...
+    level = tonumber(level)
+    if not (item and level) then error("Usage: showmarket <item> <price>", 0) end
+
+    local ok, err = display.setMarket(item)
+    if not ok then error(err, 0) end
+
+    display.setAutoScale(false)
+    display.setView(60, 0, level * 0.5, level * 1.5, 60000)
+
+    while true do
+      local now = os.epoch("utc")
+      -- chart space: x = time in epoch ms, y = price
+      display.drawLine(now - 60 * 60000, level, now + 10 * 60000, level, 0x55FF55, "chart")
+      display.drawText(now - 60 * 60000, level, "level " .. level, 0x55FF55, "chart")
+      display.render()
+      sleep(10)
+    end
+    ```
+
 ---
 
 ## Trading-Bots { #trading-bots }
@@ -314,28 +408,45 @@ Diese Skripte laufen von allein und handeln für dich, solange der Computer an i
 
 ??? example "Ein einfacher Auto-Trader"
 
-    Dieses Skript prüft alle 30 Sekunden einen Preis. Wenn es nichts hält und der Preis unter `BUY_BELOW` liegt, kauft es einmal `AMOUNT` Items. Die hält es, bis der Preis über `SELL_ABOVE` liegt, verkauft sie und fängt von vorn an. In den Einstellungen des Computers merkt es sich, ob es Items hält, damit es nach einem Neustart nicht zweimal kauft. Es nutzt dein erstes Konto, mit dem du handeln kannst.
+    Dieses Skript prüft alle 10 Sekunden einen Preis. Wenn es nichts hält und der Preis unter `BUY_BELOW` liegt, kauft es einmal `AMOUNT` Items. Die hält es, bis der Preis über `SELL_ABOVE` liegt, verkauft sie und fängt von vorn an. In den Einstellungen des Computers merkt es sich, ob es Items hält, damit es nach einem Neustart nicht zweimal kauft. Es nutzt dein erstes Konto, mit dem du handeln kannst.
+
+    Es braucht außerdem eine [Stockmarket-Anzeige](#market-display) neben dem Computer. Die Anzeige zeigt das Diagramm des Marktes mit den beiden Preisen als Linien, einem grünen Dreieck nach oben für jeden Kauf und einem roten nach unten für jeden Verkauf sowie einem Kasten mit dem Preis und dem, was der Bot gerade tut. Starte es so: `displaytrader minecraft:diamond 90 110` (Item, kaufen unter, verkaufen über).
 
     !!! warning "Es handelt mit echtem Geld"
         Das Skript gibt Geld und Items deines Kontos aus. Fang mit einem kleinen `AMOUNT` an und mit einem Markt, bei dem du einen Verlust verkraftest. Stoppe es mit **Strg+T**.
 
-    ```lua title="trader.lua"
-    local ITEM = "minecraft:diamond"
-    local BUY_BELOW = 90
-    local SELL_ABOVE = 110
-    local AMOUNT = 1
+    ```lua title="displaytrader.lua"
+    -- displaytrader: buys once below BUY_BELOW, holds, sells above SELL_ABOVE, and shows it on a Market Display.
+    -- Needs a Market Interface and a Market Display next to this computer.
+    -- Usage: displaytrader [item] [buyBelow] [sellAbove]
+
+    local args = { ... }
+    local ITEM = args[1] or "minecraft:diamond"
+    local BUY_BELOW = tonumber(args[2]) or 90
+    local SELL_ABOVE = tonumber(args[3]) or 110
+    local AMOUNT = 1            -- items per trade
+    local INTERVAL = 10         -- seconds between price checks
+    local MAX_MARKS = 20        -- trade markers kept on the chart
+    local CANDLES = 60          -- candles the chart shows
+    local CANDLE_MS = 60000     -- one candle per minute
+
+    local GREEN, RED, YELLOW, WHITE = 0x55FF55, 0xFF5555, 0xFFFF55, 0xFFFFFF
+    local BOX_Y = 24                        -- status box top, below the chart's time buttons
+    local SHADE = 0x80000000    -- half transparent black
 
     local market = peripheral.find("market_interface")
     if not market then error("No Market Interface next to this computer", 0) end
+    local display = peripheral.find("market_display")
+    if not display then error("No Market Display next to this computer", 0) end
 
     local accounts, err = market.accounts()
-    if not accounts or not accounts[1] then
-      error(err or "No account to trade with", 0)
-    end
+    if not accounts or not accounts[1] then error(err or "No account to trade with", 0) end
     local account = accounts[1].nr
-    print("Trading " .. ITEM .. " with account " .. account)
 
-    -- Remember across restarts whether we hold the bought items.
+    local ok, e = display.setMarket(ITEM)
+    if not ok then error("setMarket: " .. tostring(e), 0) end
+
+    -- Remember across restarts whether we hold the bought items, so a restart doesn't buy twice.
     settings.load()
     local holding = settings.get("trader.holding", false)
     local function setHolding(value)
@@ -344,22 +455,85 @@ Diese Skripte laufen von allein und handeln für dich, solange der Computer an i
       settings.save()
     end
 
+    local marks = {}            -- { t = epoch ms, price = n, buy = bool }
+    local status = "starting"
+    local low, high             -- price range the chart shows
+
+    -- Keep both thresholds and the price on the chart, with some room around them.
+    local function fitView(price)
+      local margin = (SELL_ABOVE - BUY_BELOW) * 0.5
+      local lo = math.max(0, math.min(BUY_BELOW, price or BUY_BELOW) - margin)
+      local hi = math.max(SELL_ABOVE, price or SELL_ABOVE) + margin
+      if lo ~= low or hi ~= high then
+        low, high = lo, hi
+        display.setAutoScale(false)
+        display.setView(CANDLES, 0, low, high, CANDLE_MS)
+      end
+    end
+
+    -- A triangle around (t, price) in chart space; up = buy, down = sell. sx, sy: chart units per pixel.
+    local function triangle(t, price, up, color, sx, sy)
+      local w, h = 4 * sx, 4 * sy
+      local tipY, baseY = price + (up and h or -h), price - (up and h or -h)
+      display.drawLine(t - w, baseY, t + w, baseY, color, "chart")
+      display.drawLine(t - w, baseY, t, tipY, color, "chart")
+      display.drawLine(t + w, baseY, t, tipY, color, "chart")
+    end
+
+    local function draw(price)
+      local cw, ch = display.getCanvasSize()
+      local view = display.getView()
+      local candleMs = view and view.timeframeMs or CANDLE_MS
+      local sx, sy = CANDLES * candleMs / cw, (high - low) / ch
+      local now = os.epoch("utc")
+      local from, to = now - CANDLES * candleMs, now + 10 * candleMs
+
+      -- threshold lines across the chart (chart space: x = epoch ms, y = price)
+      display.drawLine(from, BUY_BELOW, to, BUY_BELOW, GREEN, "chart")
+      display.drawLine(from, SELL_ABOVE, to, SELL_ABOVE, RED, "chart")
+      display.drawText(from, BUY_BELOW, "buy below " .. BUY_BELOW, GREEN, "chart")
+      display.drawText(from, SELL_ABOVE, "sell above " .. SELL_ABOVE, RED, "chart")
+
+      -- one triangle per trade, at its time and price
+      for _, m in ipairs(marks) do
+        triangle(m.t, m.price, m.buy, m.buy and GREEN or RED, sx, sy)
+      end
+
+      -- status box in the top left corner, below the time buttons (canvas space: pixels, origin top left)
+      display.drawRect(2, BOX_Y, math.min(cw - 4, 150), 34, SHADE, true)
+      display.drawRect(2, BOX_Y, math.min(cw - 4, 150), 34, WHITE, false)
+      display.drawText(6, BOX_Y + 4, "Auto trader " .. ITEM, WHITE)
+      display.drawText(6, BOX_Y + 14, "price " .. (price and string.format("%.2f", price) or "?"), YELLOW)
+      display.drawText(6, BOX_Y + 24, status, holding and GREEN or WHITE)
+
+      local rok, rerr = display.render()
+      if not rok then print("render: " .. tostring(rerr)) end
+    end
+
+    local function mark(price, buy)
+      table.insert(marks, { t = os.epoch("utc"), price = price, buy = buy })
+      if #marks > MAX_MARKS then table.remove(marks, 1) end
+    end
+
+    print("Trading " .. ITEM .. " with account " .. account .. ". Ctrl+T stops.")
     while true do
       local price, perr = market.price(ITEM)
       if not price then
-        print("Price: " .. perr)
+        status = "no price"
+        print("Price: " .. tostring(perr))
       elseif not holding and price < BUY_BELOW then
-        local ok, e = market.buy(account, ITEM, AMOUNT)
-        if ok then setHolding(true) end
-        print("Price " .. price .. ": " .. (ok and "bought, now holding" or ("buy refused: " .. e)))
+        local bok, be = market.buy(account, ITEM, AMOUNT)
+        if bok then setHolding(true); mark(price, true) end
+        print("Price " .. price .. ": " .. (bok and "bought, now holding" or ("buy refused: " .. tostring(be))))
       elseif holding and price > SELL_ABOVE then
-        local ok, e = market.sell(account, ITEM, AMOUNT)
-        if ok then setHolding(false) end
-        print("Price " .. price .. ": " .. (ok and "sold" or ("sell refused: " .. e)))
-      else
-        print("Price " .. price .. ": " .. (holding and "holding" or "waiting"))
+        local sok, se = market.sell(account, ITEM, AMOUNT)
+        if sok then setHolding(false); mark(price, false) end
+        print("Price " .. price .. ": " .. (sok and "sold" or ("sell refused: " .. tostring(se))))
       end
-      sleep(30)
+      if price then status = holding and ("holding " .. AMOUNT .. ", sell above " .. SELL_ABOVE) or ("waiting, buy below " .. BUY_BELOW) end
+      fitView(price)
+      draw(price)
+      sleep(INTERVAL)
     end
     ```
 
@@ -370,59 +544,184 @@ Diese Skripte laufen von allein und handeln für dich, solange der Computer an i
 
 ??? example "Ein Grid-Trading-Bot"
 
-    Ein Grid-Bot verteilt Limit-Orders über einen Preisbereich, das Gitter (Grid). Dieser hat alle 5 eine Stufe, von 80 bis 120. Er beginnt mit einer Kauforder auf jeder Stufe unter dem aktuellen Preis. Wird eine Kauforder ausgeführt, setzt er eine Verkaufsorder eine Stufe höher. Wird diese ausgeführt, setzt er die Kauforder wieder. So bringt jede Runde die Stufe, 5 pro Item, solange der Preis innerhalb des Gitters auf und ab geht. Fällt der Preis unter das Gitter, behält der Bot, was er gekauft hat, bis der Preis zurückkommt. Steigt er über das Gitter, wartet der Bot.
+    Ein Grid-Bot verteilt Limit-Orders über einen Preisbereich, das Gitter (Grid). Dieser hat 9 Stufen im Abstand von 5 und beginnt mit dem Gitter um den Marktpreis zentriert. Er setzt eine Kauforder auf jeder Stufe unter dem aktuellen Preis. Wird eine Kauforder ausgeführt, setzt er eine Verkaufsorder eine Stufe höher. Wird diese ausgeführt, setzt er die Kauforder wieder. So bringt jede Runde die Stufe, 5 pro Item, solange der Preis innerhalb des Gitters auf und ab geht.
 
-    Der Bot prüft seine Orders alle 10 Sekunden. Eine Order, die aus `orders` verschwunden ist, gilt als ausgeführt, also storniere die Orders des Bots nicht von Hand, solange er läuft. **Strg+T** stoppt ihn und storniert seine offenen Orders. Die Kauforders sperren ihr Geld im Konto, bis sie ausgeführt sind, also braucht das Konto genug für alle.
+    Einmal pro Stunde verschiebt der Bot das Gitter in ganzen Schritten zum Preis, so folgt er einem Trend. Er storniert seine Kauforders und setzt sie auf dem neuen Gitter neu. Seine Verkaufsorders bleiben, wo sie sind, damit Items, die er schon gekauft hat, weiter mit Gewinn verkauft werden, auch wenn diese Verkaufsorder jetzt außerhalb des Gitters liegt.
+
+    Der Bot prüft seine Orders alle 10 Sekunden. Eine Order, die aus `orders` verschwunden ist, gilt als ausgeführt, also storniere die Orders des Bots nicht von Hand, solange er läuft. **Strg+T** stoppt ihn, storniert seine offenen Orders und leert die Anzeige. Die Kauforders sperren ihr Geld im Konto, bis sie ausgeführt sind, also braucht das Konto genug für alle.
+
+    Es braucht außerdem eine [Stockmarket-Anzeige](#market-display) neben dem Computer. Die Anzeige zeigt das Gitter als eine Linie pro Stufe: grün für eine offene Kauforder, rot für eine offene Verkaufsorder, grau für eine Stufe ohne Order. Jeder ausgeführte Kauf bekommt ein grünes Dreieck nach oben, jeder ausgeführte Verkauf ein rotes nach unten. Ein Kasten zeigt den Preis, die offenen Orders und was die Runden eingebracht haben. Starte es so: `displaygrid minecraft:diamond 5 9` (Item, Schritt, Anzahl der Stufen).
 
     !!! warning "Es handelt mit echtem Geld"
-        Fang mit einem kleinen `AMOUNT` an und wähle `LOW`, `HIGH` und `STEP` passend zum Preis deines Marktes.
+        Fang mit einem kleinen `AMOUNT` an und wähle `STEP` passend zum Preis deines Marktes.
 
-    ```lua title="grid.lua"
-    local ITEM = "minecraft:diamond"
-    local LOW, HIGH, STEP = 80, 120, 5  -- one price level every 5, from 80 to 120
-    local AMOUNT = 1                    -- items per order
+    ```lua title="displaygrid.lua"
+    -- displaygrid: adaptive grid trading bot that shows its grid and trades on a Market Display.
+    -- The grid starts centred on the market price and follows the price once per hour, in whole steps.
+    -- Needs a Market Interface and a Market Display next to this computer.
+    -- Usage: displaygrid [item] [step] [levels]
+
+    local args = { ... }
+    local ITEM = args[1] or "minecraft:diamond"
+    local STEP = tonumber(args[2]) or 5      -- distance between levels
+    local LEVELS = tonumber(args[3]) or 9    -- price levels in the grid
+    local AMOUNT = 1                         -- items per order
+    local INTERVAL = 10                      -- seconds between order checks
+    local SHIFT_EVERY = 3600                 -- seconds between grid moves
+    local MAX_MARKS = 20                     -- fill markers kept on the chart
+    local CANDLES = 60                       -- candles the chart shows
+    local CANDLE_MS = 60000                  -- one candle per minute
+
+    local GREEN, RED, GREY, YELLOW, WHITE = 0x55FF55, 0xFF5555, 0x80AAAAAA, 0xFFFF55, 0xFFFFFF
+    local BOX_Y = 24                        -- status box top, below the chart's time buttons
+    local SHADE = 0x80000000                 -- half transparent black
 
     local market = peripheral.find("market_interface")
     if not market then error("No Market Interface next to this computer", 0) end
+    local display = peripheral.find("market_display")
+    if not display then error("No Market Display next to this computer", 0) end
 
     local accounts, err = market.accounts()
-    if not accounts or not accounts[1] then
-      error(err or "No account to trade with", 0)
-    end
+    if not accounts or not accounts[1] then error(err or "No account to trade with", 0) end
     local account = accounts[1].nr
 
-    local open = {}  -- order number -> { side = "buy" or "sell", level = price }
+    local ok, e = display.setMarket(ITEM)
+    if not ok then error("setMarket: " .. tostring(e), 0) end
+
+    local LOW, HIGH                          -- lowest and highest level of the grid
+    local open = {}     -- order number -> { side = "buy" or "sell", level = price }
+    local marks = {}    -- { t = epoch ms, price = n, buy = bool }
+    local trips = 0     -- finished buy + sell round trips
+
+    -- Centre the grid on a price, on whole steps, and show it with one step of room.
+    local function centre(price)
+      local mid = math.floor(price / STEP + 0.5) * STEP
+      LOW = math.max(STEP, mid - math.floor((LEVELS - 1) / 2) * STEP)
+      HIGH = LOW + (LEVELS - 1) * STEP
+      display.setAutoScale(false)
+      display.setView(CANDLES, 0, math.max(0, LOW - STEP), HIGH + STEP, CANDLE_MS)
+    end
 
     local function place(side, level)
-      if level < LOW or level > HIGH then return end
+      -- buys only inside the grid; a sell is always placed, so bought items are never stuck
+      if side == "buy" and (level < LOW or level > HIGH) then return end
       local amount = side == "buy" and AMOUNT or -AMOUNT
-      local id, e = market.limit(account, ITEM, amount, level)
+      local id, pe = market.limit(account, ITEM, amount, level)
       if id then
         open[id] = { side = side, level = level }
         print("Placed " .. side .. " at " .. level)
       else
-        print(side .. " at " .. level .. " refused: " .. e)
+        print(side .. " at " .. level .. " refused: " .. tostring(pe))
+      end
+      sleep(1)  -- stay below the trade cooldown
+    end
+
+    -- A buy order on every level below the price that has no order yet and whose sell isn't waiting one level up.
+    local function fillBuys(price)
+      local taken = {}
+      for _, o in pairs(open) do taken[o.side .. o.level] = true end
+      for level = LOW, HIGH, STEP do
+        if level < price and not taken["buy" .. level] and not taken["sell" .. level]
+            and not taken["sell" .. (level + STEP)] then
+          place("buy", level)
+        end
       end
     end
 
-    -- Start: a buy order on every level below the current price.
-    local price, perr = market.price(ITEM)
-    if not price then error(perr, 0) end
-    for level = LOW, HIGH, STEP do
-      if level < price then place("buy", level) end
+    -- Move the grid by whole steps towards the price. Buy orders are cancelled and placed again
+    -- on the new grid; sell orders stay, so items already bought are still sold with a profit.
+    local function shift(price)
+      local oldLow = LOW
+      centre(price)
+      if LOW == oldLow then return end
+      print("Grid moved by " .. (LOW - oldLow) .. ", now " .. LOW .. " to " .. HIGH)
+      for id, o in pairs(open) do
+        if o.side == "buy" and market.cancel(id) then open[id] = nil end
+      end
+      fillBuys(price)
     end
 
+    local function mark(price, buy)
+      table.insert(marks, { t = os.epoch("utc"), price = price, buy = buy })
+      if #marks > MAX_MARKS then table.remove(marks, 1) end
+    end
+
+    -- A triangle around (t, price) in chart space; up = buy, down = sell. sx, sy: chart units per pixel.
+    local function triangle(t, price, up, color, sx, sy)
+      local w, h = 4 * sx, 4 * sy
+      local tipY, baseY = price + (up and h or -h), price - (up and h or -h)
+      display.drawLine(t - w, baseY, t + w, baseY, color, "chart")
+      display.drawLine(t - w, baseY, t, tipY, color, "chart")
+      display.drawLine(t + w, baseY, t, tipY, color, "chart")
+    end
+
+    local function draw(price)
+      local cw, ch = display.getCanvasSize()
+      local view = display.getView()
+      local candleMs = view and view.timeframeMs or CANDLE_MS
+      local low, high = math.max(0, LOW - STEP), HIGH + STEP
+      if view then low, high = view.minPrice, view.maxPrice end
+      local sx, sy = CANDLES * candleMs / cw, (high - low) / ch
+      local now = os.epoch("utc")
+      local from, to = now - CANDLES * candleMs, now + 10 * candleMs
+
+      -- one line per level: green = open buy order, red = open sell order, grey = no order.
+      -- Sell orders left outside the grid by a move are drawn too.
+      local side = {}
+      local first, last = LOW, HIGH
+      local buys, sells = 0, 0
+      for _, o in pairs(open) do
+        side[o.level] = o.side
+        first, last = math.min(first, o.level), math.max(last, o.level)
+        if o.side == "buy" then buys = buys + 1 else sells = sells + 1 end
+      end
+      for level = first, last, STEP do
+        local c = side[level] == "buy" and GREEN or side[level] == "sell" and RED or GREY
+        if c ~= GREY or (level >= LOW and level <= HIGH) then
+          display.drawLine(from, level, to, level, c, "chart")
+          display.drawText(from, level, tostring(level), c, "chart")
+        end
+      end
+
+      -- one triangle per filled order, at its time and price
+      for _, m in ipairs(marks) do
+        triangle(m.t, m.price, m.buy, m.buy and GREEN or RED, sx, sy)
+      end
+
+      -- status box in the top left corner, below the time buttons (canvas space: pixels, origin top left)
+      display.drawRect(2, BOX_Y, math.min(cw - 4, 150), 54, SHADE, true)
+      display.drawRect(2, BOX_Y, math.min(cw - 4, 150), 54, WHITE, false)
+      display.drawText(6, BOX_Y + 4, "Grid bot " .. ITEM, WHITE)
+      display.drawText(6, BOX_Y + 14, "price " .. (price and string.format("%.2f", price) or "?"), YELLOW)
+      display.drawText(6, BOX_Y + 24, "grid " .. LOW .. " to " .. HIGH .. ", step " .. STEP, WHITE)
+      display.drawText(6, BOX_Y + 34, "open: " .. buys .. " buy, " .. sells .. " sell", WHITE)
+      display.drawText(6, BOX_Y + 44, "round trips " .. trips .. ", earned " .. trips * STEP * AMOUNT, WHITE)
+
+      local rok, rerr = display.render()
+      if not rok then print("render: " .. tostring(rerr)) end
+    end
+
+    -- Start: centre the grid on the current price and place the buy orders below it.
+    local price, perr = market.price(ITEM)
+    if not price then error(perr, 0) end
+    centre(price)
+    print("Grid on " .. ITEM .. " from " .. LOW .. " to " .. HIGH .. ", step " .. STEP .. ". Ctrl+T stops.")
+    fillBuys(price)
+    draw(price)
+
     local function run()
+      local nextShift = os.epoch("utc") + SHIFT_EVERY * 1000
       while true do
-        sleep(10)
-        local rows, e = market.orders(account)
+        sleep(INTERVAL)
+        local rows, oe = market.orders(account)
         if not rows then
-          print("Orders: " .. e)
+          print("Orders: " .. tostring(oe))
         else
+          -- an order that is gone from the list has filled
           local still = {}
           for _, o in ipairs(rows) do still[o.id] = true end
           local done = {}
-          for id, o in pairs(open) do
+          for id in pairs(open) do
             if not still[id] then done[#done + 1] = id end
           end
           for _, id in ipairs(done) do
@@ -430,21 +729,31 @@ Diese Skripte laufen von allein und handeln für dich, solange der Computer an i
             open[id] = nil
             if o.side == "buy" then
               print("Bought at " .. o.level)
+              mark(o.level, true)
               place("sell", o.level + STEP)
             else
               print("Sold at " .. o.level)
+              mark(o.level, false)
+              trips = trips + 1
               place("buy", o.level - STEP)
             end
           end
         end
+        local now = market.price(ITEM)
+        if now and os.epoch("utc") >= nextShift then
+          nextShift = os.epoch("utc") + SHIFT_EVERY * 1000
+          shift(now)
+        end
+        draw(now)
       end
     end
 
-    -- Ctrl+T stops the script: cancel our open orders on the way out.
-    local ok, e = pcall(run)
+    -- Ctrl+T stops the script: cancel our open orders and clear the drawing on the way out.
+    local rok, re = pcall(run)
     for id in pairs(open) do market.cancel(id) end
+    display.render()
     print("Stopped, open orders cancelled")
-    if not ok and e ~= "Terminated" then error(e, 0) end
+    if not rok and re ~= "Terminated" then error(re, 0) end
     ```
 
     <figure markdown="span">
@@ -466,4 +775,6 @@ Diese Skripte laufen von allein und handeln für dich, solange der Computer an i
 
 - [Computer und Lua](../computercraft.md): einen Computer aufstellen und dein erstes Programm starten.
 - [Grundlagen des Handels](trading.md): Market-Orders, Limit-Orders und die Meldungen des Handelsbildschirms.
+- [Display-Zeichnen](../computercraft-drawing.md): die Zeichenfunktionen der Stockmarket-Anzeige und der Bank Anzeige.
+- [Stockmarket-Anzeige](display-block.md): einen Bildschirm bauen und von Hand einrichten.
 - [Bank-Interface](../banksystem/computercraft.md): Kontostände lesen und Items von einem Computer aus bewegen.

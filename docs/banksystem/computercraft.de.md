@@ -344,9 +344,86 @@ Speichere jedes Skript mit `edit <name>.lua`, wie unter [Computer und Lua](../co
 | Eine Einzahlung schreibt `0` gut | Der Eingangspuffer ist leer, oder die Items sind nicht bankfähig. | Prüfe den Trichter. Beschädigte und verzauberte Items sind nicht bankfähig. Siehe [Bankkonten](bank-accounts.md). |
 | `no permission to withdraw on account N` | Der Besitzer des Blocks darf nicht abheben. | Bitte den Verwalter des Kontos um das Recht, oder nutze ein anderes Konto. |
 
+## Bank Anzeige { #bank-display }
+
+Die [Bank Anzeige](displays.md) ist ein Wandbildschirm, der ein Konto zeigt. Mit CC: Tweaked ist sie auch ein Peripheriegerät: Ein Computer kann wählen, was die Anzeige zeigt, und eigene Linien, Kästen und Text darüber zeichnen. Du findest sie mit `peripheral.find("bank_display")`. Das Rezept steht auf [Blöcke und Rezepte](blocks-and-recipes.md).
+
+Stelle den Computer neben **irgendeinen** Block eines Bildschirms. Der ganze Bildschirm ist ein einziges Peripheriegerät, egal aus wie vielen Blöcken er besteht. Der Spieler, der die Anzeige aufgestellt hat, ist ihr **Besitzer**, wie beim Bank-Interface.
+
+### Wählen, was sie zeigt
+
+Die Funktionen tun, was das Fenster **Configure Display** tut. Sie handeln mit den Rechten des Besitzers, und die Einstellung ComputerCraft-Integration wird bei jedem Aufruf geprüft.
+
+```cpp title="bank_display"
+// A refused call returns nil and an error text instead (see Messages).
+// The drawing functions (drawLine, drawRect, drawPoint, drawText, render,
+// getCanvasSize, getId) are on the page "Display drawing".
+class bank_display {
+public:
+    string    getDisplayType();
+    int       getAccount();
+    Account[] accounts();
+    bool      configure(string type, int account);
+};
+
+struct Account { int nr; string name; string type; };  // type: "personal", "company" or "shared"
+```
+
+<div class="lua-api" markdown>
+
+| Methode | Was sie tut |
+|---|---|
+| `getDisplayType()` | Gibt `"overview"` (die Kontostände), `"history"` (das Kontostand-Diagramm) oder `"none"`, solange die Anzeige nicht eingerichtet ist. |
+| `getAccount()` | Gibt die Nummer des gezeigten Kontos. Gibt nichts, solange kein Konto gesetzt ist. |
+| `accounts()` | Listet die Konten, die die Anzeige zeigen kann: die, bei denen der Besitzer Mitglied ist. |
+| `configure(type, account)` | Setzt Anzeigetyp und Konto auf einmal, wie **Save** im Fenster Configure Display. `type` ist `"overview"` oder `"history"`. Der Besitzer muss Mitglied des Kontos sein. Gibt `true`. |
+
+</div>
+
+### Zeichnen
+
+Die Zeichenfunktionen sind bei jeder Anzeige gleich, darum haben sie [eine eigene Seite](../computercraft-drawing.md): Linien, Rechtecke, Punkte und Text in Pixeln der Anzeige oder im Kontostand-Diagramm in Zeit und Kontostand. Zeichnen braucht keinen Besitzer. Es braucht nur die eingeschaltete ComputerCraft-Integration und gehorcht den beiden [Grenzen](../computercraft-drawing.md#limits) auf dieser Seite.
+
+### Meldungen der Bank Anzeige { #bank-display-messages }
+
+Außer den Meldungen des [Bank-Interface](#messages) (`no access to account N`, `no owner`, `disabled on this server`, `internal error`) und denen von [Display-Zeichnen](../computercraft-drawing.md#messages) antwortet `configure`:
+
+| Text | Was es bedeutet |
+|---|---|
+| `type must be "overview" or "history"` | `type` ist etwas anderes. |
+
+??? example "Einen Kontostand im Verlaufsdiagramm markieren"
+
+    Zeigt den Verlauf eines Kontos und zeichnet bei einem Kontostand von 1000 eine rote Linie mit Beschriftung. Starte es mit der Kontonummer: `balancemark 12`. Neben dem Computer muss eine Anzeige stehen. Die Linie folgt dem Diagramm, wenn du es zoomst oder verschiebst.
+
+    ```lua title="balancemark.lua"
+    local display = peripheral.find("bank_display")
+    if not display then error("No Bank Display next to this computer", 0) end
+
+    local nr = tonumber(({ ... })[1])
+    if not nr then error("Usage: balancemark <account number>", 0) end
+
+    local LEVEL = 1000
+    local RED = 0xFF5555
+
+    local ok, err = display.configure("history", nr)
+    if not ok then error(err, 0) end
+
+    while true do
+      local now = os.epoch("utc")
+      -- chart space: x = time in epoch ms, y = balance
+      display.drawLine(now - 24 * 3600 * 1000, LEVEL, now + 3600 * 1000, LEVEL, RED, "chart")
+      display.drawText(now - 24 * 3600 * 1000, LEVEL, "goal " .. LEVEL, RED, "chart")
+      display.render()
+      sleep(10)
+    end
+    ```
+
 ## Verwandte Seiten { #related-pages }
 
 - [Computer und Lua](../computercraft.md): einen Computer aufstellen und dein erstes Programm starten.
+- [Display-Zeichnen](../computercraft-drawing.md): die Zeichenfunktionen der Bank Anzeige und der Stockmarket-Anzeige.
+- [Bank Anzeige](displays.md): einen Bildschirm bauen und von Hand einrichten.
 - [Automatisierung](automation.md): der Bank Upload und Bank Download Block, ohne Computer.
 - [Bankkonten](bank-accounts.md): wer was auf einem Konto darf.
 - [Marktschnittstelle](../stockmarket/computercraft.md): dasselbe für den Handel.

@@ -113,6 +113,8 @@ Im Fenster ist jede Integration ein Abschnitt mit einem Ein/Aus-Kästchen in sei
 | **Lightman's-Currency-Integration** | `LIGHTMANS_CURRENCY_ENABLED` | an | | Dasselbe für Lightman's Currency. |
 | **Discord-Feed** | `DISCORD_ENABLED` | aus | | Postet Bank-Ereignisse in Discord. Siehe [Discord-Feed](../discord.md). |
 | **ComputerCraft-Integration** | `COMPUTERCRAFT_ENABLED` | an | | Lässt CC: Tweaked-Computer das [Bank-Interface](../../banksystem/computercraft.md) nutzen. Aus: Jeder Aufruf antwortet *disabled on this server*. Wirkt ohne Neustart. Die [Marktschnittstelle](../../stockmarket/computercraft.md) braucht diesen Schalter ebenfalls an. |
+| **Display draw calls per frame** | `DISPLAY_MAX_DRAW_CALLS` | `256` | 1 bis 8192 | Wie viele Zeichenaufrufe (Linien, Rechtecke, Punkte, Text) ein Skript für ein Bild sammeln kann, zwischen zwei `render()`-Aufrufen. Mehr werden mit *too many draw calls* abgelehnt. Wirkt ohne Neustart. Siehe [Display-Zeichnen](../../computercraft-drawing.md). |
+| **Display render() calls per second** | `DISPLAY_MAX_RENDERS_PER_SECOND` | `5` | 1 bis 60 | Wie oft ein Skript `render()` auf einer Anzeige aufrufen kann. Mehr werden mit *render() called too often* abgelehnt. Wirkt ohne Neustart. |
 
 ## Verwandte Seiten { #related-pages }
 
