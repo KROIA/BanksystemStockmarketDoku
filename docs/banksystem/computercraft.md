@@ -105,15 +105,15 @@ The account number is always the first argument. Amounts are in the units you se
 
 <div class="lua-api" markdown>
 
-| Method | What it does |
-|---|---|
-| `accounts()` | Lists the accounts the owner can use. `type` is `"personal"`, `"company"` or `"shared"`. |
-| `items(search)` | Lists every bank item whose name contains the text `search`. `id` is the bank item number, `item` the item name, `label` the name shown in the game, `tooltip` a list of the tooltip lines. |
-| `balance(account, item)` | Gives the balance of `item` in account `account`. `0` if the account holds none. |
-| `balances(account)` | Lists every item in account `account` with its balance. |
-| `deposit(account [, item [, amount]])` | Moves items from the input buffer into account `account` and gives the amount credited. Without `item` it moves everything. With `item` it moves only that item. `amount` limits how many. |
-| `withdraw(account, item, amount)` | Moves `amount` of `item` from account `account` to the output buffer and gives the number of items moved. It takes only what fits into the buffer. Money comes out as money items. |
-| `transfer(from, to, item, amount)` | Moves `amount` of `item` from account `from` to account `to` inside the bank. `to` can be any existing account. Gives `true`. |
+| Method | Example | What it does |
+|---|---|---|
+| `accounts()` | `local list = bank.accounts()` | Lists the accounts the owner can use. `type` is `"personal"`, `"company"` or `"shared"`. |
+| `items(search)` | `local found = bank.items("diamond")` | Lists every bank item whose name contains the text `search`. `id` is the bank item number, `item` the item name, `label` the name shown in the game, `tooltip` a list of the tooltip lines. |
+| `balance(account, item)` | `local n = bank.balance(12, "minecraft:diamond")` | Gives the balance of `item` in account `account`. `0` if the account holds none. |
+| `balances(account)` | `local all = bank.balances(12)` | Lists every item in account `account` with its balance. |
+| `deposit(account [, item [, amount]])` | `local credited = bank.deposit(12, "minecraft:diamond", 64)` | Moves items from the input buffer into account `account` and gives the amount credited. Without `item` it moves everything. With `item` it moves only that item. `amount` limits how many. |
+| `withdraw(account, item, amount)` | `local moved = bank.withdraw(12, "minecraft:diamond", 16)` | Moves `amount` of `item` from account `account` to the output buffer and gives the number of items moved. It takes only what fits into the buffer. Money comes out as money items. |
+| `transfer(from, to, item, amount)` | `bank.transfer(12, 7, "money", 12.5)` | Moves `amount` of `item` from account `from` to account `to` inside the bank. `to` can be any existing account. Gives `true`. |
 
 </div>
 
@@ -371,12 +371,12 @@ struct Account { int nr; string name; string type; };  // type: "personal", "com
 
 <div class="lua-api" markdown>
 
-| Method | What it does |
-|---|---|
-| `getDisplayType()` | Gives `"overview"` (the balances), `"history"` (the balance chart) or `"none"` while the display isn't set up. |
-| `getAccount()` | Gives the number of the shown account. Gives nothing while no account is set. |
-| `accounts()` | Lists the accounts the display can show: those the owner is a member of. |
-| `configure(type, account)` | Sets the display type and the account at once, like **Save** in the Configure Display window. `type` is `"overview"` or `"history"`. The owner must be a member of the account. Gives `true`. |
+| Method | Example | What it does |
+|---|---|---|
+| `getDisplayType()` | `local kind = display.getDisplayType()` | Gives `"overview"` (the balances), `"history"` (the balance chart) or `"none"` while the display isn't set up. |
+| `getAccount()` | `local nr = display.getAccount()` | Gives the number of the shown account. Gives nothing while no account is set. |
+| `accounts()` | `local list = display.accounts()` | Lists the accounts the display can show: those the owner is a member of. |
+| `configure(type, account)` | `display.configure("history", 12)` | Sets the display type and the account at once, like **Save** in the Configure Display window. `type` is `"overview"` or `"history"`. The owner must be a member of the account. Gives `true`. |
 
 </div>
 

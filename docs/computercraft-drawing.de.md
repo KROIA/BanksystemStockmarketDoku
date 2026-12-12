@@ -58,15 +58,15 @@ public:
 
 <div class="lua-api" markdown>
 
-| Methode | Was sie tut |
-|---|---|
-| `getId()` | Gibt die Position der Anzeige als Text, `"x,y,z"`. Jeder Block eines Bildschirms gibt denselben Text, so kannst du Anzeigen unterscheiden. |
-| `getCanvasSize()` | Gibt zwei Zahlen: Breite und Höhe der Zeichenfläche in Pixeln. |
-| `drawLine(x1, y1, x2, y2, color [, space])` | Sammelt eine Linie vom ersten zum zweiten Punkt. |
-| `drawRect(x, y, w, h, color [, filled [, space]])` | Sammelt ein Rechteck von `x, y` bis `x + w, y + h`. `filled` ist standardmäßig `false` und zeichnet nur den Rand. `w` und `h` dürfen negativ sein. Im Chart-Raum ist `w` eine Zeit in Millisekunden und `h` ein Wert. |
-| `drawPoint(x, y, color [, space])` | Sammelt ein kleines Quadrat von 2 mal 2 Pixeln um die Position. |
-| `drawText(x, y, text, color [, space])` | Sammelt `text` mit der linken oberen Ecke an der Position. Der Text hat höchstens 64 Zeichen. |
-| `render()` | Zeigt die gesammelten Aufrufe und leert die Liste. |
+| Methode | Beispiel | Was sie tut |
+|---|---|---|
+| `getId()` | `local id = display.getId()` | Gibt die Position der Anzeige als Text, `"x,y,z"`. Jeder Block eines Bildschirms gibt denselben Text, so kannst du Anzeigen unterscheiden. |
+| `getCanvasSize()` | `local w, h = display.getCanvasSize()` | Gibt zwei Zahlen: Breite und Höhe der Zeichenfläche in Pixeln. |
+| `drawLine(x1, y1, x2, y2, color [, space])` | `display.drawLine(0, 0, 50, 50, 0xFF5555)` | Sammelt eine Linie vom ersten zum zweiten Punkt. |
+| `drawRect(x, y, w, h, color [, filled [, space]])` | `display.drawRect(10, 10, 40, 20, 0x55FF55, true)` | Sammelt ein Rechteck von `x, y` bis `x + w, y + h`. `filled` ist standardmäßig `false` und zeichnet nur den Rand. `w` und `h` dürfen negativ sein. Im Chart-Raum ist `w` eine Zeit in Millisekunden und `h` ein Wert. |
+| `drawPoint(x, y, color [, space])` | `display.drawPoint(25, 30, 0xFFFF55)` | Sammelt ein kleines Quadrat von 2 mal 2 Pixeln um die Position. |
+| `drawText(x, y, text, color [, space])` | `display.drawText(5, 5, "Hello", 0xFFFFFF)` | Sammelt `text` mit der linken oberen Ecke an der Position. Der Text hat höchstens 64 Zeichen. |
+| `render()` | `display.render()` | Zeigt die gesammelten Aufrufe und leert die Liste. |
 
 </div>
 

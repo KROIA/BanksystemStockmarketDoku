@@ -58,15 +58,15 @@ public:
 
 <div class="lua-api" markdown>
 
-| Method | What it does |
-|---|---|
-| `getId()` | Gives the position of the display as text, `"x,y,z"`. Every block of one screen gives the same text, so you can tell displays apart. |
-| `getCanvasSize()` | Gives two numbers: the width and the height of the canvas in pixels. |
-| `drawLine(x1, y1, x2, y2, color [, space])` | Collects a line from the first point to the second. |
-| `drawRect(x, y, w, h, color [, filled [, space]])` | Collects a rectangle from `x, y` to `x + w, y + h`. `filled` is `false` by default and draws only the outline. `w` and `h` may be negative. In chart space, `w` is a time in milliseconds and `h` a value. |
-| `drawPoint(x, y, color [, space])` | Collects a small square of 2 by 2 pixels around the position. |
-| `drawText(x, y, text, color [, space])` | Collects `text` with its top left corner at the position. The text has at most 64 characters. |
-| `render()` | Shows the collected calls and empties the list. |
+| Method | Example | What it does |
+|---|---|---|
+| `getId()` | `local id = display.getId()` | Gives the position of the display as text, `"x,y,z"`. Every block of one screen gives the same text, so you can tell displays apart. |
+| `getCanvasSize()` | `local w, h = display.getCanvasSize()` | Gives two numbers: the width and the height of the canvas in pixels. |
+| `drawLine(x1, y1, x2, y2, color [, space])` | `display.drawLine(0, 0, 50, 50, 0xFF5555)` | Collects a line from the first point to the second. |
+| `drawRect(x, y, w, h, color [, filled [, space]])` | `display.drawRect(10, 10, 40, 20, 0x55FF55, true)` | Collects a rectangle from `x, y` to `x + w, y + h`. `filled` is `false` by default and draws only the outline. `w` and `h` may be negative. In chart space, `w` is a time in milliseconds and `h` a value. |
+| `drawPoint(x, y, color [, space])` | `display.drawPoint(25, 30, 0xFFFF55)` | Collects a small square of 2 by 2 pixels around the position. |
+| `drawText(x, y, text, color [, space])` | `display.drawText(5, 5, "Hello", 0xFFFFFF)` | Collects `text` with its top left corner at the position. The text has at most 64 characters. |
+| `render()` | `display.render()` | Shows the collected calls and empties the list. |
 
 </div>
 

@@ -105,15 +105,15 @@ Die Kontonummer ist immer das erste Argument. Beträge haben die Einheiten, die 
 
 <div class="lua-api" markdown>
 
-| Methode | Was sie tut |
-|---|---|
-| `accounts()` | Listet die Konten, die der Besitzer nutzen kann. `type` ist `"personal"`, `"company"` oder `"shared"`. |
-| `items(search)` | Listet jedes Bank-Item, dessen Name den Text `search` enthält. `id` ist die Bank-Item-Nummer, `item` der Item-Name, `label` der Name im Spiel, `tooltip` eine Liste der Tooltip-Zeilen. |
-| `balance(account, item)` | Gibt den Kontostand von `item` im Konto `account`. `0`, wenn das Konto keins hält. |
-| `balances(account)` | Listet jedes Item im Konto `account` mit seinem Kontostand. |
-| `deposit(account [, item [, amount]])` | Schiebt Items aus dem Eingangspuffer auf das Konto `account` und gibt den gutgeschriebenen Betrag. Ohne `item` schiebt es alles. Mit `item` nur dieses Item. `amount` begrenzt die Anzahl. |
-| `withdraw(account, item, amount)` | Legt `amount` von `item` aus dem Konto `account` in den Ausgangspuffer und gibt die Anzahl der bewegten Items. Es nimmt nur, was in den Puffer passt. Geld kommt als Geld-Items heraus. |
-| `transfer(from, to, item, amount)` | Verschiebt `amount` von `item` innerhalb der Bank von Konto `from` auf Konto `to`. `to` kann jedes bestehende Konto sein. Gibt `true`. |
+| Methode | Beispiel | Was sie tut |
+|---|---|---|
+| `accounts()` | `local list = bank.accounts()` | Listet die Konten, die der Besitzer nutzen kann. `type` ist `"personal"`, `"company"` oder `"shared"`. |
+| `items(search)` | `local found = bank.items("diamond")` | Listet jedes Bank-Item, dessen Name den Text `search` enthält. `id` ist die Bank-Item-Nummer, `item` der Item-Name, `label` der Name im Spiel, `tooltip` eine Liste der Tooltip-Zeilen. |
+| `balance(account, item)` | `local n = bank.balance(12, "minecraft:diamond")` | Gibt den Kontostand von `item` im Konto `account`. `0`, wenn das Konto keins hält. |
+| `balances(account)` | `local all = bank.balances(12)` | Listet jedes Item im Konto `account` mit seinem Kontostand. |
+| `deposit(account [, item [, amount]])` | `local credited = bank.deposit(12, "minecraft:diamond", 64)` | Schiebt Items aus dem Eingangspuffer auf das Konto `account` und gibt den gutgeschriebenen Betrag. Ohne `item` schiebt es alles. Mit `item` nur dieses Item. `amount` begrenzt die Anzahl. |
+| `withdraw(account, item, amount)` | `local moved = bank.withdraw(12, "minecraft:diamond", 16)` | Legt `amount` von `item` aus dem Konto `account` in den Ausgangspuffer und gibt die Anzahl der bewegten Items. Es nimmt nur, was in den Puffer passt. Geld kommt als Geld-Items heraus. |
+| `transfer(from, to, item, amount)` | `bank.transfer(12, 7, "money", 12.5)` | Verschiebt `amount` von `item` innerhalb der Bank von Konto `from` auf Konto `to`. `to` kann jedes bestehende Konto sein. Gibt `true`. |
 
 </div>
 
@@ -371,12 +371,12 @@ struct Account { int nr; string name; string type; };  // type: "personal", "com
 
 <div class="lua-api" markdown>
 
-| Methode | Was sie tut |
-|---|---|
-| `getDisplayType()` | Gibt `"overview"` (die Kontostände), `"history"` (das Kontostand-Diagramm) oder `"none"`, solange die Anzeige nicht eingerichtet ist. |
-| `getAccount()` | Gibt die Nummer des gezeigten Kontos. Gibt nichts, solange kein Konto gesetzt ist. |
-| `accounts()` | Listet die Konten, die die Anzeige zeigen kann: die, bei denen der Besitzer Mitglied ist. |
-| `configure(type, account)` | Setzt Anzeigetyp und Konto auf einmal, wie **Save** im Fenster Configure Display. `type` ist `"overview"` oder `"history"`. Der Besitzer muss Mitglied des Kontos sein. Gibt `true`. |
+| Methode | Beispiel | Was sie tut |
+|---|---|---|
+| `getDisplayType()` | `local kind = display.getDisplayType()` | Gibt `"overview"` (die Kontostände), `"history"` (das Kontostand-Diagramm) oder `"none"`, solange die Anzeige nicht eingerichtet ist. |
+| `getAccount()` | `local nr = display.getAccount()` | Gibt die Nummer des gezeigten Kontos. Gibt nichts, solange kein Konto gesetzt ist. |
+| `accounts()` | `local list = display.accounts()` | Listet die Konten, die die Anzeige zeigen kann: die, bei denen der Besitzer Mitglied ist. |
+| `configure(type, account)` | `display.configure("history", 12)` | Setzt Anzeigetyp und Konto auf einmal, wie **Save** im Fenster Configure Display. `type` ist `"overview"` oder `"history"`. Der Besitzer muss Mitglied des Kontos sein. Gibt `true`. |
 
 </div>
 

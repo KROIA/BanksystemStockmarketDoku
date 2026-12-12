@@ -430,6 +430,7 @@
 }
 
 /* Lua method tables on the ComputerCraft pages: the method with its arguments stays on one line. */
-.md-typeset .lua-api td:first-child {
+.md-typeset .lua-api td:first-child,
+.md-typeset .lua-api td:nth-child(2) {
   white-space: nowrap;
 }
