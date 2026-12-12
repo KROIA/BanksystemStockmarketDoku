@@ -57,8 +57,8 @@ Gruppe `ServerMarket` in der Datei.
 | **Handels-Cooldown (ms)** | `TRADE_COOLDOWN_MS` | `500` | 0 bis 60'000 | Die kürzeste Zeit zwischen zwei Orders eines Spielers, über alle Märkte. Stoppt Autoklicker. `0` = aus. Bots sind nicht betroffen. |
 | **Faktor max. Ordergröße** | `MAX_ORDER_VOLUME_FACTOR` | `64` | 1 oder mehr | Das Standard-Orderlimit eines Markts ist dieser Faktor mal seine Häufigkeit, aber mindestens der Faktor. Gilt für neue Märkte und Voreinstellungen. |
 | **Halbwertszeit Nettofluss (min)** | `NET_FLOW_HALF_LIFE_MINUTES` | `360` | 0 bis 10'080 | Wie schnell der verblassende Nettofluss auf null zurückgeht. Siehe [Nettofluss-Plugin](plugins/net-flow.md). `0` = kein Verblassen. |
-| **Halbwertszeit Erholung virtuelle Tiefe (min)** | `VIRTUAL_DEPTH_RECOVERY_HALF_LIFE_MINUTES` | `30` | 0 bis 10'080 | Bot-Orders, die Spieler weit weg vom Preis gekauft oder verkauft haben, kommen langsam zurück. Nach dieser Zeit ist die Hälfte der Lücke gefüllt. `0` = aus. |
-| **Preisobergrenze virtuelle Tiefe (x Preis)** | `VIRTUAL_DEPTH_MAX_PRICE_MULTIPLIER` | `100` | 2 bis 10'000 | Über diesem Vielfachen des aktuellen Preises bieten Bots nichts an. Ein großer Kauf endet dort; der Rest wird storniert. |
+| **Halbwertszeit Erholung virtuelles Orderbuch (min)** | `VIRTUAL_DEPTH_RECOVERY_HALF_LIFE_MINUTES` | `30` | 0 bis 10'080 | Bot-Orders, die Spieler weit weg vom Preis gekauft oder verkauft haben, kommen langsam zurück. Nach dieser Zeit ist die Hälfte der Lücke gefüllt. `0` = aus. |
+| **Preisobergrenze virtuelles Orderbuch (x Preis)** | `VIRTUAL_DEPTH_MAX_PRICE_MULTIPLIER` | `100` | 2 bis 10'000 | Über diesem Vielfachen des aktuellen Preises bieten Bots nichts an. Ein großer Kauf endet dort; der Rest wird storniert. |
 | **Gewinnalarm-Schwelle** | `PROFIT_ALERT_THRESHOLD` | `1000000` | 0 oder mehr | Siehe [Alarme](../audit/alerts.md#stockmarket-alerts). `0` = aus. |
 | **Gewinnalarm-Fenster (min)** | `PROFIT_ALERT_WINDOW_MINUTES` | `60` | 1 bis 10'080 | |
 | **Pump-and-Dump-Erkennung** | `PUMP_DUMP_ENABLED` | an | | Löst nur Alarme aus; sie blockiert nie einen Handel. |
