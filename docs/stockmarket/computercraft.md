@@ -94,12 +94,26 @@ Prices and amounts are decimal numbers, in the units the game shows: an amount o
 | `buy(account, item, amount)` | `market.buy(12, "minecraft:diamond", 5)` | Buys `amount` of `item` for account number `account` with a market order. A market order buys right away at the best prices on offer. Gives `true` once the order is accepted. |
 | `sell(account, item, amount)` | `market.sell(12, "minecraft:diamond", 5)` | Sells `amount` of `item` from account `account` with a market order. Gives `true` once the order is accepted. |
 | `limit(account, item, amount, price)` | `local orderID = market.limit(12, "minecraft:diamond", 5, 150.5)` | Places a limit order for account `account`. A positive `amount` buys, a negative `amount` sells. It fills at `price` or better and waits in the order book until then. Gives the order's number. |
+| `bookVolume(item, price [, endPrice])` | `local depth = market.bookVolume("minecraft:diamond", 90, 110)` | Gives the volume in the order book at `price`, or summed over the range from `price` to `endPrice` with both ends included, in either order. The result is always positive: buy and sell side are added. It is the same book as the order book screen, so it includes the generated (virtual) depth. Over a wide range the generated part is sampled, so the sum is approximate; player orders are exact. |
+| `volume(item, startTime, endTime)` | `local vol, from, to = market.volume("minecraft:diamond", os.epoch("utc") - 86400000, os.epoch("utc"))` | Gives the traded volume between two times in milliseconds, like `os.epoch("utc")`, in either order. The range is widened to whole candles: the start rounds down, the end rounds up so its candle is included. Gives `volume, fromTime, toTime`, where `toTime` is the end (exclusive) of the last candle. A range over the server's candle limit (4096 by default) is refused. |
 | `orders(account)` | `local open = market.orders(12)` | Lists the open limit orders of account `account`. `type` is `"buy"` or `"sell"`, `amount` the order's size, `filled` how much is done. |
 | `cancel(orderID)` | `market.cancel(1042)` | Cancels one of the owner's open limit orders by its number. Gives `true` if it was cancelled. |
 
 </div>
 
 Amounts and prices must be greater than 0. `buy` and `sell` always take a positive amount.
+
+For example, the volume traded in the last 24 hours, and the buy and sell volume within 5 % of the current price:
+
+```lua
+local item = "minecraft:diamond"
+local now = os.epoch("utc")
+local traded = market.volume(item, now - 24 * 3600 * 1000, now)
+
+local price = market.price(item)
+local depth = market.bookVolume(item, price * 0.95, price * 1.05)
+print(traded, depth)
+```
 
 `true` from `buy` or `sell` means the order was accepted, not that it filled completely. A market order with too little volume on the other side fills only partly, like on the trading screen. Look at your bank account or `orders` to see the result.
 
@@ -121,6 +135,8 @@ When a call is refused, you get `nil` and one of these texts:
 | `order too large (max N)` | The market's order size limit is N items. |
 | `trading too fast, retry in N ms` | The trade cooldown is still running. |
 | `invalid amount`, `invalid price` | The market refused the number, for example because it is too small. |
+| `invalid time` | `volume`: a time is negative or not a number. |
+| `time range too long` | `volume`: the range covers more candles than the server returns in one answer (4096 by default). Ask for a shorter range. |
 | `no open order N` | `cancel`: the owner has no open limit order with this number. |
 | `trading paused until the server restarts (currency changed)` | An admin changed the currency. Trading resumes after a restart. |
 | `no connection to the master server` | On a slave server, the link to the master is down. |
@@ -354,7 +370,7 @@ Turn `setAutoScale` off before `setView`, if you want the price range to stay as
 
 ### Drawing
 
-The drawing functions are the same on every display, so they have [their own page](../computercraft-drawing.md): lines, rectangles, points and text in pixels of the display, or on the chart in time and price. The chart space is what makes a display useful for trading scripts: a line at `y = 90` stays at the price 90 when the chart moves. Drawing obeys the two [limits](../computercraft-drawing.md#limits) of that page and the **ComputerCraft integration** setting of BankSystem.
+The drawing functions are the same on every display, so they have [their own page](../computercraft-drawing.md): lines, rectangles, points and text in pixels of the display, or on the chart in time and price. The chart space is what makes a display useful for trading scripts: a line at `y = 90` stays at the price 90 when the chart moves. Drawing obeys the two [limits](../computercraft-drawing.md#limits) of that page and the **ComputerCraft integration** setting of BankSystem. A moving average, for example, can be drawn on the chart with `drawLineSeries` in chart space: see the [example](../computercraft-drawing.md#example).
 
 ### Market Display messages { #market-display-messages }
 

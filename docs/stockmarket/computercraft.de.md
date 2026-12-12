@@ -94,12 +94,26 @@ Preise und Beträge sind Dezimalzahlen in den Einheiten, die das Spiel zeigt: Ei
 | `buy(account, item, amount)` | `market.buy(12, "minecraft:diamond", 5)` | Kauft `amount` von `item` für das Konto mit der Nummer `account` mit einer Market-Order. Eine Market-Order kauft sofort zu den besten angebotenen Preisen. Gibt `true`, sobald die Order angenommen ist. |
 | `sell(account, item, amount)` | `market.sell(12, "minecraft:diamond", 5)` | Verkauft `amount` von `item` aus dem Konto `account` mit einer Market-Order. Gibt `true`, sobald die Order angenommen ist. |
 | `limit(account, item, amount, price)` | `local orderID = market.limit(12, "minecraft:diamond", 5, 150.5)` | Setzt eine Limit-Order für das Konto `account`. Ein positiver `amount` kauft, ein negativer `amount` verkauft. Sie wird zu `price` oder besser ausgeführt und wartet bis dahin im Orderbuch. Gibt die Nummer der Order. |
+| `bookVolume(item, price [, endPrice])` | `local depth = market.bookVolume("minecraft:diamond", 90, 110)` | Gibt das Volumen im Orderbuch bei `price`, oder summiert über den Bereich von `price` bis `endPrice`, beide Enden eingeschlossen, in beliebiger Reihenfolge. Das Ergebnis ist immer positiv: Kauf- und Verkaufsseite werden addiert. Es ist dasselbe Orderbuch wie auf dem Orderbuch-Bildschirm, also mit der erzeugten (virtuellen) Tiefe. Über einen weiten Bereich wird der erzeugte Teil abgetastet, die Summe ist dann ungefähr; Spieler-Orders sind exakt. |
+| `volume(item, startTime, endTime)` | `local vol, from, to = market.volume("minecraft:diamond", os.epoch("utc") - 86400000, os.epoch("utc"))` | Gibt das gehandelte Volumen zwischen zwei Zeiten in Millisekunden, wie `os.epoch("utc")`, in beliebiger Reihenfolge. Der Bereich wird auf ganze Kerzen erweitert: Der Start wird abgerundet, das Ende aufgerundet, sodass seine Kerze dabei ist. Gibt `volume, fromTime, toTime`; `toTime` ist das Ende (exklusiv) der letzten Kerze. Ein Bereich über der Kerzengrenze des Servers (standardmäßig 4096) wird abgelehnt. |
 | `orders(account)` | `local open = market.orders(12)` | Listet die offenen Limit-Orders des Kontos `account`. `type` ist `"buy"` oder `"sell"`, `amount` die Größe der Order, `filled` wie viel schon erledigt ist. |
 | `cancel(orderID)` | `market.cancel(1042)` | Storniert eine offene Limit-Order des Besitzers über ihre Nummer. Gibt `true`, wenn sie storniert wurde. |
 
 </div>
 
 Mengen und Preise müssen größer als 0 sein. `buy` und `sell` nehmen immer eine positive Menge.
+
+Zum Beispiel das gehandelte Volumen der letzten 24 Stunden und das Kauf- und Verkaufsvolumen innerhalb von 5 % um den aktuellen Preis:
+
+```lua
+local item = "minecraft:diamond"
+local now = os.epoch("utc")
+local traded = market.volume(item, now - 24 * 3600 * 1000, now)
+
+local price = market.price(item)
+local depth = market.bookVolume(item, price * 0.95, price * 1.05)
+print(traded, depth)
+```
 
 `true` von `buy` oder `sell` heißt, die Order wurde angenommen, nicht, dass sie vollständig ausgeführt wurde. Eine Market-Order mit zu wenig Volumen auf der Gegenseite wird nur teilweise ausgeführt, wie auf dem Handelsbildschirm. Schau auf dein Bankkonto oder in `orders`, um das Ergebnis zu sehen.
 
@@ -121,6 +135,8 @@ Wird ein Aufruf abgelehnt, bekommst du `nil` und einen dieser Texte:
 | `order too large (max N)` | Die Grenze der Ordergröße des Marktes ist N Items. |
 | `trading too fast, retry in N ms` | Der Handels-Cooldown läuft noch. |
 | `invalid amount`, `invalid price` | Der Markt hat die Zahl abgelehnt, zum Beispiel weil sie zu klein ist. |
+| `invalid time` | `volume`: Eine Zeit ist negativ oder keine Zahl. |
+| `time range too long` | `volume`: Der Bereich umfasst mehr Kerzen, als der Server in einer Antwort liefert (standardmäßig 4096). Frage einen kürzeren Bereich ab. |
 | `no open order N` | `cancel`: Der Besitzer hat keine offene Limit-Order mit dieser Nummer. |
 | `trading paused until the server restarts (currency changed)` | Ein Admin hat die Währung geändert. Der Handel geht nach einem Neustart weiter. |
 | `no connection to the master server` | Auf einem Slave-Server ist die Verbindung zum Master unterbrochen. |
@@ -354,7 +370,7 @@ Schalte `setAutoScale` vor `setView` aus, wenn der Preisbereich so bleiben soll,
 
 ### Zeichnen { #drawing }
 
-Die Zeichenfunktionen sind bei jeder Anzeige gleich, darum haben sie [eine eigene Seite](../computercraft-drawing.md): Linien, Rechtecke, Punkte und Text in Pixeln der Anzeige oder im Diagramm in Zeit und Preis. Der Chart-Raum macht eine Anzeige für Handelsskripte nützlich: Eine Linie bei `y = 90` bleibt beim Preis 90, wenn sich das Diagramm bewegt. Zeichnen gehorcht den beiden [Grenzen](../computercraft-drawing.md#limits) auf dieser Seite und der Einstellung **ComputerCraft-Integration** von BankSystem.
+Die Zeichenfunktionen sind bei jeder Anzeige gleich, darum haben sie [eine eigene Seite](../computercraft-drawing.md): Linien, Rechtecke, Punkte und Text in Pixeln der Anzeige oder im Diagramm in Zeit und Preis. Der Chart-Raum macht eine Anzeige für Handelsskripte nützlich: Eine Linie bei `y = 90` bleibt beim Preis 90, wenn sich das Diagramm bewegt. Zeichnen gehorcht den beiden [Grenzen](../computercraft-drawing.md#limits) auf dieser Seite und der Einstellung **ComputerCraft-Integration** von BankSystem. Ein gleitender Durchschnitt lässt sich zum Beispiel mit `drawLineSeries` im Chart-Raum ins Diagramm zeichnen: siehe das [Beispiel](../computercraft-drawing.md#example).
 
 ### Meldungen der Stockmarket-Anzeige { #market-display-messages }
 
